@@ -1,0 +1,77 @@
+name: Hata kaydı
+description: Testte veya UAT'de bulunan bir hatayı kaydet
+title: "BUG: "
+labels: ["bug", "durum: new"]
+body:
+  - type: input
+    id: gereksinim
+    attributes:
+      label: İlgili gereksinim ve test
+      placeholder: "FR-11, BR-02 / TC-UT-07"
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Tespit edilen sürüm ve commit
+      placeholder: "v1.0, a1b2c3d"
+    validations:
+      required: true
+  - type: input
+    id: ortam
+    attributes:
+      label: Ortam
+      placeholder: "Yerel Docker Compose, Windows 11, Chrome 158"
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Yeniden üretim adımları
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Beklenen sonuç
+    validations:
+      required: true
+  - type: textarea
+    id: gercek
+    attributes:
+      label: Gerçek sonuç
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: ["Critical", "High", "Medium", "Low"]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P1", "P2", "P3", "P4"]
+    validations:
+      required: true
+  - type: input
+    id: sorumlu
+    attributes:
+      label: Sorumlu
+  - type: textarea
+    id: kanit
+    attributes:
+      label: Kanıt
+      description: Ekran görüntüsü, log veya test çıktısı
+  - type: textarea
+    id: kok_neden
+    attributes:
+      label: Kök neden
+      description: Biliniyorsa
+  - type: textarea
+    id: duzeltme
+    attributes:
+      label: Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu
+      description: Hata kapatılırken doldurulur

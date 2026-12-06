@@ -1,0 +1,32 @@
+# Ortam ve gizli değerler
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Test çıktıları (raporlanacak olanlar ilgili teslim klasörüne kopyalanır)
+test-results/
+playwright-report/
+junit*.xml
+
+# Editör ve sistem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

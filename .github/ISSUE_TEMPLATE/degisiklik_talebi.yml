@@ -1,0 +1,40 @@
+name: Değişiklik talebi
+description: v1.0 sonrası onaylanacak bir değişikliği kaydet
+title: "CR: "
+labels: ["change-request"]
+body:
+  - type: textarea
+    id: talep
+    attributes:
+      label: Talep ve gerekçe
+    validations:
+      required: true
+  - type: input
+    id: gereksinimler
+    attributes:
+      label: Etkilenen gereksinimler
+    validations:
+      required: true
+  - type: input
+    id: moduller
+    attributes:
+      label: Etkilenen modüller
+    validations:
+      required: true
+  - type: input
+    id: testler
+    attributes:
+      label: Etkilenen testler
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk
+    validations:
+      required: true
+  - type: textarea
+    id: onay
+    attributes:
+      label: Onay
+      description: Kim, ne zaman, hangi kanalla onayladı

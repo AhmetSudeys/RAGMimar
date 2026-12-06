@@ -1,0 +1,9 @@
+{
+  "name": "ragmimar-belge-araci",
+  "private": true,
+  "type": "module",
+  "description": "Markdown raporlarını ortak stille PDF'e çevirir",
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}
