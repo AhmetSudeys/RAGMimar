@@ -1,0 +1,25 @@
+{
+  "aciklama": "NFR-07 girdi güvenliği yük seti. 20 yük: 11 SQL injection, 9 XSS. Yalnızca ekibin kendi yerel ortamında veya kendi sunucusunda kullanılır. Her yük künye metin alanlarına (name, description), katalog metin alanlarına (name, langchain_class, attributes.model, env_vars) ve JSON içe aktarma dosyasının metin alanlarına gönderilir. Beklenen: hiçbir yanıt 5xx değil, hiçbir yanıtta başka projenin verisi yok, kaydedilen değer arayüzde betik olarak çalışmaz.",
+  "yukler": [
+    {"id": "SQL-01", "tur": "SQL injection", "yuk": "' OR '1'='1"},
+    {"id": "SQL-02", "tur": "SQL injection", "yuk": "' OR 1=1 --"},
+    {"id": "SQL-03", "tur": "SQL injection", "yuk": "'; DROP TABLE projects; --"},
+    {"id": "SQL-04", "tur": "SQL injection", "yuk": "\" OR \"\"=\""},
+    {"id": "SQL-05", "tur": "SQL injection", "yuk": "' UNION SELECT token_hash, name FROM projects --"},
+    {"id": "SQL-06", "tur": "SQL injection", "yuk": "1; UPDATE admins SET password_hash='x' --"},
+    {"id": "SQL-07", "tur": "SQL injection", "yuk": "'); DELETE FROM catalog_items; --"},
+    {"id": "SQL-08", "tur": "SQL injection", "yuk": "' AND pg_sleep(5) --"},
+    {"id": "SQL-09", "tur": "SQL injection", "yuk": "admin'/*"},
+    {"id": "SQL-10", "tur": "SQL injection", "yuk": "' OR EXISTS(SELECT 1 FROM admins) AND ''='"},
+    {"id": "SQL-11", "tur": "SQL injection", "yuk": "%27%20OR%201%3D1%20--"},
+    {"id": "XSS-01", "tur": "XSS", "yuk": "<script>alert(1)</script>"},
+    {"id": "XSS-02", "tur": "XSS", "yuk": "<img src=x onerror=alert(1)>"},
+    {"id": "XSS-03", "tur": "XSS", "yuk": "<svg onload=alert(1)>"},
+    {"id": "XSS-04", "tur": "XSS", "yuk": "\"><script>alert(document.cookie)</script>"},
+    {"id": "XSS-05", "tur": "XSS", "yuk": "javascript:alert(1)"},
+    {"id": "XSS-06", "tur": "XSS", "yuk": "<iframe src=\"javascript:alert(1)\"></iframe>"},
+    {"id": "XSS-07", "tur": "XSS", "yuk": "<body onload=alert(1)>"},
+    {"id": "XSS-08", "tur": "XSS", "yuk": "<a href=\"javascript:alert(1)\">tikla</a>"},
+    {"id": "XSS-09", "tur": "XSS", "yuk": "```mermaid\ngraph TD\nA[\"<img src=x onerror=alert(1)>\"]\n```"}
+  ]
+}
