@@ -68,9 +68,9 @@ def test_depolama_tahmini(istemci, proje, kaydet):
     # V = 10000 * ceil(20 * 500 / 512) = 200.000
     belirtec = proje(doc_count=10000, avg_pages=20, privacy="düşük")
     kaydet(belirtec)
-    assert istemci.get(f"/api/p/{belirtec}/findings").json()["estimate"]["size_gb"] == "0,76"
+    assert istemci.get(f"/api/p/{belirtec}/findings").json()["estimate"]["size_gb"] == "0,76 GB"
     kaydet(belirtec, N3="OpenAI text-embedding-3-large")
-    assert istemci.get(f"/api/p/{belirtec}/findings").json()["estimate"]["size_gb"] == "2,29"
+    assert istemci.get(f"/api/p/{belirtec}/findings").json()["estimate"]["size_gb"] == "2,29 GB"
     # V = 2.000.000, 3072 boyut: S > 16 GB, yerel FAISS'te Uyarı ama üretim engellenmez.
     istemci.put(f"/api/p/{belirtec}", json={**HUKUK, "doc_count": 100000, "privacy": "düşük"})
     kaydet(belirtec, N3="OpenAI text-embedding-3-large", N4="FAISS")
