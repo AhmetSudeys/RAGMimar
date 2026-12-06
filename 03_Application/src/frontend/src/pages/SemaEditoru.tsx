@@ -215,7 +215,7 @@ export function SemaEditoru() {
             type="button"
             className="dugme dugme-ana"
             disabled={mesgul || uretimEngelli}
-            onClick={() => navigate(`/p/${token}/kod`)}
+            onClick={() => navigate(`/p/${token}/kod`, { state: { uret: true } })}
           >
             Kod Üret
           </button>
