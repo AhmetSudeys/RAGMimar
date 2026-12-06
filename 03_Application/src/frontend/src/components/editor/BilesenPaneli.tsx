@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { hataMesaji, istek } from '../../api/client'
+import { ApiError, hataMesaji, istek } from '../../api/client'
 import type { Alternatifler, DugumId, KatalogBileseni, SemaDurumu } from '../../types'
 import { RAG_ASAMALARI } from '../ragAsamalari'
 
@@ -52,10 +52,12 @@ interface Props {
   /** null: seçimi kaldır (yalnızca N6). */
   onSec: (dugum: DugumId, bilesenId: number | null) => void
   onKapat: () => void
+  /** Proje silinmiş veya süresi dolmuşsa "Proje bulunamadı" sayfasına geçilir (BUG-04). */
+  onBulunamadi: () => void
 }
 
 /** Düğüme tıklayınca açılan panel: aktif bileşenler, özellik kartı ve uyumlu alternatifler (FR-09, FR-12). */
-export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat }: Props) {
+export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBulunamadi }: Props) {
   const asama = RAG_ASAMALARI.find((a) => a.id === dugum)!
   const seciliId = sema.nodes[dugum]?.component_id ?? null
   const [katalog, setKatalog] = useState<KatalogBileseni[] | null>(null)
@@ -79,7 +81,8 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat }: Pr
     try {
       setAlternatifler(await istek<Alternatifler>(`/api/p/${encodeURIComponent(token)}/nodes/${dugum}/alternatives`))
     } catch (e) {
-      setHata(hataMesaji(e))
+      if (e instanceof ApiError && e.status === 404 && e.message === 'Proje bulunamadı') onBulunamadi()
+      else setHata(hataMesaji(e))
     }
   }
 
