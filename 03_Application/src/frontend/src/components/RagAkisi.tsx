@@ -107,7 +107,6 @@ export function RagAkisi({ secili, onSec }: Props) {
         nodes={dugumler}
         edges={KENARLAR}
         nodeTypes={DUGUM_TURLERI}
-        colorMode="light"
         fitView
         fitViewOptions={{ padding: 0.12 }}
         nodesDraggable={false}

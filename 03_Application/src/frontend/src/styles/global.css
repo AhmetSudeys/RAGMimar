@@ -317,3 +317,9 @@ button.asama:hover {
   gap: 0.5rem;
   margin-top: 1.25rem;
 }
+
+/* Şema, işletim sisteminin koyu temasından etkilenmesin. */
+.akis .react-flow {
+  background: var(--yuzey);
+  color-scheme: light;
+}
