@@ -74,6 +74,34 @@ pip install -r src/backend/requirements-dev.txt
 pytest
 ```
 
+### İlk yönetici ve başlangıç verisi
+
+API konteyneri her başlangıçta göçleri uygular ve katalog boşsa başlangıç kataloğu ile 3 hazır şablonu yükler. Yönetici hesabı arayüzden açılmaz, komutla açılır. Parola ekrana yazılmadan sorulur ve BR-11'e uymalıdır (8-64 karakter, büyük harf, küçük harf, rakam):
+
+```powershell
+cd 03_Application
+docker compose exec api python -m app.cli create-admin --email yonetici@ornek.com
+```
+
+| Ne | Komut |
+|---|---|
+| Kataloğu ve şablonları elle yeniden yüklemek | `docker compose exec api python -m app.cli seed` |
+| Yük testi için kataloğu 100 bileşene tamamlamak, yalnızca test ortamı | `docker compose exec api python -m app.cli seed --perf` |
+| Süresi dolan projeleri hemen silmek (normalde her gün `CLEANUP_HOUR` saatinde çalışır) | `docker compose exec api python -m app.cli cleanup` |
+
+### Testleri seviye seviye çalıştırma
+
+| Seviye | Komut | Not |
+|---|---|---|
+| Birim | `pytest -m unit` | Veritabanı gerekmez |
+| Entegrasyon | `pytest -m "integration and not slow"` | `docker compose up -d db` gerekir |
+| Kalıcılık (TC-IT-30, NFR-11) | `..	ools\kalicilik_testi.ps1` | Çalışan Docker Compose sistemi ve bir yönetici hesabı gerekir; konteynerleri yeniden başlatır |
+| Birim ve entegrasyon, kapsamla | `pytest -m "(unit or integration) and not slow" --cov --cov-report=html --cov-report=xml` | Rapor `htmlcov/index.html` |
+| Kapsam eşikleri | `python ..	ools\kalite_kontrol.py kapsam coverage.xml` | Statement %80, branch %70 |
+| NFR-10 eşikleri | `python ..	ools\kalite_kontrol.py karmasiklik` | Fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu |
+
+Her otomatik test, `02_Test_Planning/kaynak/test_cases.yaml` içindeki ID'sini `@pytest.mark.tc("TC-UT-05")` işaretiyle taşır; ID JUnit çıktısına da yazılır.
+
 Faydalı komutlar:
 
 | Ne | Komut |
@@ -85,3 +113,40 @@ Faydalı komutlar:
 | Göçleri elle uygulama, `DATABASE_URL` tanımlıyken | `cd src/backend` sonra `python -m app.cli migrate` |
 
 Test sonuçları `test-results/junit.xml` dosyasına, kapsam raporu `htmlcov/` klasörüne yazılır. Aynı kontroller her push ve PR'da GitHub Actions'ta da çalışır: `.github/workflows/backend.yml` ve `.github/workflows/guvenlik.yml`.
+
+## Belge ve Excel üretme
+
+| Ne | Komut |
+|---|---|
+| Markdown belgeyi PDF'e çevirmek | `node tools/belge/md2pdf.mjs girdi.md cikti.pdf` (geniş tablolar için `--yatay`) |
+| Test_Cases.xlsx | `py -3.11 tools/xlsx/test_cases.py` |
+| Traceability_Matrix.xlsx | `py -3.11 tools/xlsx/rtm.py` |
+| Risk_Analysis.xlsx | `py -3.11 tools/xlsx/risk_analysis.py` |
+
+Excel dosyaları elle düzenlenmez; kaynakları `02_Test_Planning/kaynak/` altındaki yaml dosyalarıdır.
+
+## Kullanılan araçlar ve sürümler
+
+| Alan | Araç ve sürüm |
+|---|---|
+| Backend | Python 3.11, FastAPI 0.165, SQLAlchemy 2.1, Alembic 1.20, Pydantic 2.14, psycopg 3.3, PyJWT 2.15, bcrypt 5.1, APScheduler 3.11, Jinja2 3.1 |
+| Veritabanı | PostgreSQL 16 |
+| Frontend | React 18.3, TypeScript 6.0, Vite 8.4, @xyflow/react 13.0 |
+| Test | pytest 9.2, pytest-cov 7.1, httpx 0.29 |
+| Statik analiz | Ruff 0.17 (Bandit kuralları dahil), Radon 6.0, ESLint, gitleaks |
+| Çalıştırma ve CI | Docker Compose, GitHub Actions |
+
+Tam sürümler `03_Application/src/backend/requirements*.txt` ve `03_Application/src/frontend/package.json` dosyalarındadır.
+
+## Belgeler
+
+| Belge | Yer |
+|---|---|
+| Gereksinimler (SRS, User Stories, Use Case, Vision) | [01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama) |
+| Test planı, risk analizi, test tasarımı, test case'ler, izlenebilirlik matrisi | [02_Test_Planning](02_Test_Planning) |
+| Statik doğrulama raporları | [04_Static_Verification](04_Static_Verification) |
+| Dinamik test raporları ve kanıtlar | [05_Dynamic_Testing](05_Dynamic_Testing) |
+| UAT | [06_Validation](06_Validation) |
+| Hata yönetimi | [07_Defect_Management](07_Defect_Management) |
+| Genel değerlendirme | [08_Final_Assessment](08_Final_Assessment) |
+| Geliştirme kılavuzu ve yorum kararları | [GELISTIRME.md](GELISTIRME.md) |
