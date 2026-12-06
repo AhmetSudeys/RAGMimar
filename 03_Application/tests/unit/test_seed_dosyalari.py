@@ -115,15 +115,29 @@ def test_sablon_parametreleri_512_50_5(sablonlar):
 
 @pytest.mark.tc("TC-UT-74")
 def test_sablon_kabul_kriterleri(katalog, sablonlar):
-    """AC-03.1 ve AC-03.3. P05 (app.services.rules) birleşince arayüze göre tamamlanacak.
+    """AC-03.1 ve AC-03.3: Türkçe – Tamamen Yerel GEÇERLİ; İngilizce – Bulut API'de BR-01 ve BR-03 Kritik."""
+    from app.services.rules import GECERLI, GECERSIZ, KRITIK, Bilesen, Kunye, Sema, evaluate
 
-    Beklenen: tr, yüksek gizlilik, formatlar pdf/txt/md/html/docx olan künyede
-    "Türkçe – Tamamen Yerel" GEÇERLİ; "İngilizce – Bulut API" N3'te BR-01 Kritik,
-    api bileşenlerinde BR-03 Kritik, durum GEÇERSİZ.
-    """
-    pytest.importorskip("app.services.rules", reason="Kural motoru P05'te geliyor")
-    pytest.skip("P05 birleşince evaluate arayüzüne göre tamamlanacak")
+    # Künye TC-UT-74 test verisi; belge sayısı ve sayfa Test_Data/json_ice_aktarma/gecerli.json ile aynı.
+    kunye = Kunye(language="tr", formats=frozenset({"pdf", "docx"}), doc_count=5000, avg_pages=20,
+                  privacy="yüksek")
+    bilesenler = {kayit["name"]: Bilesen(id=sira, name=kayit["name"], node_type=kayit["node_type"],
+                                         attributes=kayit["attributes"], deployment=kayit["deployment"],
+                                         status=kayit["status"])
+                  for sira, kayit in enumerate(katalog, 1)}
 
+    def degerlendir(ad):
+        sablon = next(s for s in sablonlar if s["name"] == ad)
+        nodes = {dugum: bilesen and bilesenler[bilesen] for dugum, bilesen in sablon["nodes"].items()}
+        return evaluate(kunye, Sema(nodes=nodes, params=sablon["params"]))
+
+    yerel = degerlendir("Türkçe – Tamamen Yerel")
+    assert yerel.status == GECERLI, yerel.findings
+
+    bulut = degerlendir("İngilizce – Bulut API")
+    kritik_kurallar = {b.rule_id for b in bulut.findings if b.severity == KRITIK}
+    assert {"BR-01", "BR-03"} <= kritik_kurallar, bulut.findings
+    assert bulut.status == GECERSIZ
 
 TEST_VERISI = Path(__file__).resolve().parents[3] / "02_Test_Planning" / "Test_Data" / "json_ice_aktarma"
 
