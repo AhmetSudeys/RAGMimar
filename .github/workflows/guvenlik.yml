@@ -21,3 +21,25 @@ jobs:
       - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  uretilen-kod:
+    # NFR-04, TC-SEC-06: NFR-03'teki 30 şemadan üretilen paketlerde gizli değer olmamalı.
+    name: Üretilen kodda gizli değer (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -r 03_Application/src/backend/requirements.txt
+      - run: python tools/uretilen_paketleri_yaz.py
+      - name: gitleaks detect --no-git
+        run: >-
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest
+          detect --no-git --source /repo/05_Dynamic_Testing/uretilen_paketler --verbose
+          --report-path /repo/gitleaks_uretilen_kod.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: gitleaks-uretilen-kod
+          path: gitleaks_uretilen_kod.json

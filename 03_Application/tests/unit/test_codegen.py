@@ -1,0 +1,128 @@
+"""Kod Üretici birim testleri (FR-14, NFR-05). Şemalar katalog.json ve presets.json'dan bileşen adıyla kurulur."""
+import hashlib
+import re
+
+import pytest
+import yaml
+
+from app.codegen.generator import CEKIRDEK_DOSYASI, DOSYALAR, generate
+from app.seed.yukle import KATALOG_DOSYASI, SABLON_DOSYASI, json_oku
+
+pytestmark = pytest.mark.unit
+
+KATALOG = {(b["name"], b["node_type"]): b for b in json_oku(KATALOG_DOSYASI)["bilesenler"]}
+SABLONLAR = {s["name"]: s for s in json_oku(SABLON_DOSYASI)["sablonlar"]}
+YEREL = "Türkçe – Tamamen Yerel"
+BULUT = "İngilizce – Bulut API"
+MINIMUM = "Minimum – Hızlı Başlangıç"
+
+
+def sema(ad: str, **degisiklik):
+    """Hazır şablondan (bilesenler, params) çifti kurar; degisiklik düğüm -> bileşen adı (None boşaltır)."""
+    sablon = SABLONLAR[ad]
+    adlar = {**sablon["nodes"], **{k: v for k, v in degisiklik.items() if k.startswith("N")}}
+    bilesenler = {d: (KATALOG[(a, d)] if a else None) for d, a in adlar.items()}
+    return bilesenler, dict(sablon["params"])
+
+
+def uret(ad: str, **degisiklik) -> dict[str, str]:
+    bilesenler, params = sema(ad, **degisiklik)
+    return generate("Örnek Proje", 3, bilesenler, params)
+
+
+def mermaid_bloklari(readme: str) -> list[str]:
+    return re.findall(r"```mermaid\n(.*?)```", readme, flags=re.S)
+
+
+@pytest.mark.tc("TC-UT-65")
+def test_sekiz_dosya():
+    cikti = uret(MINIMUM)
+    assert tuple(cikti) == DOSYALAR
+    assert len(cikti) == 8
+    assert all(isinstance(icerik, str) and icerik for icerik in cikti.values())
+
+
+@pytest.mark.tc("TC-UT-66")
+def test_requirements_sirali_tekrarsiz():
+    # BGE Reranker ve multilingual-e5 aynı sentence-transformers paketini paylaşır.
+    satirlar = uret(YEREL)["requirements.txt"].splitlines()
+    assert all(re.fullmatch(r"[A-Za-z0-9_.\-]+==[0-9][^=\s]*", s) for s in satirlar)
+    adlar = [s.split("==")[0].lower() for s in satirlar]
+    assert len(adlar) == len(set(adlar))
+    assert adlar == sorted(adlar)
+    assert set(CEKIRDEK_DOSYASI.read_text(encoding="utf-8").split()) <= set(satirlar)
+    assert satirlar.count("sentence-transformers==6.3.0") == 1
+
+
+@pytest.mark.tc("TC-UT-67")
+def test_env_example_bos_degerler():
+    # N3 Cohere ve N7 OpenAI: COHERE_API_KEY ve OPENAI_API_KEY; çakışma için N6 Cohere eklenir.
+    satirlar = uret(BULUT, N6="Cohere Rerank Multilingual v3")[".env.example"].splitlines()
+    assert satirlar == ["COHERE_API_KEY=", "OPENAI_API_KEY="]
+    assert uret(YEREL)[".env.example"].count("=") == 1  # yalnızca OLLAMA_BASE_URL=
+
+
+@pytest.mark.tc("TC-UT-68")
+@pytest.mark.parametrize("n6_dolu", [True, False])
+def test_mermaid_tek_blok_n6_bos(n6_dolu):
+    ad = "BGE Reranker v2 M3" if n6_dolu else None
+    readme = uret(YEREL, N6=ad)["README.md"]
+    bloklar = mermaid_bloklari(readme)
+    assert len(bloklar) == 1 and readme.count("```mermaid") == 1
+    assert "N1 --> N2 --> N3 --> N4" in bloklar[0]
+    for bilesen in SABLONLAR[YEREL]["nodes"].values():
+        if bilesen != ad and bilesen != "BGE Reranker v2 M3":
+            assert bilesen.replace('"', "'") in bloklar[0]
+    if n6_dolu:
+        assert "Soru --> N3 --> N4 --> N5 --> N6 --> N7" in bloklar[0]
+        assert "BGE Reranker v2 M3" in bloklar[0]
+    else:
+        assert "Soru --> N3 --> N4 --> N5 --> N7" in bloklar[0]
+        assert "N6" not in bloklar[0]
+
+
+@pytest.mark.tc("TC-UT-69")
+def test_config_yaml_sema_ile_ayni():
+    bilesenler, _ = sema(YEREL, N6=None)
+    params = {"chunk_size": 700, "chunk_overlap": 100, "top_k": 8}
+    cfg = yaml.safe_load(generate("Örnek", 1, bilesenler, params)["config.yaml"])
+    assert list(cfg["nodes"]) == ["N1", "N2", "N3", "N4", "N5", "N6", "N7"]
+    assert cfg["nodes"]["N6"] is None
+    for dugum, kayit in bilesenler.items():
+        if kayit is None:
+            continue
+        assert cfg["nodes"][dugum] == {"name": kayit["name"], "class": kayit["langchain_class"],
+                                       "model": kayit["attributes"].get("model"),
+                                       "deployment": kayit["deployment"]}
+    assert (cfg["chunk_size"], cfg["chunk_overlap"], cfg["top_k"]) == (700, 100, 8)
+
+
+@pytest.mark.tc("TC-UT-72")
+def test_belirlenimcilik_20_uretim():
+    bilesenler, params = sema(YEREL)
+    ozetler: dict[str, set[str]] = {yol: set() for yol in DOSYALAR}
+    for _ in range(20):
+        for yol, icerik in generate("Örnek", 1, bilesenler, params).items():
+            ozetler[yol].add(hashlib.sha256(icerik.encode("utf-8")).hexdigest())
+    assert all(len(o) == 1 for o in ozetler.values())
+
+
+@pytest.mark.parametrize("ad", [YEREL, BULUT, MINIMUM])
+def test_hazir_sablonlarin_python_dosyalari_derlenir(ad):
+    cikti = uret(ad)
+    for yol in ("rag/components.py", "rag/ingest.py", "rag/query.py"):
+        compile(cikti[yol], yol, "exec")
+    assert "os.environ" in cikti["rag/components.py"]
+    assert "cl100k_base" in cikti["rag/components.py"]
+
+
+def test_yerel_sablon_hibrit_ve_reranker_kodu():
+    kod = uret(YEREL)["rag/components.py"]
+    assert "weights=[0.5, 0.5]" in kod and "CrossEncoderReranker" in kod
+    assert "num_ctx=32768" in kod and "CohereRerank" not in kod
+
+
+def test_bos_zorunlu_dugum_hata_verir():
+    bilesenler, params = sema(MINIMUM, N4=None)
+    with pytest.raises(ValueError, match="N4"):
+        generate("x", 1, bilesenler, params)

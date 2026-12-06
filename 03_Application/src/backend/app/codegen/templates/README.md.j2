@@ -1,0 +1,59 @@
+# {{ proje_adi }}
+
+RAGMimar ile üretilen RAG projesi. Şema sürümü: {{ surum }}
+
+## Mimari
+
+```mermaid
+flowchart LR
+{% for ad in dolu %}
+    {{ ad }}["{{ ad }}: {{ n[ad].ad | etiket }}"]
+{% endfor %}
+    Soru["Soru"]
+    {{ indeksleme | join(" --> ") }}
+    {{ sorgu | join(" --> ") }}
+```
+
+## Bileşenler
+
+| Düğüm | Bileşen | Sınıf | Dağıtım |
+|---|---|---|---|
+{% for ad in dolu %}
+| {{ ad }} | {{ n[ad].ad }} | {{ n[ad].yol }} | {{ n[ad].dagitim }} |
+{% endfor %}
+
+Parametreler: chunk_size {{ params.chunk_size }} token, chunk_overlap {{ params.chunk_overlap }} token, top_k {{ params.top_k }}.
+
+## Kurulum
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Windows için etkinleştirme komutu `.venv\Scripts\activate` olur.
+
+## Çalıştırma
+
+```bash
+python -m rag.ingest ./belgeler
+python -m rag.query "Sorunuz burada"
+```
+
+## Docker ile çalıştırma
+
+```bash
+docker build -t rag-projesi .
+docker run --rm --env-file .env -v "$(pwd)/data:/app/data" -v "$(pwd)/belgeler:/app/belgeler" rag-projesi python -m rag.ingest belgeler
+docker run --rm --env-file .env -v "$(pwd)/data:/app/data" rag-projesi python -m rag.query "Sorunuz burada"
+```
+
+## Ortam değişkenleri
+
+{% for v in env_vars %}
+- `{{ v }}`
+{% else %}
+Bu şema için ortam değişkeni gerekmez.
+{% endfor %}

@@ -24,6 +24,8 @@ dist/
 test-results/
 playwright-report/
 junit*.xml
+# tools/uretilen_paketleri_yaz.py çıktısı; CI her seferinde yeniden üretip gitleaks ile tarar.
+05_Dynamic_Testing/uretilen_paketler/
 
 # Editör ve sistem
 .vscode/
