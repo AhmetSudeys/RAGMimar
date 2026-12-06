@@ -1,18 +1,20 @@
-"""Proje oluşturma, künye görüntüleme, güncelleme ve silme (FR-04, FR-05, FR-06, FR-23).
+"""Proje oluşturma, künye, silme, JSON dışa ve içe aktarma (FR-04, FR-05, FR-06, FR-21, FR-22, FR-23).
 
 Projeleri listeleyen herkese açık bir uç nokta yoktur (FR-04): GET /api/projects 405 döner (Y-23).
-JSON içe aktarma (POST /api/projects/import, FR-22) P09'da eklenecek.
 """
+from collections.abc import Mapping
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Response, status
+from fastapi import APIRouter, Body, Response, UploadFile, status
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from app import clock
-from app.errors import VALIDATION_ERROR, ApiError
-from app.models import Project
+from app.errors import FILE_TOO_LARGE, VALIDATION_ERROR, ApiError
+from app.models import CatalogItem, Project
 from app.routers.deps import DbOturumu, OkunanProje, YazilanProje
 from app.routers.yanitlar import proje_json
-from app.services import versions
+from app.services import json_io, versions
 from app.services.kunye import validate_kunye
 from app.services.rules import TASLAK, Olay
 from app.services.tokens import generate_token, hash_token
@@ -29,19 +31,53 @@ def _kunye_veya_422(govde: dict[str, Any]) -> dict[str, Any]:
     return kunye
 
 
-@router.post("/projects", status_code=status.HTTP_201_CREATED)
-def proje_olustur(govde: KunyeGovdesi, db: DbOturumu) -> dict[str, Any]:
-    """Proje TASLAK durumunda, boş şema sürüm 1 ile oluşur (FR-05, Y-18). Belirteç yalnızca bu yanıtta görünür."""
-    kunye = _kunye_veya_422(govde)
+def _proje_kaydet(db: Session, kunye: Mapping[str, Any], nodes: Mapping[str, Any], params: Mapping[str, Any],
+                  kaynak: str) -> dict[str, Any]:
+    """Yeni proje ve şema sürüm 1. Doğrulama çalışır, durum hesaplanır. Belirteç yalnızca bu yanıtta görünür."""
     belirtec = generate_token()
     simdi = clock.now()
     proje = Project(token_hash=hash_token(belirtec), status=TASLAK, created_at=simdi, last_modified_at=simdi,
                     **kunye)
     db.add(proje)
     db.flush()
-    versions.add_version(db, proje, versions.BOS_DUGUMLER, versions.VARSAYILAN_PARAMS, versions.KAYNAK_MANUEL)
+    versions.add_version(db, proje, nodes, params, kaynak)
+    versions.apply_change(db, proje, Olay.SEMA_KAYDI)
     db.commit()
     return {"token": belirtec, "path": f"/p/{belirtec}", "project": proje_json(proje)}
+
+
+@router.post("/projects", status_code=status.HTTP_201_CREATED)
+def proje_olustur(govde: KunyeGovdesi, db: DbOturumu) -> dict[str, Any]:
+    """Proje TASLAK durumunda, boş şema sürüm 1 ile oluşur (FR-05, Y-18)."""
+    return _proje_kaydet(db, _kunye_veya_422(govde), versions.BOS_DUGUMLER, versions.VARSAYILAN_PARAMS,
+                         versions.KAYNAK_MANUEL)
+
+
+@router.post("/projects/import", status_code=status.HTTP_201_CREATED)
+async def ice_aktar(file: UploadFile, db: DbOturumu) -> dict[str, Any]:
+    """FR-22, BR-13: 1 MiB'den büyük dosya 413 (Y-12); diğer bütün hatalar tek 422 yanıtında."""
+    ham = await file.read(json_io.EN_FAZLA_BAYT + 1)
+    if len(ham) > json_io.EN_FAZLA_BAYT:
+        raise ApiError(413, FILE_TOO_LARGE, "Dosya en fazla 1.048.576 bayt (1 MiB) olabilir.",
+                       [{"field": "file", "rule": "BR-13", "message": "Dosya 1 MiB sınırını aşıyor.",
+                         "allowed": "1.048.576 bayt"}])
+    katalog = {k.id: k.node_type for k in db.scalars(select(CatalogItem))}
+    veri, hatalar = json_io.parse_import(ham, katalog)
+    if hatalar:
+        raise ApiError(422, VALIDATION_ERROR, json_io.GECERSIZ_DOSYA, hatalar)
+    return _proje_kaydet(db, veri["kunye"], veri["nodes"], veri["params"], "içe aktarma")
+
+
+@router.get("/p/{belirtec}/export")
+def disa_aktar(proje: OkunanProje, db: DbOturumu) -> Response:
+    """FR-21: '<slug>_v<sürüm>.json'. Son değişiklik zamanını güncellemez (Y-08)."""
+    surum = versions.current_version(db, proje)
+    adlar = {k.id: k.name for k in versions.katalog_kayitlari(db, surum.nodes).values()}
+    kunye = {alan: getattr(proje, alan) for alan in json_io.KUNYE_ALANLARI}
+    icerik = json_io.export_document(kunye, surum.nodes, adlar, surum.params)
+    dosya = json_io.export_filename(proje.name, surum.version_no)
+    return Response(icerik, media_type="application/json; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{dosya}"'})
 
 
 @router.get("/p/{belirtec}")
