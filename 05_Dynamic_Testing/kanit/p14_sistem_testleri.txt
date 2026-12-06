@@ -1,0 +1,33 @@
+P14 sistem testleri: çalışan sisteme karşı yürütme
+Tarih: 2026-12-06 20:47 UTC
+Sistem: Docker Compose (db, api, web), main 197671a (BUG-01-BUG-04 düzeltmeleri dahil), http://localhost:8080
+Test kodu: test/sistem dalı, inceleme düzeltmeleriyle
+Komut: pytest -m "system and not slow" tests/system -v
+
+tests/system/test_akislar.py::test_sablonla_proje_ve_geri_donus PASSED   [  4%]
+tests/system/test_akislar.py::test_kritik_ve_alternatif PASSED           [  9%]
+tests/system/test_akislar.py::test_parametre_siniri PASSED               [ 14%]
+tests/system/test_akislar.py::test_depolama_tahmini PASSED               [ 19%]
+tests/system/test_akislar.py::test_kod_uret_ve_zip PASSED                [ 23%]
+tests/system/test_akislar.py::test_kod_guncel_degil PASSED               [ 28%]
+tests/system/test_akislar.py::test_surum_geri_yukleme PASSED             [ 33%]
+tests/system/test_akislar.py::test_json_gidis_donus PASSED               [ 38%]
+tests/system/test_akislar.py::test_bozuk_json_reddi PASSED               [ 42%]
+tests/system/test_akislar.py::test_yonetici_bilesen_ekleme PASSED        [ 47%]
+tests/system/test_akislar.py::test_yonetici_kilitleme PASSED             [ 52%]
+tests/system/test_akislar.py::test_silme_ve_404 PASSED                   [ 57%]
+tests/system/test_akislar.py::test_br02_uyari_uretimi_engellemez PASSED  [ 61%]
+tests/system/ui/test_ui.py::test_tanitim_ekrani PASSED                   [ 66%]
+tests/system/ui/test_ui.py::test_proje_baglantisi_penceresi PASSED       [ 71%]
+tests/system/ui/test_ui.py::test_sema_editoru_rozetler PASSED            [ 76%]
+tests/system/ui/test_ui.py::test_kod_uret_devre_disi PASSED              [ 80%]
+tests/system/ui/test_ui.py::test_sablon_vazgec PASSED                    [ 85%]
+tests/system/ui/test_ui.py::test_kod_onizleme PASSED                     [ 90%]
+tests/system/ui/test_ui.py::test_yonetici_ekranlari PASSED               [ 95%]
+tests/system/ui/test_ui.py::test_kullanici_verisi_betik_calistirmaz PASSED [100%]
+====================== 21 passed, 1 deselected in 17.63s ======================
+
+İlk yürütmede 2 test başarısız oldu, ikisi de test hatasıydı ve düzeltildi:
+- test_depolama_tahmini: API size_gb alanını '0,76 GB' biçiminde döndürüyor, test '0,76' bekliyordu.
+- test_proje_baglantisi_penceresi: get_by_label hem diyaloğu hem alanı buluyordu, seçici textbox rolüyle sınırlandı.
+Ayrıca test_yonetici_kilitleme ikinci yürütmede kilit hesabı önceki yürütmede kilitlendiği için 423 aldı; README'de belirtilen ön koşul, yeni hesapla geçti.
