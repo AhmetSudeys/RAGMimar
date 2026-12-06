@@ -10,6 +10,7 @@ mkdir -p "$KANIT"
 "$PYTHON" "$REPO/tools/uretilen_kod_docker_hazirla.py" "$TMP" "$1" || exit 1
 SONUC=0
 for DIZIN in "$TMP"/*/; do
+  [ -d "$DIZIN" ] || { echo "Uretilen klasor yok: $TMP"; exit 1; }
   AD="$(basename "$DIZIN")"
   docker build -t "ragmimar-uretilen-$AD" "$DIZIN" > "$KANIT/docker_build_$AD.txt" 2>&1
   KOD=$?
