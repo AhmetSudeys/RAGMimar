@@ -55,9 +55,14 @@ def proje_getir(proje: OkunanProje, db: DbOturumu) -> dict[str, Any]:
 @router.put("/p/{belirtec}")
 def proje_guncelle(govde: KunyeGovdesi, proje: YazilanProje, db: DbOturumu) -> dict[str, Any]:
     """Künyeyi FR-05 kurallarıyla günceller; ardından doğrulama yeniden çalışır ve durum güncellenir (FR-06)."""
-    for alan, deger in _kunye_veya_422(govde).items():
-        setattr(proje, alan, deger)
-    versions.apply_change(db, proje, Olay.KUNYE_DEGISIKLIGI)
+    kunye = _kunye_veya_422(govde)
+    if all(getattr(proje, alan) == deger for alan, deger in kunye.items()):
+        # Y-26 gibi: künye değişmediyse durum (KOD_ÜRETİLDİ dahil) ve süre korunur.
+        versions.refresh(db, proje)
+    else:
+        for alan, deger in kunye.items():
+            setattr(proje, alan, deger)
+        versions.apply_change(db, proje, Olay.KUNYE_DEGISIKLIGI)
     db.commit()
     return proje_json(proje)
 

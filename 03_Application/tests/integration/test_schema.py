@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.models import CatalogItem, Finding, Project, SchemaVersion
-from tests.integration.conftest import MEVZUAT, kurallar
+from tests.integration.conftest import HUKUK, MEVZUAT, kurallar
 
 pytestmark = pytest.mark.integration
 
@@ -188,6 +188,8 @@ def test_ayni_icerikli_kayit_yeni_surum_olusturmaz(api, db, proje_olustur, sema_
     tekrar = sema_kaydet(belirtec).json()
     assert (tekrar["version"], tekrar["status"]) == (2, "KOD_ÜRETİLDİ")
     assert _surum_sayisi(db) == 2
+    # Aynı künyenin tekrar gönderilmesi de KOD_ÜRETİLDİ durumunu bozmaz.
+    assert api.put(f"/api/p/{belirtec}", json=HUKUK).json()["status"] == "KOD_ÜRETİLDİ"
 
 
 def test_pasif_bilesen_yeni_secimde_reddedilir_mevcutta_korunur(api, db, proje_olustur, sema_kaydet, kimlik):
