@@ -1,0 +1,43 @@
+name: deploy
+
+# main'e her birleştirmede uygulama Oracle sunucusuna kurulur (GELISTIRME.md bölüm 14).
+# Secret'lar: SUNUCU_SSH_ANAHTARI (yalnızca bu iş için açılmış anahtar), SUNUCU_ADRESI (kullanici@ip).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "03_Application/**"
+      - "tools/sunucu_kur.sh"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Oracle sunucusuna kurulum
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: SSH anahtarını hazırla
+        env:
+          ANAHTAR: ${{ secrets.SUNUCU_SSH_ANAHTARI }}
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$ANAHTAR" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${ADRES#*@}" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Kodu gönder ve kur
+        env:
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+        run: |
+          tar czf - --exclude=node_modules --exclude=.env --exclude=test-results 03_Application tools/sunucu_kur.sh \
+            | ssh -i ~/.ssh/id_deploy "$ADRES" 'mkdir -p ~/ragmimar && cd ~/ragmimar \
+                && find 03_Application -mindepth 1 -maxdepth 1 ! -name .env -exec rm -rf {} + 2>/dev/null; tar xzf -'
+          ssh -i ~/.ssh/id_deploy "$ADRES" 'sh ~/ragmimar/tools/sunucu_kur.sh'
