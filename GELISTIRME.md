@@ -403,3 +403,51 @@ Teslimde depo URL'si, v1.1 etiketi ve commit SHA bildirilir. Depo ders sorumlusu
 - Belgeler Markdown olarak `kaynak/` klasörlerinde yazılır ve `node tools/belge/md2pdf.mjs girdi.md cikti.pdf` ile PDF'e çevrilir. Geniş tablolu belgelerde `--yatay` seçeneği kullanılır.
 - Belge başı sadedir: başlık, altında "RAGMimar", sonra "Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan" ve "Sürüm: ..., tarih" satırları.
 - Her rakam, sonuç ve ekran görüntüsü gerçek bir çalıştırmadan gelir. Araç çıktıları ham halleriyle ilgili klasörde saklanır.
+
+## 14. Sürüm planı ve barındırma
+
+| Sürüm | İçerik |
+|---|---|
+| v1.0 | SRS v0.1'deki bütün gereksinimler, birebir. Deneme Alanı yoktur. |
+| v1.1 | v1.0 testlerinden çıkan hata düzeltmeleri ve işveren onaylı değişiklik talebi CR-01: Deneme Alanı. |
+
+Barındırma: uygulama ekibin Oracle Linux 9.8 ARM64 sunucusunda Docker Compose ile çalışır. Alan adımız olmadığı için dışarıya hesapsız cloudflared tüneliyle (trycloudflare.com adresi) açılır. Vercel, Colab veya GPU kiralama kullanılmaz. Sunucu başka bir projeyle paylaşıldığı için RAGMimar konteynerlerine bellek ve işlemci sınırı konur ve diğer projenin servislerine dokunulmaz. Ayrıntılı talimat `03_Application/SUNUCU.md` dosyasındadır.
+
+## 15. CR-01: Deneme Alanı (yalnızca v1.1)
+
+**Bu bölüm v1.0'da uygulanmaz.** SRS 2.1 ve 2.8 bu özelliği şu an kapsam dışında tutuyor. Özellik ancak işveren CR-01'i onayladıktan sonra `cr/CR-01-...` dallarında uygulanır. O zamana kadar hiçbir kod bu bölüme göre yazılmaz.
+
+### 15.1 Amaç
+
+Kullanıcı şema editöründe tasarladığı RAG mimarisini, kendi dokümanlarını yükleyip kendi API anahtarlarını girerek uygulamanın içinde canlı denesin. "Sistemi Kur" düğmesine basınca mimari arka planda kurulsun, ardından sohbet ekranında dokümanlara dayalı sorular sorabilsin. Ürettiğimiz ZIP'teki kod sunucuda çalıştırılmaz; backend aynı şema ayarlarıyla kendi deneme hattını kurar.
+
+### 15.2 Önerilen yeni gereksinimler
+
+Bu metinler Change_Request belgesine "SRS'e önerilen ek" olarak yazılır ve işveren onayına sunulur.
+
+| ID | Gereksinim |
+|---|---|
+| FR-24 | Deneme Alanı erişimi: Proje GEÇERLİ veya KOD_ÜRETİLDİ durumundaysa ve şema BR-14'ü sağlıyorsa şema editöründe "Deneme Alanı" düğmesi etkin olur. Sağlamıyorsa düğme devre dışıdır ve nedeni gösterilir. |
+| FR-25 | Doküman yükleme: Kullanıcı pdf, txt, md, html ve docx biçiminde en fazla 5 dosya, toplam en fazla 10.485.760 bayt yükleyebilir. Seçili yükleyicinin (N1) desteklemediği biçimdeki dosya reddedilir. Sınır aşımında hiçbir dosya işlenmez ve neden gösterilir. |
+| FR-26 | API anahtarı girişi: Ekranda, seçili bileşenlerin katalogdaki env_vars listelerinin birleşimi kadar gizli metin alanı çıkar. Hepsi doldurulmadan kurulum başlamaz. |
+| FR-27 | Sistemi kurma: "Sistemi Kur" düğmesiyle dokümanlar şemadaki yükleyiciyle okunur, şemadaki chunk_size ve chunk_overlap ile parçalanır, seçili embedding modeliyle vektöre çevrilir ve indekslenir. Ekranda adım adım ilerleme görünür: dosyalar okunuyor, parçalanıyor, vektöre çevriliyor, hazır. Sağlayıcı anahtarı reddederse "API anahtarı geçersiz veya yetkisiz" mesajı gösterilir ve oturum kapanır. |
+| FR-28 | Sohbet: Kurulum bitince sohbet ekranı açılır. Kullanıcı 1-1000 karakterlik soru sorar. Sistem şemadaki retriever ile top_k parça getirir, reranker seçiliyse yeniden sıralar, seçili LLM ile cevap üretir. Cevabın altında kullanılan parçalar dosya adı ve kısa alıntıyla gösterilir. |
+| BR-14 | Deneme uygunluğu: N3 ve N7'nin dağıtımı api olmalıdır. N6 boş ya da dağıtımı api olmalıdır. N4 yerel bir depo ise deneme sırasında bellek içi FAISS ile çalıştırılır ve ekranda bu belirtilir. N4'ün dağıtımı api ise deneme desteklenmez. |
+| BR-15 | Oturum ömrü ve sınırlar: Deneme oturumu 30 dakika işlem yapılmazsa veya "Kapat" ile kapatılırsa anahtarlar, dosyalar ve indeks bellekten silinir. Sunucuda aynı anda en fazla 3 deneme oturumu açık olabilir; aşılırsa "Deneme alanı şu anda dolu, birkaç dakika sonra tekrar deneyin" mesajıyla HTTP 503 döner. Her projede aynı anda en fazla 1 oturum olur. |
+| NFR-13 | Anahtar gizliliği: Kullanıcının girdiği API anahtarları yalnızca oturum süresince sunucu belleğinde tutulur. Veritabanında, log dosyalarında, diskte ve hiçbir API yanıtında bulunmaz. Ölçüm: bilinen bir deneme anahtarıyla oturum açılıp kapatıldıktan sonra veritabanı, loglar ve konteyner dosya sistemi bu değer için taranır, 0 eşleşme beklenir. |
+
+### 15.3 Tasarım
+
+- Uç noktalar:
+  - `POST /api/p/{belirteç}/deneme`: multipart; dosyalar ve anahtarlar. Oturum açar, kurulumu arka planda başlatır, oturum kimliği döner.
+  - `GET /api/p/{belirteç}/deneme/{oturum}`: durum ve ilerleme.
+  - `POST /api/p/{belirteç}/deneme/{oturum}/soru`: soru; cevap ve kaynaklar.
+  - `DELETE /api/p/{belirteç}/deneme/{oturum}`: oturumu kapatır ve her şeyi siler.
+- Oturum kimliği proje belirtecinden ayrı, `secrets.token_urlsafe(32)` ile üretilir.
+- Oturumlar api sürecinin belleğinde tutulur. Bu yüzden api tek Uvicorn işçisiyle çalışır. Dosyalar diske yazılmaz, bellekte işlenir. Geçici dosya şartsa tmpfs üzerinde açılır ve hemen silinir.
+- Anahtarlar hiçbir log satırına girmez. İstek gövdesi loglanmaz. Hata mesajları anahtarı içermez.
+- Deneme hattı yalnızca API tabanlı bileşenler için kod içerir: OpenAI ve Cohere embedding, OpenAI ve Anthropic LLM, Cohere reranker, FAISS, BM25, hybrid retriever, şemadaki yükleyici ve parçalayıcı. Torch veya yerel model paketi backend imajına girmez.
+- Testlerde gerçek sağlayıcı çağrılmaz. `DENEME_SAGLAYICI=sahte` ortam değişkeniyle deterministik sahte embedding ve sahte LLM kullanılır.
+- nginx `client_max_body_size` değeri 12m olur. JSON içe aktarmadaki 1 MiB sınırını uygulama kendisi uygulamaya devam eder.
+- Maliyet kullanıcının kendi anahtarına yansır. Embedding ve cevap için ucuz modeller kullanıldığında küçük doküman setlerinde maliyet çok düşüktür. Uygulama kendi anahtarını hiçbir zaman kullanmaz.
+- Ekran metinleri: `Deneme Alanı`, `Dokümanları Yükle`, `API Anahtarları`, `Sistemi Kur`, `Kapat`, `API anahtarı geçersiz veya yetkisiz`, `Deneme alanı şu anda dolu, birkaç dakika sonra tekrar deneyin`, `Bu şema yerel model içerdiği için deneme alanında çalıştırılamaz. ZIP'i indirip kendi bilgisayarınızda çalıştırın.`
