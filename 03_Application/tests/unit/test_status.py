@@ -115,12 +115,14 @@ def test_br07_karar_tablosu(onceki, eksik, bulgular, izinli):
         assert engel["message"]
 
 
+@pytest.mark.tc("TC-UT-87")
 def test_durum_kayit_tutarsizsa_kod_uretimi_reddedilir():
     # Durum GEÇERLİ görünse de güncel değerlendirmede Kritik varsa BR-07 üretime izin vermez.
     sonuc = next_status(GECERLI, Olay.KOD_URET, [KRITIK_BULGU], [])
     assert (sonuc.durum, sonuc.izinli) == (GECERLI, False)
 
 
+@pytest.mark.tc("TC-UT-88")
 def test_tabloda_olmayan_kendine_donus_gecisi():
     sonuc = next_status(GECERLI, Olay.SEMA_KAYDI, [UYARI_BULGU], [])
     assert (sonuc.durum, sonuc.gecis_id) == (GECERLI, None)

@@ -60,6 +60,7 @@ def test_hesaplanamadi(bos_dugumler):
     assert kurala_gore(evaluate(kunye(), s).findings, "BR-12") == []
 
 
+@pytest.mark.tc("TC-UT-82")
 @pytest.mark.parametrize(("bayt", "metin"), [
     (0, "0,00 GB"),
     (GB_BAYT, "1,00 GB"),
@@ -73,6 +74,7 @@ def test_gb_metni_yuvarlama_ve_binlik_ayirici(bayt, metin):
     assert format_gb(bayt) == metin
 
 
+@pytest.mark.tc("TC-UT-83")
 def test_tavan_bolme():
     assert [ceil_div(a, 5) for a in (1, 5, 6, 10)] == [1, 1, 2, 2]
     assert YEREL_UYARI_SINIRI_BAYT == 17_179_869_184
