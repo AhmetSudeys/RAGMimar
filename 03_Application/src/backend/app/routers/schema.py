@@ -89,6 +89,18 @@ def surumler(proje: OkunanProje, db: DbOturumu) -> dict[str, Any]:
     return {"current": liste[-1].version_no, "versions": [surum_ozeti(s) for s in liste]}
 
 
+@router.get("/p/{belirtec}/schema/versions/{version_no}")
+def surum_getir(version_no: int, proje: OkunanProje, db: DbOturumu) -> dict[str, Any]:
+    """UC-05 adım 2: seçilen sürümün düğüm seçimleri ve parametreleri. Görüntüleme süreyi uzatmaz (Y-08)."""
+    surum = versions.get_version(db, proje, version_no)
+    if surum is None:
+        raise ApiError(404, NOT_FOUND, f"Sürüm {version_no} bulunamadı.")
+    sema = versions.sema_of(db, surum.nodes, surum.params)
+    nodes = {d: None if b is None else {"component_id": b.id, "name": b.name, "status": b.status}
+             for d, b in sema.nodes.items()}
+    return {**surum_ozeti(surum), "nodes": nodes, "params": dict(surum.params)}
+
+
 @router.post("/p/{belirtec}/schema/versions/{version_no}/restore")
 def geri_yukle(version_no: int, proje: YazilanProje, db: DbOturumu) -> dict[str, Any]:
     """Eski sürümün içeriğiyle yeni sürüm oluşturur; geçmiş silinmez (FR-13). Eksik düğüm varsa TASLAK (T9)."""

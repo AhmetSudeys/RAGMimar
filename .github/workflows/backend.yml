@@ -8,6 +8,7 @@ on:
       - "03_Application/tests/**"
       - "03_Application/pytest.ini"
       - "03_Application/.coveragerc"
+      - "tools/kalite_kontrol.py"
       - ".github/workflows/backend.yml"
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - "03_Application/tests/**"
       - "03_Application/pytest.ini"
       - "03_Application/.coveragerc"
+      - "tools/kalite_kontrol.py"
       - ".github/workflows/backend.yml"
 
 permissions:
@@ -41,6 +43,8 @@ jobs:
         run: ruff check --output-format=github src/backend tests
       - name: Radon cyclomatic complexity raporu
         run: radon cc -s -a src/backend/app
+      - name: NFR-10 eşikleri (fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu)
+        run: python ../tools/kalite_kontrol.py karmasiklik
 
   test:
     name: Birim ve entegrasyon testleri
@@ -72,7 +76,9 @@ jobs:
       - name: Bağımlılıkları kur
         run: pip install -r src/backend/requirements-dev.txt
       - name: pytest ve kapsam
-        run: pytest -m "unit or integration" --cov --cov-report=term --cov-report=xml --cov-report=html
+        run: pytest -m "(unit or integration) and not slow" --cov --cov-report=term --cov-report=xml --cov-report=html --cov-fail-under=80
+      - name: Kapsam eşikleri (statement %80, branch %70)
+        run: python ../tools/kalite_kontrol.py kapsam coverage.xml
       - name: Kapsam ve test sonuçlarını sakla
         if: always()
         uses: actions/upload-artifact@v7

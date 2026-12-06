@@ -1,9 +1,4 @@
-"""Saklama süresi, son değişiklik zamanı ve temizlik (BR-10, FR-23, Y-07, Y-08, Y-20).
-
-TC-IT-27 ve TC-IT-28 işaretleri henüz konmadı: bu testlerin beklediği dışa aktarma, önizleme, indirme,
-şablon uygulama ve kod üretimi uç noktaları P09 ve P12'de geliyor. Yarım test Pass sayılmasın diye
-o uç noktalar eklenince bu fonksiyonlara eklenip işaretlenecek.
-"""
+"""Saklama süresi, son değişiklik zamanı ve temizlik (BR-10, FR-23, Y-07, Y-08, Y-20)."""
 import pytest
 from sqlalchemy import func, select
 
@@ -22,15 +17,19 @@ def _son_degisiklik(db) -> object:
     return db.scalar(select(Project.last_modified_at))
 
 
+@pytest.mark.tc("TC-IT-27")
 def test_saklama_suresi_ve_temizlik(api, db, saat, proje_olustur, sema_kaydet):
     belirtec = proje_olustur()
     sema_kaydet(belirtec)
+    assert api.post(f"/api/p/{belirtec}/generate").status_code == 200
 
     # AC-02.1: 10 gün sonra kalan 20 gün; görüntüleme süreyi uzatmaz.
     saat.ilerlet(days=10)
     once = _son_degisiklik(db)
     assert _kalan_gun(api, belirtec) == 20
-    for yol in ("", "/schema", "/findings", "/schema/versions", "/nodes/N3/alternatives"):
+    # Görüntüleme, dışa aktarma, önizleme ve ZIP indirme süreyi uzatmaz (Y-08).
+    for yol in ("", "/schema", "/findings", "/schema/versions", "/nodes/N3/alternatives", "/export", "/files",
+                "/files/README.md", "/download"):
         assert api.get(f"/api/p/{belirtec}{yol}").status_code == 200, yol
     assert _son_degisiklik(db) == once
     assert _kalan_gun(api, belirtec) == 20
@@ -62,12 +61,16 @@ def test_saklama_suresi_ve_temizlik(api, db, saat, proje_olustur, sema_kaydet):
     assert api.get(f"/api/p/{taze}").status_code == 200
 
 
+@pytest.mark.tc("TC-IT-28")
 def test_sureyi_yenileyen_islemler(api, db, saat, proje_olustur, sema_kaydet):
     belirtec = proje_olustur()
+    sablon = next(s["id"] for s in api.get("/api/presets").json() if s["name"] == "Türkçe – Tamamen Yerel")
     islemler = [
         ("künye güncelleme", lambda: api.put(f"/api/p/{belirtec}", json={**HUKUK, "doc_count": 4000})),
         ("şema kaydı", lambda: sema_kaydet(belirtec)),
         ("sürüm geri yükleme", lambda: api.post(f"/api/p/{belirtec}/schema/versions/1/restore")),
+        ("şablon uygulama", lambda: api.post(f"/api/p/{belirtec}/presets/{sablon}/apply")),
+        ("kod üretimi", lambda: api.post(f"/api/p/{belirtec}/generate")),
     ]
     for ad, islem in islemler:
         saat.ilerlet(days=10)

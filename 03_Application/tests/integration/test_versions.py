@@ -20,6 +20,12 @@ def test_geri_yukleme(api, db, proje_olustur, sema_kaydet):
     assert [s["version"] for s in liste["versions"]] == [1, 2, 3, 4, 5]
     assert all(s["source"] == "manuel" and s["created_at"] for s in liste["versions"])
 
+    # UC-05 adım 2: seçilen sürümün düğüm seçimleri görüntülenir.
+    surum3_icerik = api.get(f"/api/p/{belirtec}/schema/versions/3").json()
+    assert (surum3_icerik["version"], surum3_icerik["params"]["top_k"]) == (3, 6)
+    assert surum3_icerik["nodes"]["N4"]["name"] == "Chroma"
+    assert api.get(f"/api/p/{belirtec}/schema/versions/99").status_code == 404
+
     # AC-09.1: sürüm 3 geri yüklenince sürüm 3'ün içeriğiyle sürüm 6 oluşur, 1-5 geçmişte kalır.
     alti = api.post(f"/api/p/{belirtec}/schema/versions/3/restore")
     assert alti.status_code == 200

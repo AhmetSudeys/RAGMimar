@@ -1,0 +1,13 @@
+TC-IT-30 / NFR-11 kalıcılık testi
+Tarih: 2026-12-06 14:44 UTC
+Commit: 48d645f (dal: test/entegrasyon-kapsam, çalışma kopyası)
+Komut: pytest tests/integration/test_kalicilik.py -m slow -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- E:\TumProjeler_Sudeys\RAGMimar\03_Application\.venv\Scripts\python.exe
+rootdir: E:\TumProjeler_Sudeys\RAGMimar\03_Application
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 1 item
+tests/integration/test_kalicilik.py::test_yeniden_baslatma PASSED        [100%]
+============================== 1 passed in 8.57s ==============================
