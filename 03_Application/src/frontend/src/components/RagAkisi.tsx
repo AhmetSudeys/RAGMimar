@@ -14,6 +14,7 @@ function AsamaKutusu({ data }: NodeProps<AsamaDugumu>) {
     <>
       <Handle type="target" position={Position.Left} id="sol" />
       <Handle type="target" position={Position.Bottom} id="alt-giris" />
+      <Handle type="target" position={Position.Top} id="ust-giris" />
       {data.tiklanabilir ? (
         <button type="button" className={sinif} onClick={data.onSec} aria-pressed={data.secili}>
           <span className="asama-ad">{data.etiket}</span>
@@ -65,7 +66,7 @@ const KENARLAR: Edge[] = [
   kenar('N2-N3', 'N2', 'N3', INDEKSLEME),
   kenar('N3-N4', 'N3', 'N4', INDEKSLEME),
   kenar('SORU-N3', 'SORU', 'N3', SORGULAMA, ['ust', 'alt-giris']),
-  kenar('N4-N5', 'N4', 'N5', SORGULAMA, ['alt', 'alt-giris']),
+  kenar('N4-N5', 'N4', 'N5', SORGULAMA, ['alt', 'ust-giris']),
   kenar('N5-N6', 'N5', 'N6', SORGULAMA),
   kenar('N6-N7', 'N6', 'N7', SORGULAMA),
 ]
@@ -106,6 +107,7 @@ export function RagAkisi({ secili, onSec }: Props) {
         nodes={dugumler}
         edges={KENARLAR}
         nodeTypes={DUGUM_TURLERI}
+        colorMode="light"
         fitView
         fitViewOptions={{ padding: 0.12 }}
         nodesDraggable={false}
