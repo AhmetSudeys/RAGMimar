@@ -1,11 +1,24 @@
-"""Proje belirteci yardımcıları: log maskeleme (NFR-12)."""
+"""Proje belirteci: üretim, SHA-256 özeti ve log maskeleme (NFR-12)."""
+import hashlib
+import re
 import secrets
 
 import pytest
 
-from app.services.tokens import MASKE, mask_token_in_path
+from app.services.tokens import MASKE, generate_token, hash_token, mask_token_in_path
 
 pytestmark = pytest.mark.unit
+
+
+@pytest.mark.tc("TC-UT-53")
+def test_belirtec_uretimi_10000():
+    belirtecler = [generate_token() for _ in range(10_000)]
+    assert all(len(b) == 43 and re.fullmatch(r"[A-Za-z0-9_-]{43}", b) for b in belirtecler)
+    assert len(set(belirtecler)) == 10_000
+    ozet = hash_token(belirtecler[0])
+    assert re.fullmatch(r"[0-9a-f]{64}", ozet)
+    assert ozet == hashlib.sha256(belirtecler[0].encode()).hexdigest()
+    assert belirtecler[0] not in ozet
 
 
 @pytest.mark.tc("TC-UT-54")

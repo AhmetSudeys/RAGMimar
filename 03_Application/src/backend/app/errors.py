@@ -82,6 +82,10 @@ async def _dogrulama_hatasi(_: Request, hata: RequestValidationError) -> JSONRes
 
 
 async def _http_hatasi(_: Request, hata: StarletteHTTPException) -> JSONResponse:
+    if hata.status_code == 400:
+        # FastAPI, UTF-8 olmayan JSON gövdesinde 400 fırlatır. 6.4 tablosunda 400 yoktur; girdi hatası 422'dir.
+        return hata_yaniti(422, VALIDATION_ERROR, "İstek gövdesi UTF-8 kodlu geçerli bir JSON değil.",
+                           [{"field": "body", "rule": "json_invalid", "message": "Gövde UTF-8 olarak okunamadı."}])
     kod, mesaj = _HTTP_KODLARI.get(hata.status_code, (INTERNAL_ERROR, "İstek işlenemedi."))
     return hata_yaniti(hata.status_code, kod, mesaj, headers=getattr(hata, "headers", None))
 
