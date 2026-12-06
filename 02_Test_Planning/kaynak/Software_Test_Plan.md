@@ -197,17 +197,19 @@ SRS C-02 ile sabit olan teknolojiler: Python 3.11, FastAPI, React ve TypeScript,
 | Çalıştırma | Docker Compose: db için postgres:16, api için python:3.11-slim, web için nginx |
 | CI | GitHub Actions |
 
-Geliştirici bilgisayarında 6 Aralık 2026'da doğrulanan sürümler:
+Geliştirici bilgisayarlarında 6 Aralık 2026'da doğrulanan sürümler:
 
-| Araç | Sürüm |
-|---|---|
-| Python | 3.11.9 |
-| Node.js | 26.13.0 |
-| Docker | 29.4.1 |
-| Docker Compose | 5.1.3 |
-| Git | 2.45.1 |
-| GitHub CLI | 2.103.3 |
-| Google Chrome | 158.0.8127.108 |
+| Araç | Ahmet Sudeys Soylu | Hakan İslam Özdoğan |
+|---|---|---|
+| Python | 3.11.9 | 3.11.9 |
+| Node.js | 26.13.0 | 24.13.1 |
+| Docker | 29.4.1 | Bildirilmedi |
+| Docker Compose | 5.1.3 | Bildirilmedi |
+| Git | 2.45.1 | Bildirilmedi |
+| GitHub CLI | 2.103.3 | Bildirilmedi |
+| Google Chrome | 158.0.8127.108 | Bildirilmedi |
+
+"Bildirilmedi" yazan sürümler Hakan İslam Özdoğan'ın bilgisayarından alındığında eklenir. İki bilgisayar arasındaki sürüm farkları test sonuçlarını belirlemez. Birim ve entegrasyon testlerinin raporlanan sonuçları her zaman CI ortamından, yani GitHub Actions ubuntu-latest, Python 3.11 ve PostgreSQL 16 servis konteynerinden alınır. CI'da kullanılan tam sürümler her çalıştırmanın kaydında görünür. Sistem, performans ve güvenlik testlerinin referansı bölüm 6.2'deki sunucudur.
 
 Python ve npm paketlerinin tam sürümleri uygulama kurulurken `pyproject.toml` ve `package-lock.json` dosyalarında sabitlenir. Her test raporu çalıştığı commit'i belirtir, böylece kullanılan paket sürümleri o commit'ten okunabilir.
 
