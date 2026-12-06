@@ -91,3 +91,26 @@ def sema_kaydet(api, sema_govdesi) -> Callable[..., Any]:
 def kurallar(yanit_json: dict[str, Any], severity: str | None = None) -> set[tuple[str, str]]:
     """Yanıttaki bulguları (rule_id, node) kümesine çevirir."""
     return {(b["rule_id"], b["node"]) for b in yanit_json["findings"] if severity in (None, b["severity"])}
+
+
+YONETICI_EPOSTA = "yonetici@ragmimar.test"
+YONETICI_PAROLA = "Deneme1234"
+
+
+@pytest.fixture
+def yonetici(db):
+    """Test yöneticisi. Parola yalnızca bu test dosyasında, gerçek bir hesaba ait değil."""
+    from app.models import Admin
+    from app.services.auth import hash_password
+
+    admin = Admin(email=YONETICI_EPOSTA, password_hash=hash_password(YONETICI_PAROLA))
+    db.add(admin)
+    db.commit()
+    return admin
+
+
+@pytest.fixture
+def yetki(api, yonetici) -> dict[str, str]:
+    """Geçerli yönetici JWT'si ile Authorization başlığı."""
+    yanit = api.post("/api/admin/login", json={"email": YONETICI_EPOSTA, "password": YONETICI_PAROLA})
+    return {"Authorization": f"Bearer {yanit.json()['access_token']}"}
