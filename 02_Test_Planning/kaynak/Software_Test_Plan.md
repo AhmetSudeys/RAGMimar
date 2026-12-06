@@ -312,7 +312,7 @@ Riskler `02_Test_Planning/Risk_Analysis.xlsx` dosyasındadır. Dosya `kaynak/ris
 | <span class="nw">R-08</span> | LangChain sınıf yollarının sürümle değişmesi | 4 | 4 | 16 | Her paket python:3.11-slim içinde kurulup sınıf yolu import edilerek doğrulanır |
 | <span class="nw">R-20</span> | İki kişilik ekip, birinin gecikmesi diğerini bekletir | 4 | 4 | 16 | Modül sözleşmeleri önceden yazılıdır, iki kişi paralel çalışır, PR'lar her adımın başında incelenir |
 
-O olasılığı, E etkiyi gösterir. Bu riskler P1 önceliğindedir ve testleri ilk turda yazılır.
+O olasılığı, E etkiyi gösterir. Bu tablodaki ürün riskleri, yani R-01, R-02 ve R-08, P1 önceliğindedir ve testleri ilk turda yazılır. Proje riskleri, yani R-19 ve R-20, test önceliği almaz, takvim ve iş bölümüyle yönetilir.
 
 ## 12. Giriş, çıkış, durdurma ve yeniden başlama kriterleri
 
