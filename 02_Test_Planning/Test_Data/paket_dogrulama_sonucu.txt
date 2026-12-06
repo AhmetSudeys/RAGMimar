@@ -1,0 +1,107 @@
+RAGMimar paket doğrulama sonucu
+Tarih: 2026-12-06 13:47 UTC
+Platform: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.41
+Python: 3.11.18
+Kurulum komutu: pip install --extra-index-url https://download.pytorch.org/whl/cpu <aşağıdaki paketler>
+Kurulum çıkış kodu: 0
+
+Kurulması istenen paketler:
+  beautifulsoup4==4.15.0
+  docx2txt==0.9
+  faiss-cpu==1.16.1
+  langchain-anthropic==1.9.0
+  langchain-chroma==1.2.0
+  langchain-classic==1.1.0
+  langchain-cohere==0.6.0
+  langchain-community==0.4.2
+  langchain-core==1.9.1
+  langchain-ollama==1.2.0
+  langchain-openai==1.8.7
+  langchain-postgres==0.0.19
+  langchain-qdrant==1.2.0
+  langchain-text-splitters==1.2.0
+  lxml==6.2.1
+  pypdf==7.2.0
+  python-dotenv==1.2.4
+  pyyaml==6.0.4
+  rank-bm25==0.2.2
+  sentence-transformers==6.3.0
+  tiktoken==0.14.0
+
+Kurulan sürümler (pip freeze, ilgili paketler):
+  anthropic==2.17.0
+  beautifulsoup4==4.15.0
+  chromadb==1.5.9
+  cohere==5.21.1
+  docx2txt==0.9
+  faiss-cpu==1.16.1
+  huggingface_hub==2.6.0
+  langchain-anthropic==1.9.0
+  langchain-chroma==1.2.0
+  langchain-classic==1.1.0
+  langchain-cohere==0.6.0
+  langchain-community==0.4.2
+  langchain-core==1.9.1
+  langchain-ollama==1.2.0
+  langchain-openai==1.8.7
+  langchain-postgres==0.0.19
+  langchain-qdrant==1.2.0
+  langchain-text-splitters==1.2.0
+  lxml==6.2.1
+  numpy==2.4.6
+  ollama==0.6.5
+  openai==3.65.0
+  psycopg==3.3.9
+  psycopg-binary==3.3.9
+  pypdf==7.2.0
+  python-dotenv==1.2.4
+  PyYAML==6.0.4
+  qdrant-client==1.15.1
+  rank-bm25==0.2.2
+  sentence-transformers==6.3.0
+  tiktoken==0.14.0
+  torch==2.15.0+cpu
+  transformers==5.26.0
+
+Sınıf yolu kontrolü:
+  TAMAM  langchain_community.document_loaders.PyPDFLoader  (PDF Yükleyici (PyPDFLoader))
+  TAMAM  langchain_community.document_loaders.TextLoader  (Metin ve Markdown Yükleyici (TextLoader))
+  TAMAM  langchain_community.document_loaders.Docx2txtLoader  (Word Yükleyici (Docx2txtLoader))
+  TAMAM  langchain_community.document_loaders.BSHTMLLoader  (HTML Yükleyici (BSHTMLLoader))
+  TAMAM  langchain_community.document_loaders.DirectoryLoader  (Karma Yükleyici)
+  TAMAM  langchain_text_splitters.RecursiveCharacterTextSplitter  (Recursive Splitter, token tabanlı)
+  TAMAM  langchain_text_splitters.TokenTextSplitter  (Token Splitter)
+  TAMAM  langchain_openai.OpenAIEmbeddings  (OpenAI text-embedding-3-small)
+  TAMAM  langchain_openai.OpenAIEmbeddings  (OpenAI text-embedding-3-large)
+  TAMAM  langchain_cohere.CohereEmbeddings  (Cohere embed-english-v3.0)
+  TAMAM  langchain_community.embeddings.HuggingFaceEmbeddings  (multilingual-e5-large (HuggingFace))
+  TAMAM  langchain_community.embeddings.HuggingFaceEmbeddings  (BGE-M3 (HuggingFace))
+  TAMAM  langchain_community.embeddings.HuggingFaceEmbeddings  (all-MiniLM-L6-v2 (HuggingFace))
+  TAMAM  langchain_chroma.Chroma  (Chroma)
+  TAMAM  langchain_community.vectorstores.FAISS  (FAISS)
+  TAMAM  langchain_postgres.PGVector  (PGVector)
+  TAMAM  langchain_qdrant.QdrantVectorStore  (Qdrant Cloud)
+  TAMAM  langchain_core.vectorstores.VectorStoreRetriever  (Benzerlik araması)
+  TAMAM  langchain_core.vectorstores.VectorStoreRetriever  (MMR araması)
+  TAMAM  langchain_community.retrievers.BM25Retriever  (BM25)
+  TAMAM  langchain_classic.retrievers.EnsembleRetriever  (Hibrit, BM25 ve benzerlik)
+  TAMAM  langchain_cohere.CohereRerank  (Cohere Rerank Multilingual v3)
+  TAMAM  langchain_community.cross_encoders.HuggingFaceCrossEncoder  (BGE Reranker v2 M3)
+  TAMAM  langchain_community.cross_encoders.HuggingFaceCrossEncoder  (MS MARCO MiniLM Cross-Encoder)
+  TAMAM  langchain_openai.ChatOpenAI  (OpenAI GPT-4o mini)
+  TAMAM  langchain_anthropic.ChatAnthropic  (Claude Sonnet)
+  TAMAM  langchain_ollama.ChatOllama  (Qwen2.5 7B Instruct (Ollama))
+  TAMAM  langchain_ollama.ChatOllama  (Llama 3.1 8B (Ollama))
+  TAMAM  langchain_classic.retrievers.EnsembleRetriever  (çekirdek)
+  TAMAM  langchain_classic.retrievers.ContextualCompressionRetriever  (çekirdek)
+  TAMAM  langchain_classic.retrievers.document_compressors.CrossEncoderReranker  (çekirdek)
+  TAMAM  langchain_core.documents.Document  (çekirdek)
+  TAMAM  yaml.safe_load  (çekirdek)
+  TAMAM  dotenv.load_dotenv  (çekirdek)
+  TAMAM  tiktoken.get_encoding  (çekirdek)
+  TAMAM  lxml.etree.XMLParser  (çekirdek)
+
+Özet: 36/36 sınıf yolu TAMAM
+
+Çalışma kontrolü:
+  TAMAM  BSHTMLLoader varsayılan ayarlarla HTML okudu

@@ -15,31 +15,31 @@
   "schema": {
     "nodes": {
       "N1": {
-        "component_id": "Karma Yükleyici",
+        "component_id": 5,
         "component_name": "Karma Yükleyici"
       },
       "N2": {
-        "component_id": "Recursive Splitter, token tabanlı",
+        "component_id": 6,
         "component_name": "Recursive Splitter, token tabanlı"
       },
       "N3": {
-        "component_id": "Olmayan Embedding Modeli",
+        "component_id": 999,
         "component_name": "Olmayan Embedding Modeli"
       },
       "N4": {
-        "component_id": "Chroma",
+        "component_id": 14,
         "component_name": "Chroma"
       },
       "N5": {
-        "component_id": "Hibrit, BM25 ve benzerlik",
+        "component_id": 21,
         "component_name": "Hibrit, BM25 ve benzerlik"
       },
       "N6": {
-        "component_id": "BGE Reranker v2 M3",
+        "component_id": 23,
         "component_name": "BGE Reranker v2 M3"
       },
       "N7": {
-        "component_id": "Qwen2.5 7B Instruct (Ollama)",
+        "component_id": 27,
         "component_name": "Qwen2.5 7B Instruct (Ollama)"
       }
     },
