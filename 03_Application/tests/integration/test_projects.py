@@ -73,7 +73,20 @@ def test_belirtec_dogrulama(api, proje_olustur):
         assert yanit.status_code == 404, bozuk
         assert yanit.json() == {"error_code": "NOT_FOUND", "message": "Proje bulunamadı", "details": []}
         assert HUKUK["name"] not in yanit.text
-        assert api.get(f"/api/p/{bozuk}/schema").status_code == 404
+
+    # FR-04: bütün proje uç noktaları, okuma ve yazma, bozuk belirteçte aynı 404'ü döndürür.
+    bozuk = belirtec[:-1] + son_karakter
+    istekler = [
+        ("PUT", "", HUKUK), ("DELETE", "", None), ("GET", "/schema", None), ("PUT", "/schema", {}),
+        ("GET", "/findings", None), ("GET", "/nodes/N3/alternatives", None), ("GET", "/schema/versions", None),
+        ("GET", "/schema/versions/1", None), ("POST", "/schema/versions/1/restore", None),
+        ("POST", "/presets/1/apply", None), ("GET", "/export", None), ("POST", "/generate", None),
+        ("GET", "/files", None), ("GET", "/files/README.md", None), ("GET", "/download", None),
+    ]
+    for metot, yol, govde in istekler:
+        yanit = api.request(metot, f"/api/p/{bozuk}{yol}", json=govde)
+        assert (yanit.status_code, yanit.json()["message"]) == (404, "Proje bulunamadı"), (metot, yol)
+    assert api.get(f"/api/p/{belirtec}").status_code == 200  # gerçek proje silinmedi, değişmedi
 
     # Projeleri listeleyen herkese açık uç nokta yok (FR-04, Y-23).
     liste = api.get("/api/projects")
