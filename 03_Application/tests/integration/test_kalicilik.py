@@ -64,24 +64,26 @@ def test_yeniden_baslatma():
             pytest.skip(f"{ADRES} adresinde çalışan sistem yok")
         kimlikler = {b["name"]: b["id"] for b in istemci.get("/api/catalog").json()}
         nodes = {d: None if ad is None else {"component_id": kimlikler[ad]} for d, ad in SECIMLER.items()}
-        belirtecler = []
-        for sira in range(PROJE_SAYISI):
-            belirtec = istemci.post("/api/projects", json={**KUNYE, "name": f"Kalıcılık {sira:02d}"}).json()["token"]
-            for top_k in (5, 6):  # sürüm 1 boş, sürüm 2 ve 3 dolu: proje başına 3, toplam 30 sürüm
-                yanit = istemci.put(f"/api/p/{belirtec}/schema",
-                                    json={"nodes": nodes, "params": {"chunk_size": 512, "chunk_overlap": 50,
-                                                                     "top_k": top_k}})
-                assert yanit.status_code == 200, yanit.text
-            belirtecler.append(belirtec)
-        assert _giris(istemci) == 200
-        once = _durum(istemci, belirtecler)
-        assert sum(len(p["surumler"]["versions"]) for p in once["projeler"].values()) == 30
-
-        subprocess.run(["docker", "compose", "restart", "api", "db"],  # noqa: S603, S607
-                       cwd=UYGULAMA_KLASORU, check=True, capture_output=True)
-        _hazir_bekle(istemci)
-
+        belirtecler: list[str] = []
+        # Test yarıda kalsa da oluşturulan projeler gerçek sistemden silinir.
         try:
+            for sira in range(PROJE_SAYISI):
+                govde = {**KUNYE, "name": f"Kalıcılık {sira:02d}"}
+                belirtec = istemci.post("/api/projects", json=govde).json()["token"]
+                belirtecler.append(belirtec)
+                for top_k in (5, 6):  # sürüm 1 boş, sürüm 2 ve 3 dolu: proje başına 3, toplam 30 sürüm
+                    yanit = istemci.put(f"/api/p/{belirtec}/schema",
+                                        json={"nodes": nodes, "params": {"chunk_size": 512, "chunk_overlap": 50,
+                                                                         "top_k": top_k}})
+                    assert yanit.status_code == 200, yanit.text
+            assert _giris(istemci) == 200
+            once = _durum(istemci, belirtecler)
+            assert sum(len(p["surumler"]["versions"]) for p in once["projeler"].values()) == 30
+
+            subprocess.run(["docker", "compose", "restart", "api", "db"],  # noqa: S603, S607
+                           cwd=UYGULAMA_KLASORU, check=True, capture_output=True)
+            _hazir_bekle(istemci)
+
             assert _durum(istemci, belirtecler) == once
             assert _giris(istemci) == 200
         finally:
