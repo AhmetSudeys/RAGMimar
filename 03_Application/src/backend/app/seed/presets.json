@@ -1,0 +1,58 @@
+{
+  "sablonlar": [
+    {
+      "name": "Türkçe – Tamamen Yerel",
+      "description": "Bütün bileşenler yerelde çalışır, hiçbir veri dışarı gönderilmez. Çok dilli embedding, hibrit arama, çok dilli reranker ve yerel LLM içerir. Yüksek gizlilikli Türkçe projeler için başlangıç noktasıdır.",
+      "nodes": {
+        "N1": "Karma Yükleyici",
+        "N2": "Recursive Splitter, token tabanlı",
+        "N3": "multilingual-e5-large (HuggingFace)",
+        "N4": "Chroma",
+        "N5": "Hibrit, BM25 ve benzerlik",
+        "N6": "BGE Reranker v2 M3",
+        "N7": "Qwen2.5 7B Instruct (Ollama)"
+      },
+      "params": {
+        "chunk_size": 512,
+        "chunk_overlap": 50,
+        "top_k": 5
+      }
+    },
+    {
+      "name": "İngilizce – Bulut API",
+      "description": "Embedding ve LLM bulut API'leri üzerinden çalışır. Benzerlik araması kullanır, reranker yoktur. İngilizce dokümanlarla hızlı prototip için uygundur.",
+      "nodes": {
+        "N1": "PDF Yükleyici (PyPDFLoader)",
+        "N2": "Recursive Splitter, token tabanlı",
+        "N3": "Cohere embed-english-v3.0",
+        "N4": "FAISS",
+        "N5": "Benzerlik araması",
+        "N6": null,
+        "N7": "OpenAI GPT-4o mini"
+      },
+      "params": {
+        "chunk_size": 512,
+        "chunk_overlap": 50,
+        "top_k": 5
+      }
+    },
+    {
+      "name": "Minimum – Hızlı Başlangıç",
+      "description": "En az bileşenle çalışan şema: tek formatlı yükleyici, benzerlik araması, reranker yok ve varsayılan parametreler. Sistemi ilk kez denemek için en kısa yoldur.",
+      "nodes": {
+        "N1": "Metin ve Markdown Yükleyici (TextLoader)",
+        "N2": "Recursive Splitter, token tabanlı",
+        "N3": "OpenAI text-embedding-3-small",
+        "N4": "FAISS",
+        "N5": "Benzerlik araması",
+        "N6": null,
+        "N7": "OpenAI GPT-4o mini"
+      },
+      "params": {
+        "chunk_size": 512,
+        "chunk_overlap": 50,
+        "top_k": 5
+      }
+    }
+  ]
+}
