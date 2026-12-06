@@ -77,8 +77,11 @@ Backend içi:
     errors.py          Standart hata yanıtı ve hata kodları (NFR-08)
     cli.py             create-admin, seed, cleanup komutları
     routers/           health, admin, projects, schema, catalog, presets, codegen
+      deps.py          Proje belirteci bağımlılığı (FR-04, NFR-12)
+      yanitlar.py      Proje, şema, bulgu ve katalog yanıtlarının JSON biçimi
     services/
       tokens.py        Proje belirteci (NFR-12)
+      kunye.py         Künye doğrulaması (FR-05)
       retention.py     Saklama süresi ve temizlik (BR-10, FR-23)
       rules.py         Uyumluluk kuralları (BR-01-BR-08, BR-12), durum hesabı
       estimate.py      V ve S hesabı (BR-02, BR-12)
@@ -335,6 +338,9 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 | Y-21 | Şablon uygulamada onay | Şemada en az bir seçim varsa onay penceresi açılır. Vazgeçilirse istek hiç gönderilmez. |
 | Y-22 | Kullanılabilirlik testi | Ekip dışından en az 3 gerçek katılımcı. Gözlem formları ve süreler kanıt olarak saklanır. Sonuç uydurulmaz. |
 | Y-23 | Desteklenmeyen metot | SRS 4.3 405 durumunu saymaz. Var olan bir yola desteklenmeyen metotla gelen istek, örneğin `GET /api/projects`, 405 METHOD_NOT_ALLOWED ile standart hata gövdesini döndürür. NFR-08 bütün 4xx yanıtlarının standart gövdeyi taşımasını istediği için bu kod da tabloya eklendi. |
+| Y-24 | Boş slug | Y-17'ye göre slug boş kalırsa, örneğin "!!!" adında, `proje` kullanılır: `proje_v1.zip`. Baştaki ve sondaki tireler de atılır. |
+| Y-25 | Kritik bulgusu olmayan düğümün alternatifleri | FR-12 listesi yalnızca Kritik bulgusu olan düğüm için hesaplanır. Kritik yoksa uç nokta 200 döner, `has_critical` false ve liste boştur; "Uyumlu bileşen bulunamadı" mesajı yalnızca Kritik varken ve aday yokken verilir. Bilinmeyen düğüm 404 olur. |
+| Y-26 | Aynı içerikli şema kaydı | Gönderilen seçimler ve parametreler güncel sürümle birebir aynıysa yeni sürüm oluşturulmaz, durum ve son değişiklik zamanı değişmez. Böylece kod üretildikten sonra değişiklik yapılmadıkça durum KOD_ÜRETİLDİ kalır. |
 
 ## 10. Test kuralları
 
