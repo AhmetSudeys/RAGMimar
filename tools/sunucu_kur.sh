@@ -17,7 +17,10 @@ if [ ! -f .env ]; then
   echo ".env oluşturuldu"
 fi
 DC="sudo docker compose -p ragmimar -f docker-compose.yml -f docker-compose.sunucu.yml"
-$DC up -d --build --remove-orphans
+# Tünel yeniden başlarsa genel adres değişir (Vercel yönlendirmesi de ona bağlı); deploy tünele dokunmaz,
+# yalnızca yoksa başlatır.
+$DC up -d --build --no-deps db api web
+$DC up -d --no-recreate tunnel
 sudo docker image prune -f > /dev/null
 # Hızlı tünel adresi her yeniden başlatmada değişir; son adres loglardan okunur.
 for _ in $(seq 1 30); do
