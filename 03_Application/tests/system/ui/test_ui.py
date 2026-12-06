@@ -75,7 +75,8 @@ def test_proje_baglantisi_penceresi(sayfa, istemci):
     ekran(sayfa, "g1_1_kunye")
     sayfa.locator("form button[type=submit]").click()
 
-    baglanti = sayfa.get_by_label("Proje bağlantısı")
+    # Diyalog da aynı adla etiketli; alan rolüyle seçilir.
+    baglanti = sayfa.get_by_role("textbox", name="Proje bağlantısı")
     expect(baglanti).to_have_value(re.compile(r"/p/[A-Za-z0-9_-]{43}$"))
     expect(sayfa.get_by_text("Son değişiklikten 30 gün sonra silinir")).to_be_visible()
     sayfa.get_by_role("button", name="Kopyala").click()
