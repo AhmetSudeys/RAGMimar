@@ -576,3 +576,13 @@ button.asama:hover {
   border-bottom: 1px solid var(--cizgi);
   vertical-align: top;
 }
+
+/* Kod önizleme (FR-15) */
+.sayfa.genis { max-width: 1280px; }
+.kod-govde { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start; }
+.dosya-agaci ul { list-style: none; margin: 0; padding: 0; }
+.secili-dosya { font-weight: 700; text-decoration: underline; }
+.dosya-icerigi { min-width: 0; }
+.kod-blogu { overflow-x: auto; padding: 0.75rem; border-radius: 6px; background: #f6f8fa; font-size: 0.85rem; line-height: 1.45; }
+.mermaid-diyagram { overflow-x: auto; margin: 0.5rem 0 1rem; }
+.markdown table { margin: 0.5rem 0; }

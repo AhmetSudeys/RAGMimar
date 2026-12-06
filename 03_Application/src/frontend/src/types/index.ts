@@ -139,3 +139,12 @@ export interface HataGovdesi {
   message: string
   details: HataDetayi[]
 }
+
+/** GET /api/p/{belirteç}/files ve POST generate yanıtı (FR-14, FR-15, Y-27). */
+export interface KodDosyalari {
+  generated: boolean
+  version: number | null
+  current: boolean
+  status: ProjeDurumu
+  files: string[]
+}

@@ -21,11 +21,16 @@ function hataGovdesiMi(deger: unknown): deger is HataGovdesi {
   return typeof g.error_code === 'string' && typeof g.message === 'string' && Array.isArray(g.details)
 }
 
-let yoneticiJwt: string | null = null
+const JWT_ANAHTARI = 'ragmimar.yoneticiJwt'
 
-/** Yönetici girişinden sonra çağrılır; JWT yalnızca bellekte tutulur. */
+/** Yönetici JWT'si oturum boyunca sessionStorage'da tutulur; null verilirse silinir (çıkış, 401). */
 export function yoneticiJwtAyarla(jwt: string | null): void {
-  yoneticiJwt = jwt
+  if (jwt) sessionStorage.setItem(JWT_ANAHTARI, jwt)
+  else sessionStorage.removeItem(JWT_ANAHTARI)
+}
+
+export function yoneticiJwt(): string | null {
+  return sessionStorage.getItem(JWT_ANAHTARI)
 }
 
 interface IstekSecenekleri {
@@ -66,7 +71,8 @@ async function jsonOku<T>(yanit: Response): Promise<T> {
 export async function istek<T>(yol: string, secenekler: IstekSecenekleri = {}): Promise<T> {
   const basliklar: Record<string, string> = { Accept: 'application/json' }
   if (secenekler.body !== undefined) basliklar['Content-Type'] = 'application/json'
-  if (secenekler.yonetici && yoneticiJwt) basliklar.Authorization = `Bearer ${yoneticiJwt}`
+  const jwt = secenekler.yonetici ? yoneticiJwt() : null
+  if (jwt) basliklar.Authorization = `Bearer ${jwt}`
   const yanit = await gonder(yol, {
     method: secenekler.method ?? 'GET',
     headers: basliklar,
