@@ -1,0 +1,16 @@
+# Üretilen RAG hattının yapılandırması.
+chunk_overlap: {{ params.chunk_overlap }}
+chunk_size: {{ params.chunk_size }}
+nodes:
+{% for ad, d in n.items() %}
+{% if d %}
+  {{ ad }}:
+    class: {{ d.yol | py }}
+    deployment: {{ d.dagitim | py }}
+    model: {{ d.model | py }}
+    name: {{ d.ad | py }}
+{% else %}
+  {{ ad }}: null
+{% endif %}
+{% endfor %}
+top_k: {{ params.top_k }}

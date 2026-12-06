@@ -1,0 +1,213 @@
+"""Seçili bileşenleri config.yaml'a göre kuran fabrika fonksiyonları. Anahtarlar yalnızca ortam değişkenlerinden okunur."""
+{% set cohere = n.N3.sinif == "CohereEmbeddings" or (n.N6 and n.N6.sinif == "CohereRerank") %}
+{% if parca_dosyasi %}
+import json
+{% endif %}
+import os
+from pathlib import Path
+
+import yaml
+from dotenv import load_dotenv
+{% if n.N6 %}
+from langchain_classic.retrievers import ContextualCompressionRetriever
+{% if n.N6.sinif == "HuggingFaceCrossEncoder" %}
+from langchain_classic.retrievers.document_compressors import CrossEncoderReranker
+{% endif %}
+{% endif %}
+{% if arama == "hybrid" %}
+from langchain_classic.retrievers import EnsembleRetriever
+{% endif %}
+{% if n.N7.sinif == "ChatAnthropic" %}
+from langchain_anthropic import ChatAnthropic
+{% endif %}
+{% if cohere %}
+{% if n.N3.sinif == "CohereEmbeddings" %}
+from langchain_cohere import CohereEmbeddings
+{% endif %}
+{% if n.N6 and n.N6.sinif == "CohereRerank" %}
+from langchain_cohere import CohereRerank
+{% endif %}
+{% endif %}
+{% if n.N4.sinif == "Chroma" %}
+from langchain_chroma import Chroma
+{% endif %}
+{% if parca_dosyasi %}
+from langchain_community.retrievers import BM25Retriever
+from langchain_core.documents import Document
+{% endif %}
+{% if n.N4.sinif == "FAISS" %}
+from langchain_community.vectorstores import FAISS
+{% endif %}
+{% if n.N6 and n.N6.sinif == "HuggingFaceCrossEncoder" %}
+from langchain_community.cross_encoders import HuggingFaceCrossEncoder
+{% endif %}
+{% if n.N3.sinif == "HuggingFaceEmbeddings" %}
+from langchain_community.embeddings import HuggingFaceEmbeddings
+{% endif %}
+{% if n.N7.sinif == "ChatOllama" %}
+from langchain_ollama import ChatOllama
+{% endif %}
+{% if n.N7.sinif == "ChatOpenAI" %}
+from langchain_openai import ChatOpenAI
+{% endif %}
+{% if n.N3.sinif == "OpenAIEmbeddings" %}
+from langchain_openai import OpenAIEmbeddings
+{% endif %}
+{% if n.N4.sinif == "PGVector" %}
+from langchain_postgres import PGVector
+{% endif %}
+{% if n.N4.sinif == "QdrantVectorStore" %}
+from langchain_qdrant import QdrantVectorStore
+{% endif %}
+{% for y in yukleyiciler %}
+from langchain_community.document_loaders import {{ y.sinif }}
+{% endfor %}
+from langchain_text_splitters import {{ "RecursiveCharacterTextSplitter" if n.N2.sinif == "RecursiveCharacterTextSplitter" else "TokenTextSplitter" }}
+
+load_dotenv()
+
+CONFIG_YOLU = Path(__file__).resolve().parent.parent / "config.yaml"
+{% if n.N4.sinif == "Chroma" %}
+CHROMA_KLASORU = "data/chroma"
+{% elif n.N4.sinif == "FAISS" %}
+FAISS_KLASORU = "data/faiss"
+{% else %}
+KOLEKSIYON = "ragmimar"
+{% endif %}
+{% if parca_dosyasi %}
+PARCA_DOSYASI = Path("data/chunks.jsonl")
+{% endif %}
+# Uzantı -> (yükleyici sınıfı, yapıcı argümanları)
+YUKLEYICILER = {
+{% for y in yukleyiciler %}
+{% for u in y.uzantilar %}
+    {{ u | py }}: ({{ y.sinif }}, {{ y.kwargs | py }}),
+{% endfor %}
+{% endfor %}
+}
+
+
+def config_oku():
+    """config.yaml dosyasını okur."""
+    return yaml.safe_load(CONFIG_YOLU.read_text(encoding="utf-8"))
+
+
+def yukleyici(klasor):
+    """Klasördeki desteklenen dosyaları uzantılarına göre yükler (sabit sırayla)."""
+    belgeler = []
+    for yol in sorted(Path(klasor).rglob("*")):
+        secim = YUKLEYICILER.get(yol.suffix.lower())
+        if yol.is_file() and secim:
+            belgeler.extend(secim[0](str(yol), **secim[1]).load())
+    return belgeler
+
+
+def splitter(cfg):
+    """Token tabanlı (tiktoken cl100k_base) parçalayıcı."""
+{% if n.N2.sinif == "RecursiveCharacterTextSplitter" %}
+    return RecursiveCharacterTextSplitter.from_tiktoken_encoder(
+        encoding_name="cl100k_base", chunk_size=cfg["chunk_size"], chunk_overlap=cfg["chunk_overlap"])
+{% else %}
+    return TokenTextSplitter(
+        encoding_name="cl100k_base", chunk_size=cfg["chunk_size"], chunk_overlap=cfg["chunk_overlap"])
+{% endif %}
+
+
+def embedding(cfg):
+    """Embedding modelini kurar."""
+    model = cfg["nodes"]["N3"]["model"]
+{% if n.N3.sinif == "OpenAIEmbeddings" %}
+    return OpenAIEmbeddings(model=model, api_key=os.environ["OPENAI_API_KEY"])
+{% elif n.N3.sinif == "CohereEmbeddings" %}
+    return CohereEmbeddings(model=model, cohere_api_key=os.environ["COHERE_API_KEY"])
+{% else %}
+    return HuggingFaceEmbeddings(model_name=model)
+{% endif %}
+
+
+def vektor_deposu(cfg, emb, parcalar=None):
+    """Parçalar verilirse depoyu oluşturup kaydeder, verilmezse mevcut depoyu açar."""
+{% if n.N4.sinif == "Chroma" %}
+    if parcalar is None:
+        return Chroma(persist_directory=CHROMA_KLASORU, embedding_function=emb)
+    return Chroma.from_documents(parcalar, emb, persist_directory=CHROMA_KLASORU)
+{% elif n.N4.sinif == "FAISS" %}
+    if parcalar is None:
+        # Dosyayı bu betik üretir, yerel dosya olduğu için seri durumdan çıkarma güvenlidir.
+        return FAISS.load_local(FAISS_KLASORU, emb, allow_dangerous_deserialization=True)
+    depo = FAISS.from_documents(parcalar, emb)
+    depo.save_local(FAISS_KLASORU)
+    return depo
+{% elif n.N4.sinif == "PGVector" %}
+    baglanti = os.environ["PGVECTOR_CONNECTION"]
+    if parcalar is None:
+        return PGVector(embeddings=emb, collection_name=KOLEKSIYON, connection=baglanti)
+    return PGVector.from_documents(parcalar, emb, collection_name=KOLEKSIYON, connection=baglanti)
+{% else %}
+    url = os.environ["QDRANT_URL"]
+    anahtar = os.environ["QDRANT_API_KEY"]
+    if parcalar is None:
+        return QdrantVectorStore.from_existing_collection(
+            embedding=emb, collection_name=KOLEKSIYON, url=url, api_key=anahtar)
+    return QdrantVectorStore.from_documents(
+        parcalar, emb, collection_name=KOLEKSIYON, url=url, api_key=anahtar)
+{% endif %}
+{% if parca_dosyasi %}
+
+
+def parcalari_yaz(parcalar):
+    """Parçaları BM25 için data/chunks.jsonl dosyasına sabit sırayla yazar."""
+    PARCA_DOSYASI.parent.mkdir(parents=True, exist_ok=True)
+    with PARCA_DOSYASI.open("w", encoding="utf-8") as dosya:
+        for parca in parcalar:
+            satir = {"page_content": parca.page_content, "metadata": parca.metadata}
+            dosya.write(json.dumps(satir, ensure_ascii=False, sort_keys=True, default=str) + "\n")
+
+
+def _bm25(cfg):
+    with PARCA_DOSYASI.open(encoding="utf-8") as dosya:
+        belgeler = [Document(**json.loads(satir)) for satir in dosya if satir.strip()]
+    return BM25Retriever.from_documents(belgeler, k=cfg["top_k"])
+{% endif %}
+
+
+def retriever(cfg, depo):
+    """Seçili arama yöntemine göre retriever kurar; top_k hepsine uygulanır."""
+{% if arama == "similarity" %}
+    return depo.as_retriever(search_type="similarity", search_kwargs={"k": cfg["top_k"]})
+{% elif arama == "mmr" %}
+    return depo.as_retriever(search_type="mmr", search_kwargs={"k": cfg["top_k"]})
+{% elif arama == "bm25" %}
+    return _bm25(cfg)
+{% else %}
+    yogun = depo.as_retriever(search_type="similarity", search_kwargs={"k": cfg["top_k"]})
+    return EnsembleRetriever(retrievers=[_bm25(cfg), yogun], weights=[0.5, 0.5])
+{% endif %}
+
+
+def reranker(cfg, getirici):
+    """Seçili yeniden sıralayıcıyla getiriciyi sarar."""
+{% if n.N6 and n.N6.sinif == "CohereRerank" %}
+    sirala = CohereRerank(model=cfg["nodes"]["N6"]["model"], cohere_api_key=os.environ["COHERE_API_KEY"],
+                          top_n=cfg["top_k"])
+    return ContextualCompressionRetriever(base_compressor=sirala, base_retriever=getirici)
+{% elif n.N6 %}
+    model = HuggingFaceCrossEncoder(model_name=cfg["nodes"]["N6"]["model"])
+    sirala = CrossEncoderReranker(model=model, top_n=cfg["top_k"])
+    return ContextualCompressionRetriever(base_compressor=sirala, base_retriever=getirici)
+{% else %}
+    return getirici
+{% endif %}
+
+
+def llm(cfg):
+    """Yanıt üreten dil modelini kurar."""
+    model = cfg["nodes"]["N7"]["model"]
+{% if n.N7.sinif == "ChatOpenAI" %}
+    return ChatOpenAI(model=model, api_key=os.environ["OPENAI_API_KEY"])
+{% elif n.N7.sinif == "ChatAnthropic" %}
+    return ChatAnthropic(model=model, api_key=os.environ["ANTHROPIC_API_KEY"])
+{% else %}
+    return ChatOllama(model=model, base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
+                      num_ctx={{ n.N7.ozellikler.context_window }})
+{% endif %}
