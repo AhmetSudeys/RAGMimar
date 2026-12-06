@@ -39,7 +39,7 @@ def uygulama():
     """Her test için yeni bir FastAPI uygulaması; teste özel route eklenebilir."""
     from app.main import create_app
 
-    return create_app()
+    return create_app(zamanlayici=False)
 
 
 @pytest.fixture

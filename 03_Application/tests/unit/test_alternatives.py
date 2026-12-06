@@ -41,11 +41,13 @@ def test_baska_dugum_ve_pasif():
     assert _adlar(compatible_alternatives(KUNYE, SEMA, "N3", [c, b, a])) == ["A", "B"]
 
 
+@pytest.mark.tc("TC-UT-89")
 def test_farkli_dugum_turundeki_adaylar_elenir():
     adaylar = [bilesen("N7", "Yanlış Tür", languages=["tr"]), bilesen("N3", "Doğru Tür", languages=["tr"])]
     assert _adlar(compatible_alternatives(KUNYE, SEMA, "N3", adaylar)) == ["Doğru Tür"]
 
 
+@pytest.mark.tc("TC-UT-90")
 def test_dugumun_kendi_kurali_degerlendirilir():
     # N2 için Kritik, chunk_size'ın N3 max_token değerini aşmasından doğar (BR-04, düğüm N2).
     s = sema(params={"chunk_size": 1024}, N3=bilesen("N3", max_token=512))
@@ -54,17 +56,20 @@ def test_dugumun_kendi_kurali_degerlendirilir():
     assert compatible_alternatives(kunye(), s, "N2", adaylar) == []
 
 
+@pytest.mark.tc("TC-UT-91")
 def test_bilinmeyen_dugum_hata_verir():
     with pytest.raises(ValueError):
         compatible_alternatives(KUNYE, SEMA, "N8", [])
 
 
+@pytest.mark.tc("TC-UT-92")
 def test_asil_sema_degismez():
     aday = bilesen("N3", "Türkçe Model", languages=["tr"])
     compatible_alternatives(KUNYE, SEMA, "N3", [aday])
     assert SEMA.nodes["N3"].name == "English Only"
 
 
+@pytest.mark.tc("TC-UT-93")
 def test_turkce_alfabetik_siralama():
     adlar = ["Ölçek", "Ozan", "Çapa", "Cohere", "Dense", "ırmak", "İnce", "BM25", "bge", "Qdrant", "Rerank"]
     assert sorted(adlar, key=turkish_sort_key) == ["bge", "BM25", "Cohere", "Çapa", "Dense", "ırmak", "İnce",

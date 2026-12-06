@@ -16,6 +16,7 @@ def _alanlar(hatalar):
     return [h["field"] for h in hatalar]
 
 
+@pytest.mark.tc("TC-UT-84")
 def test_varsayilan_parametreler_gecerli():
     assert _hatalar() == []
 
@@ -84,11 +85,13 @@ def test_top_k_ust_sinir():
     assert hatalar[0]["rule"] == "BR-06"
 
 
+@pytest.mark.tc("TC-UT-85")
 def test_eksik_alanlar_ve_birden_fazla_hata_tek_listede():
     assert _alanlar(validate_params({})) == ["chunk_size", "chunk_overlap", "top_k"]
     assert _alanlar(_hatalar(chunk_size=99, chunk_overlap=-1, top_k=51)) == ["chunk_size", "chunk_overlap", "top_k"]
 
 
+@pytest.mark.tc("TC-UT-86")
 def test_chunk_size_gecersizken_overlap_yalnizca_negatiflik_icin_kontrol_edilir():
     # chunk_size bilinmediğinde üst sınır uygulanamaz; geçerli bir tam sayı ek hata üretmez.
     assert _alanlar(_hatalar(chunk_size=5000, chunk_overlap=1000)) == ["chunk_size"]

@@ -21,6 +21,7 @@ MILYON_DEPO = bilesen("N4", "Milyonluk Depo", max_vectors=1_000_000)
 
 # --- Varsayılan şema ve sabitler ---
 
+@pytest.mark.tc("TC-UT-77")
 def test_varsayilan_sema_yalnizca_br12_bilgi_uretir():
     sonuc = evaluate(kunye(), sema())
     assert [(b.rule_id, b.severity, b.node) for b in sonuc.findings] == [("BR-12", BILGI, "N4")]
@@ -28,6 +29,7 @@ def test_varsayilan_sema_yalnizca_br12_bilgi_uretir():
     assert sonuc.missing == []
 
 
+@pytest.mark.tc("TC-UT-78")
 def test_sabitler_veri_modeliyle_ayni():
     assert {rules.TASLAK, rules.GECERSIZ, rules.GECERLI, rules.KOD_URETILDI} == set(models.PROJE_DURUMLARI)
     assert {rules.KRITIK, rules.UYARI, rules.BILGI} == set(models.BULGU_SEVIYELERI)
@@ -257,6 +259,7 @@ def test_br12_api_depoda_uyari_yok():
     assert [(b.severity, b.node) for b in bulgular] == [(BILGI, "N4")]
 
 
+@pytest.mark.tc("TC-UT-79")
 def test_br12_bilgi_bulgusu_gb_metnini_tasir():
     bulgu = kurala_gore(evaluate(v_kunye(200_000), v_sema()).findings, "BR-12")[0]
     assert bulgu.measured == "0,76 GB"
@@ -308,6 +311,7 @@ def test_bulgu_alanlari():
     assert {"BR-01", "BR-02", "BR-03", "BR-04", "BR-05", "BR-06", "BR-08", "BR-12", "FR-18"} <= tum_kurallar
 
 
+@pytest.mark.tc("TC-UT-80")
 def test_bulgular_dugum_ve_seviye_sirasiyla():
     k, s = next(_cok_bulgulu_semalar())
     bulgular = evaluate(k, s).findings
@@ -315,6 +319,7 @@ def test_bulgular_dugum_ve_seviye_sirasiyla():
     assert anahtarlar == sorted(anahtarlar)
 
 
+@pytest.mark.tc("TC-UT-81")
 def test_gecersiz_parametreyle_evaluate_hata_verir():
     with pytest.raises(ValueError, match="chunk_size"):
         evaluate(kunye(), sema(params={"chunk_size": 99}))

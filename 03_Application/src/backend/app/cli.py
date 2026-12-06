@@ -4,7 +4,7 @@ Komutlar:
   migrate       Veritabanı göçlerini en son sürüme uygular (Alembic upgrade head).
   create-admin  Yönetici hesabı oluşturur; parola BR-11'e uymalı (FR-01). P11'de eklenecek.
   seed          Başlangıç kataloğunu ve hazır şablonları yükler; --perf yük testi verisi ekler.
-  cleanup       Saklama süresi dolan projeleri kalıcı olarak siler (BR-10, Y-20). P07'de eklenecek.
+  cleanup       Saklama süresi dolan projeleri kalıcı olarak siler (BR-10, Y-20).
 """
 import argparse
 import sys
@@ -37,6 +37,16 @@ def seed_komutu(args: argparse.Namespace) -> int:
     return 0
 
 
+def cleanup_komutu(_: argparse.Namespace) -> int:
+    from app.db import get_sessionmaker
+    from app.services.retention import cleanup
+
+    with get_sessionmaker()() as oturum:
+        silinen = cleanup(oturum)
+    print(f"Temizlik tamamlandı: {silinen} proje silindi.")
+    return 0
+
+
 def _henuz_yok(adim: str) -> Callable[[argparse.Namespace], int]:
     def komut(args: argparse.Namespace) -> int:
         print(f"'{args.komut}' komutu henüz uygulanmadı ({adim}).", file=sys.stderr)
@@ -62,7 +72,7 @@ def parser_olustur() -> argparse.ArgumentParser:
     seed.set_defaults(calistir=seed_komutu)
 
     alt.add_parser("cleanup", help="Saklama süresi dolan projeleri siler (BR-10, Y-20)").set_defaults(
-        calistir=_henuz_yok("P07"))
+        calistir=cleanup_komutu)
     return parser
 
 
