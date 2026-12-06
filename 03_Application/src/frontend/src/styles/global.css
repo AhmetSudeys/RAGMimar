@@ -323,3 +323,256 @@ button.asama:hover {
   background: var(--yuzey);
   color-scheme: light;
 }
+
+/* --- Künye formu, içe aktarma ve şema editörü (P10) --- */
+.dar {
+  max-width: 720px;
+}
+.kucuk {
+  font-size: 0.8rem;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.form label,
+.form legend {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--yuzey);
+}
+.form [aria-invalid='true'] {
+  border-color: var(--hata);
+}
+.form fieldset {
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+.form .secenek {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0 1rem 0 0;
+  font-weight: 400;
+}
+.form .secenek input {
+  width: auto;
+}
+.iki-sutun,
+.uc-sutun {
+  display: grid;
+  gap: 0.75rem;
+}
+.iki-sutun {
+  grid-template-columns: 1fr 1fr;
+}
+.uc-sutun {
+  grid-template-columns: repeat(3, 1fr);
+}
+.diyalog textarea,
+.diyalog select {
+  font: inherit;
+}
+.diyalog .form input[type='checkbox'] {
+  width: auto;
+}
+.diyalog:has(.form) {
+  width: min(640px, 92vw);
+}
+.baglanti-satiri {
+  display: flex;
+  gap: 0.5rem;
+}
+.hata-kutusu {
+  border: 1px solid var(--hata);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  background: #fdf1f0;
+}
+.hata-kutusu ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+.uyari-metni {
+  color: #8a5a00;
+}
+.dugme-tehlike {
+  color: var(--hata);
+  border-color: var(--hata);
+}
+.dugme:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.kart {
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.kart h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+.rozet {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  color: #fff;
+  margin-left: 0.35rem;
+}
+.rozet-kirmizi {
+  background: #c62828;
+}
+.rozet-sari {
+  background: #e0a800;
+  color: #1d2330;
+}
+.rozet-yesil {
+  background: #2e7d32;
+}
+.rozet-mavi {
+  background: var(--vurgu);
+}
+.rozet-gri {
+  background: #8a93a3;
+}
+
+.editor-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.editor-ust h1 {
+  margin-bottom: 0.2rem;
+}
+.editor-dugmeler {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.engeller {
+  border: 1px solid #e0a800;
+  background: #fff8e1;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+}
+.engeller ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+.editor-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+.editor-sol,
+.editor-sag {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.editor-akis {
+  height: 340px;
+}
+.editor-dugum {
+  min-height: 92px;
+  gap: 0.15rem;
+}
+.dugum-bilesen {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+.dugum-alt .etiket {
+  margin-left: 0;
+}
+.bilesen-listesi,
+.liste {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
+.bilesen-satiri {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.bilesen-satiri:hover {
+  background: var(--zemin);
+}
+.bilesen-incelenen {
+  border-color: var(--vurgu);
+}
+.bilesen-secili {
+  background: var(--vurgu-acik);
+  font-weight: 600;
+}
+.ozellik-karti {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85rem;
+}
+.ozellik-karti div {
+  display: contents;
+}
+.ozellik-karti dt {
+  color: var(--soluk);
+}
+.ozellik-karti dd {
+  margin: 0;
+}
+.kart .dugme + .dugme {
+  margin-left: 0.5rem;
+}
+.alternatifler {
+  margin: 0.5rem 0;
+}
+.sablon {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--cizgi);
+}
+.sablon p {
+  margin: 0.15rem 0 0;
+}
+.tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.tablo th,
+.tablo td {
+  text-align: left;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--cizgi);
+  vertical-align: top;
+}

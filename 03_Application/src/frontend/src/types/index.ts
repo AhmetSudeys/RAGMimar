@@ -24,12 +24,28 @@ export interface Kunye {
 
 export interface Proje extends Kunye {
   status: ProjeDurumu
+  remaining_days: number
+  retention_info: string
   created_at: string
   last_modified_at: string
 }
 
-/** Seçilmemiş düğüm null olur. */
+/** POST /api/projects ve /api/projects/import yanıtı. Belirteç yalnızca burada görünür. */
+export interface OlusturmaYaniti {
+  token: string
+  path: string
+  project: Proje
+}
+
+/** Kayıt için gönderilen seçim; seçilmemiş düğüm null olur. */
 export type Dugumler = Record<DugumId, { component_id: number } | null>
+
+export interface SeciliBilesen {
+  component_id: number
+  name: string
+  deployment: Dagitim
+  status: 'aktif' | 'pasif'
+}
 
 export interface Parametreler {
   chunk_size: number
@@ -37,21 +53,61 @@ export interface Parametreler {
   top_k: number
 }
 
-export interface Sema {
-  version_no: number
-  nodes: Dugumler
+export interface Bulgu {
+  rule_id: string
+  severity: BulguSeviyesi
+  node: DugumId
+  message: string
+  measured: string
+  allowed: string
+}
+
+/** FR-20 depolama tahmini. */
+export interface Tahmin {
+  computed: boolean
+  vector_count: number | null
+  dimension: number | null
+  size_bytes: number | null
+  size_gb: string | null
+  text: string
+}
+
+/** GET/PUT /schema, şablon uygulama ve geri yükleme yanıtı. */
+export interface SemaDurumu {
+  version: number
+  source: SurumKaynagi
+  created_at: string
+  nodes: Record<DugumId, SeciliBilesen | null>
   params: Parametreler
+  status: ProjeDurumu
+  missing: DugumId[]
+  findings: Bulgu[]
+  estimate: Tahmin
+  remaining_days: number
+}
+
+export interface SurumOzeti {
+  version: number
   source: SurumKaynagi
   created_at: string
 }
 
-export interface Bulgu {
-  rule_id: string
-  severity: BulguSeviyesi
-  node: DugumId | null
-  message: string
-  measured: string | null
-  allowed: string | null
+export interface Alternatifler {
+  node: DugumId
+  has_critical: boolean
+  alternatives: KatalogBileseni[]
+  message: string | null
+}
+
+export interface HazirSablon {
+  id: number
+  name: string
+  description: string
+  nodes: Record<DugumId, { component_id: number; name: string | null } | null>
+  params: Parametreler
+  available: boolean
+  unavailable_nodes: DugumId[]
+  status_text: string | null
 }
 
 export interface KatalogBileseni {
@@ -73,6 +129,9 @@ export interface HataDetayi {
   rule?: string
   allowed?: string
   message?: string
+  component_id?: number
+  line?: number
+  column?: number
 }
 
 export interface HataGovdesi {

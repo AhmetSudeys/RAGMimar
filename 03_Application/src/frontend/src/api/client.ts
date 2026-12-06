@@ -35,35 +35,18 @@ interface IstekSecenekleri {
   yonetici?: boolean
 }
 
-/** /api altındaki uç noktalara JSON isteği atar. 2xx dışındaki yanıtlarda ApiError fırlatır. */
-export async function istek<T>(yol: string, secenekler: IstekSecenekleri = {}): Promise<T> {
-  if (!yol.startsWith('/api/')) throw new Error(`İstek yolu /api/ ile başlamalı: ${yol}`)
-  const basliklar: Record<string, string> = { Accept: 'application/json' }
-  if (secenekler.body !== undefined) basliklar['Content-Type'] = 'application/json'
-  if (secenekler.yonetici && yoneticiJwt) basliklar.Authorization = `Bearer ${yoneticiJwt}`
+const AG_HATASI: HataGovdesi = { error_code: 'NETWORK_ERROR', message: 'Sunucuya ulaşılamadı.', details: [] }
 
+async function gonder(yol: string, init: RequestInit): Promise<Response> {
+  if (!yol.startsWith('/api/')) throw new Error(`İstek yolu /api/ ile başlamalı: ${yol}`)
   let yanit: Response
   try {
-    yanit = await fetch(yol, {
-      method: secenekler.method ?? 'GET',
-      headers: basliklar,
-      body: secenekler.body === undefined ? undefined : JSON.stringify(secenekler.body),
-    })
+    yanit = await fetch(yol, init)
   } catch {
-    throw new ApiError(0, { error_code: 'NETWORK_ERROR', message: 'Sunucuya ulaşılamadı.', details: [] })
+    throw new ApiError(0, AG_HATASI)
   }
-
-  const metin = await yanit.text()
-  let govde: unknown = null
-  if (metin) {
-    try {
-      govde = JSON.parse(metin)
-    } catch {
-      govde = null
-    }
-  }
-
   if (!yanit.ok) {
+    const govde: unknown = await yanit.json().catch(() => null)
     if (hataGovdesiMi(govde)) throw new ApiError(yanit.status, govde)
     throw new ApiError(yanit.status, {
       error_code: 'UNEXPECTED_RESPONSE',
@@ -71,5 +54,48 @@ export async function istek<T>(yol: string, secenekler: IstekSecenekleri = {}): 
       details: [],
     })
   }
-  return govde as T
+  return yanit
+}
+
+async function jsonOku<T>(yanit: Response): Promise<T> {
+  const metin = await yanit.text()
+  return (metin ? JSON.parse(metin) : null) as T
+}
+
+/** /api altındaki uç noktalara JSON isteği atar. 2xx dışındaki yanıtlarda ApiError fırlatır. */
+export async function istek<T>(yol: string, secenekler: IstekSecenekleri = {}): Promise<T> {
+  const basliklar: Record<string, string> = { Accept: 'application/json' }
+  if (secenekler.body !== undefined) basliklar['Content-Type'] = 'application/json'
+  if (secenekler.yonetici && yoneticiJwt) basliklar.Authorization = `Bearer ${yoneticiJwt}`
+  const yanit = await gonder(yol, {
+    method: secenekler.method ?? 'GET',
+    headers: basliklar,
+    body: secenekler.body === undefined ? undefined : JSON.stringify(secenekler.body),
+  })
+  return jsonOku<T>(yanit)
+}
+
+/** Dosyayı multipart/form-data olarak 'file' alanında gönderir (FR-22). */
+export async function dosyaGonder<T>(yol: string, dosya: File): Promise<T> {
+  const form = new FormData()
+  form.append('file', dosya)
+  const yanit = await gonder(yol, { method: 'POST', headers: { Accept: 'application/json' }, body: form })
+  return jsonOku<T>(yanit)
+}
+
+/** Yanıtı dosya olarak indirir; dosya adı Content-Disposition başlığından alınır (FR-21). */
+export async function dosyaIndir(yol: string, yedekAd: string): Promise<void> {
+  const yanit = await gonder(yol, { method: 'GET' })
+  const ad = /filename="([^"]+)"/.exec(yanit.headers.get('Content-Disposition') ?? '')?.[1] ?? yedekAd
+  const url = URL.createObjectURL(await yanit.blob())
+  const a = document.createElement('a')
+  a.href = url
+  a.download = ad
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+/** Hata mesajı: ApiError ise sunucunun mesajı, değilse genel mesaj. */
+export function hataMesaji(hata: unknown): string {
+  return hata instanceof Error ? hata.message : 'Beklenmeyen bir hata oluştu.'
 }
