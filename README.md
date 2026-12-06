@@ -95,10 +95,10 @@ docker compose exec api python -m app.cli create-admin --email yonetici@ornek.co
 |---|---|---|
 | Birim | `pytest -m unit` | Veritabanı gerekmez |
 | Entegrasyon | `pytest -m "integration and not slow"` | `docker compose up -d db` gerekir |
-| Kalıcılık (TC-IT-30, NFR-11) | `..	ools\kalicilik_testi.ps1` | Çalışan Docker Compose sistemi ve bir yönetici hesabı gerekir; konteynerleri yeniden başlatır |
+| Kalıcılık (TC-IT-30, NFR-11) | `..\tools\kalicilik_testi.ps1` | Çalışan Docker Compose sistemi ve bir yönetici hesabı gerekir; konteynerleri yeniden başlatır |
 | Birim ve entegrasyon, kapsamla | `pytest -m "(unit or integration) and not slow" --cov --cov-report=html --cov-report=xml` | Rapor `htmlcov/index.html` |
-| Kapsam eşikleri | `python ..	ools\kalite_kontrol.py kapsam coverage.xml` | Statement %80, branch %70 |
-| NFR-10 eşikleri | `python ..	ools\kalite_kontrol.py karmasiklik` | Fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu |
+| Kapsam eşikleri | `python ..\tools\kalite_kontrol.py kapsam coverage.xml` | Statement %80, branch %70 |
+| NFR-10 eşikleri | `python ..\tools\kalite_kontrol.py karmasiklik` | Fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu |
 
 Her otomatik test, `02_Test_Planning/kaynak/test_cases.yaml` içindeki ID'sini `@pytest.mark.tc("TC-UT-05")` işaretiyle taşır; ID JUnit çıktısına da yazılır.
 
