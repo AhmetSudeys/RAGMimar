@@ -64,9 +64,14 @@ export function KodOnizleme() {
     }
   }, [taban, hataIsle])
 
-  // Şema editöründeki "Kod Üret" düğmesiyle gelindiyse üretim hemen başlar.
+  // Şema editöründeki "Kod Üret" düğmesiyle gelindiyse üretim hemen başlar. İstek gönderilince yönlendirme
+  // durumu silinir; sayfa yenilenince kod yeniden üretilmez, yalnızca mevcut üretim gösterilir (BUG-03).
   const uretIstendi = (konum.state as { uret?: boolean } | null)?.uret === true
   useEffect(() => {
+    if (uretIstendi) {
+      // React Router durumu history.state.usr içinde tutar; yeniden çizim tetiklemeden silinir.
+      window.history.replaceState({ ...window.history.state, usr: null }, '')
+    }
     const ilk = uretIstendi ? istek<KodDosyalari>(`${taban}/generate`, { method: 'POST' }) : istek<KodDosyalari>(`${taban}/files`)
     ilk.then(setKod).catch(hataIsle)
   }, [taban, uretIstendi, hataIsle])
