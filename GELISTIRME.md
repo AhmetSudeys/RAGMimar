@@ -341,6 +341,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 | Y-24 | Boş slug | Y-17'ye göre slug boş kalırsa, örneğin "!!!" adında, `proje` kullanılır: `proje_v1.zip`. Baştaki ve sondaki tireler de atılır. |
 | Y-25 | Kritik bulgusu olmayan düğümün alternatifleri | FR-12 listesi yalnızca Kritik bulgusu olan düğüm için hesaplanır. Kritik yoksa uç nokta 200 döner, `has_critical` false ve liste boştur; "Uyumlu bileşen bulunamadı" mesajı yalnızca Kritik varken ve aday yokken verilir. Bilinmeyen düğüm 404 olur. |
 | Y-26 | Aynı içerikli şema kaydı | Gönderilen seçimler ve parametreler güncel sürümle birebir aynıysa yeni sürüm oluşturulmaz, durum ve son değişiklik zamanı değişmez. Böylece kod üretildikten sonra değişiklik yapılmadıkça durum KOD_ÜRETİLDİ kalır. |
+| Y-27 | Kodu üretilmemiş projede önizleme ve indirme | `GET files` 200 döner, `generated` false ve dosya listesi boştur. `GET files/{path}` ve `GET download` 409 GENERATION_BLOCKED döner. 404 seçilmedi, çünkü proje vardır ve arayüz her 404'ü "Proje bulunamadı" sayfasına çevirir. Üretilmiş projede olmayan bir dosya yolu 404 olur. |
 
 ## 10. Test kuralları
 
