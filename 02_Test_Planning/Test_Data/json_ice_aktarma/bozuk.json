@@ -15,14 +15,14 @@
   "schema": {
     "nodes": {
       "N1": {
-        "component_id": "Karma Yükleyici",
+        "component_id": 5,
         "component_name": "Karma Yükleyici"
       },
       "N2": {
-        "component_id": "Recursive Splitter, token tabanlı",
+        "component_id": 6,
         "component_name": "Recursive Splitter, token tabanlı"
       },
       "N3": {
-        "component_id": "multilingual-e5-large (HuggingFace)",
+        "component_id": 11,
         "component_name": "multilingual-e5-large (HuggingFace)"
       },
