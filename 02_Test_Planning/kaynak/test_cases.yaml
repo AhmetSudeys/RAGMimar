@@ -1151,7 +1151,7 @@ test_cases:
       - Her kaydı katalog doğrulamasından geçir.
     beklenen_sonuc: Her düğüm türünde en az 2 aktif bileşen; her pip_package ad==sürüm; N1, N2, N5 yerel; dil listeleri Y-04'e uygun; adlar tekrarsız.
     oncelik: Orta
-    otomasyon: tests/unit/test_seed.py::test_katalog_yapisi
+    otomasyon: tests/unit/test_seed_dosyalari.py::test_katalog_yapisi_her_dugumde_en_az_iki_aktif
 
   - id: TC-UT-74
     gereksinimler: [FR-19, BR-01, BR-03]
@@ -1167,7 +1167,7 @@ test_cases:
       - Türkçe – Tamamen Yerel ve İngilizce – Bulut API şablonlarını künyeyle kural motoruna ver.
     beklenen_sonuc: "Bütün şablon bileşenleri katalogda ve aktif; parametreler 512, 50, 5. Türkçe – Tamamen Yerel GEÇERLİ. İngilizce – Bulut API'de BR-01 ve BR-03 Kritik, durum GEÇERSİZ."
     oncelik: Orta
-    otomasyon: tests/unit/test_seed.py::test_sablon_kabul_kriterleri
+    otomasyon: tests/unit/test_seed_dosyalari.py::test_sablon_kabul_kriterleri
 
   - id: TC-UT-75
     gereksinimler: [FR-19, FR-18]
