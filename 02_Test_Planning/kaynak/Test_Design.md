@@ -206,7 +206,7 @@ Uyarı ve Bilgi bulguları üretimi engellemez: BR-02 Uyarı (TC-ST-18), BR-12 U
 | TASLAK | Kod üret | 409 GENERATION_BLOCKED, durum değişmez | TC-UT-45, TC-IT-17 |
 | GEÇERSİZ | Kod üret | 409 GENERATION_BLOCKED, durum değişmez | TC-UT-45, TC-IT-17, TC-ST-16 |
 
-Tablodan türetilen ek kontrol: TASLAK durumunda eksik düğüm kalmaya devam eden şema kaydı durumu TASLAK bırakır (TC-UT-40).
+Tablodan türetilen ek kontrol: TASLAK durumunda eksik düğüm sürerken yapılan şema kaydı veya künye güncellemesi durumu TASLAK bırakır. SRS 3.4 bu olayları listelemez, sonuç FR-11'deki durum kuralından gelir (TC-UT-40).
 
 ### d.4 Bütün geçişleri kapsayan test dizileri
 

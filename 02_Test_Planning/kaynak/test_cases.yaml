@@ -623,15 +623,15 @@ test_cases:
   - id: TC-UT-40
     gereksinimler: [FR-11]
     kabul_kriterleri: []
-    amac: TASLAK durumundan çıkan geçişler T1 ve T2.
+    amac: TASLAK durumundan çıkan geçişler T1 ve T2; eksik düğüm sürdükçe durumun TASLAK kalması.
     seviye: Birim
     teknik: Durum geçişi
     tur: Pozitif
     on_kosul: Önceki durum TASLAK.
-    test_verisi: "T1: şema kaydı, eksik yok, Kritik yok. T2: şema kaydı, eksik yok, Kritik var. Ayrıca şema kaydı, eksik var."
+    test_verisi: "T1: şema kaydı, eksik yok, Kritik yok. T2: şema kaydı, eksik yok, Kritik var. Ayrıca eksik düğüm sürerken şema kaydı ve künye güncellemesi."
     adimlar:
       - Her olay için next_status çağır.
-    beklenen_sonuc: T1 GEÇERLİ, T2 GEÇERSİZ, eksik düğüm varsa TASLAK kalır.
+    beklenen_sonuc: T1 GEÇERLİ, T2 GEÇERSİZ. Eksik düğüm sürerken şema kaydında da künye güncellemesinde de durum TASLAK kalır (FR-11).
     oncelik: Yüksek
     otomasyon: tests/unit/test_status.py::test_t1_t2
 
