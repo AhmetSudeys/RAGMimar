@@ -1,0 +1,272 @@
+# RAGMimar risk listesi.
+# Risk_Analysis.xlsx bu dosyadan tools/xlsx/risk_analysis.py ile üretilir. Excel elle değiştirilmez.
+# Skor = olasilik x etki. Seviye: 15 ve üstü Yüksek, 8-14 Orta, altı Düşük.
+# test_onceligi: P1 ilk test turunda, P2 ikinci turda, P3 zaman kalırsa. Proje risklerinde N/A.
+# Öncelik kuralı: taban öncelik skordan gelir; 15 ve üstü P1, 8-14 P2, altı P3.
+# Bir ürün riski, yanlış sonucu kullanıcıya hata vermeden üretebiliyorsa bir üst önceliğe çıkarılabilir.
+# Bu durumda oncelik_gerekcesi alanı zorunludur. Hiçbir risk taban önceliğin altına indirilmez.
+
+riskler:
+  - id: R-01
+    tur: Ürün
+    aciklama: Kural motorunda sınır değer hatası. Oranlı eşiklerde ondalık karşılaştırma, tavan bölme veya dahil ve hariç sınırların yanlış kodlanması yanlış bulgu seviyesi üretir.
+    ilgili_gereksinimler: [BR-02, BR-04, BR-06, BR-12, FR-11]
+    olasilik: 4
+    etki: 5
+    onlem: Eşikler tam sayı çarpımıyla hesaplanır. SRS 3.3'teki bütün örnek değerler ve sınırın iki komşusu BVA ile birim testine dönüştürülür.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+
+  - id: R-02
+    tur: Ürün
+    aciklama: Proje durum makinesinde yanlış geçiş. Örneğin GEÇERSİZ projede kod üretimine izin verilmesi veya şema değiştiği halde durumun KOD_ÜRETİLDİ kalması.
+    ilgili_gereksinimler: [FR-11, FR-14, BR-07]
+    olasilik: 4
+    etki: 4
+    onlem: SRS 3.4'teki T1-T9 ve izin verilmeyen geçişler durum geçişi tekniğiyle test dizilerine çevrilir. Durum hesabı tek bir saf fonksiyonda tutulur.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+
+  - id: R-03
+    tur: Ürün
+    aciklama: Kod üreticinin sözdizimi bozuk Python dosyası veya ayrıştırılamayan config.yaml ve requirements.txt üretmesi.
+    ilgili_gereksinimler: [NFR-03, FR-14]
+    olasilik: 3
+    etki: 5
+    onlem: 30 şemalık set üzerinde py_compile, ruff E9,F63,F7,F82 ve YAML ayrıştırma kontrolleri CI'da her push'ta çalışır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P1
+
+  - id: R-04
+    tur: Ürün
+    aciklama: Üretilen pakette, özellikle Dockerfile ve .env.example içinde, API anahtarı veya token değeri bulunması.
+    ilgili_gereksinimler: [NFR-04, FR-14]
+    olasilik: 2
+    etki: 5
+    onlem: Şablonlarda anahtarlar yalnızca os.environ ile okunur. 30 paket gitleaks detect --no-git ve regex kontrolüyle taranır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P2
+
+  - id: R-05
+    tur: Ürün
+    aciklama: Proje belirtecinin tahmin edilmesi, veritabanına açık yazılması veya loglarda tam haliyle görünmesi. Belirteci ele geçiren projeyi okur ve siler.
+    ilgili_gereksinimler: [NFR-12, FR-04]
+    olasilik: 2
+    etki: 5
+    onlem: secrets.token_urlsafe(32), yalnızca SHA-256 özeti saklanır. 10.000 üretimde çakışma testi, veritabanı ve log taraması yapılır.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-06
+    tur: Ürün
+    aciklama: Saklama süresi hesabında hata. Görüntülemenin süreyi uzatması, 30 x 24 saat sınırının bir dakika kayması veya kalan günün yanlış yuvarlanması.
+    ilgili_gereksinimler: [BR-10, FR-23]
+    olasilik: 3
+    etki: 4
+    onlem: Zaman testlerde dışarıdan verilir. 29 g 23 sa 59 dk ve 30 g 00 sa 00 dk sınırları ile Y-07 ve Y-08 kararları testle doğrulanır.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+    oncelik_gerekcesi: Süre hesabındaki hata projeyi erken siler veya süresi dolan projeyi açık bırakır, kullanıcı hatayı fark etmez. Silinen veri geri gelmez.
+
+  - id: R-07
+    tur: Ürün
+    aciklama: JSON dışa aktar, içe aktar, tekrar dışa aktar zincirinde bayt farkı. Anahtar sırası, girinti, Türkçe karakter kaçışı veya satır sonu farklı çıkabilir.
+    ilgili_gereksinimler: [FR-21, FR-22, BR-13]
+    olasilik: 4
+    etki: 3
+    onlem: Y-14'teki sabit biçim tek bir yardımcı fonksiyonda uygulanır. Zincir entegrasyon testinde bayt bazında karşılaştırılır.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+    oncelik_gerekcesi: Bayt farkı hata mesajı vermez, yalnızca karşılaştırmada görülür. AC-10.2 ve FR-22'deki bayt eşitliği şartı doğrudan bozulur.
+
+  - id: R-08
+    tur: Ürün
+    aciklama: LangChain 1.x sürümlerinde sınıf yollarının değişmesi. Katalogdaki sınıf yolu sabitlenen paket sürümünde import edilemezse üretilen kod çalışmaz.
+    ilgili_gereksinimler: [FR-14, FR-17, NFR-03]
+    olasilik: 4
+    etki: 4
+    onlem: Her pip paketi python:3.11-slim içinde kurulup sınıf yolu import edilerek doğrulanır. Doğrulama betiği katalog değiştiğinde yeniden çalıştırılır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P1
+
+  - id: R-09
+    tur: Ürün
+    aciklama: 20 eşzamanlı kullanıcı altında şema kaydında p95 500 ms, kod üretiminde p95 2 sn sınırının aşılması.
+    ilgili_gereksinimler: [NFR-01, NFR-02]
+    olasilik: 3
+    etki: 4
+    onlem: Kural motoru veritabanına dokunmaz, katalog tek sorguda okunur. Locust ölçümü erken bir sürümde denenir, darboğaz varsa v1.0'dan önce giderilir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-10
+    tur: Ürün
+    aciklama: Yönetici hesap kilitlemesinde ve parola kuralında hata. 5. denemede kilitlenmemesi, kilidin 15 dakikadan önce açılması veya kuralı ihlal eden parolanın kabul edilmesi.
+    ilgili_gereksinimler: [BR-09, BR-11, FR-01, FR-02, FR-03]
+    olasilik: 3
+    etki: 4
+    onlem: Deneme sayısı ve kilit süresi BVA ile, parola kuralı EP ve BVA ile test edilir. Y-13 kararı entegrasyon testinde doğrulanır.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+    oncelik_gerekcesi: Kilitleme veya parola kuralındaki hata hiçbir hata vermeden yönetici hesabını kaba kuvvete açık bırakır, katalog yetkisiz değişebilir.
+
+  - id: R-11
+    tur: Ürün
+    aciklama: Künye, katalog ve JSON içe aktarma alanlarından XSS veya SQL injection. Yanıtta başka projenin verisi görünmesi veya kayıtlı metnin arayüzde betik olarak çalışması.
+    ilgili_gereksinimler: [NFR-07, FR-05, FR-17, FR-22]
+    olasilik: 2
+    etki: 5
+    onlem: Bütün sorgular SQLAlchemy ile parametreli yapılır, frontend kullanıcı verisini HTML olarak basmaz. 20 yüklük set otomatik testte ve arayüzde elle denenir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-12
+    tur: Ürün
+    aciklama: Dil, gizlilik ve format kurallarında karar mantığı hatası. Örneğin çok dilli projede yalnızca tr destekleyen bileşenin kabul edilmesi veya yerel bileşenin BR-03 bulgusu üretmesi.
+    ilgili_gereksinimler: [BR-01, BR-03, BR-08, FR-11]
+    olasilik: 3
+    etki: 4
+    onlem: BR-01 ve BR-03 karar tablosuyla bütün kombinasyonlar test edilir. BR-08 için eksik format listesinin mesajda yer aldığı kontrol edilir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P1
+    oncelik_gerekcesi: Yanlış karar kuralı uyumsuz mimariyi GEÇERLİ gösterir ve kod üretimine izin verir. Ürünün ana amacı olan uyumsuzluk yakalama sessizce bozulur.
+
+  - id: R-13
+    tur: Ürün
+    aciklama: Hata yanıtlarının standart gövdeyi taşımaması veya 5xx yanıtında yığın izi ve SQL ifadesi görünmesi. Veritabanı kapalıyken 503 yerine 500 dönmesi.
+    ilgili_gereksinimler: [NFR-08]
+    olasilik: 3
+    etki: 3
+    onlem: Bütün hatalar tek bir hata yakalayıcıdan geçer. Test paketindeki her hata yanıtı JSON şemasıyla doğrulanır, veritabanı durdurularak 503 denenir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-14
+    tur: Ürün
+    aciklama: Uyumlu alternatif listesinin yanlış hesaplanması. Başka düğümün bulgusunun listeyi etkilemesi, 5'ten fazla aday dönmesi veya sıranın alfabetik olmaması.
+    ilgili_gereksinimler: [FR-12]
+    olasilik: 3
+    etki: 3
+    onlem: Y-02 kararı birim testlerine çevrilir. Aday sayısı 0, 5 ve 6 olan katalog durumları denenir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-15
+    tur: Ürün
+    aciklama: Pasif bileşenin yanlış işlenmesi. Kullanılan bileşenin kalıcı silinmesi, pasif bileşenin seçim listesinde görünmesi veya pasif bileşenli şablonun uygulanabilmesi.
+    ilgili_gereksinimler: [FR-18, FR-19, FR-09]
+    olasilik: 3
+    etki: 3
+    onlem: Y-16 kararı entegrasyon testinde şema, şablon ve kullanılmayan bileşen için ayrı ayrı denenir. FR-18 Bilgi bulgusu kontrol edilir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-16
+    tur: Ürün
+    aciklama: Kod üretiminin belirlenimci olmaması. Sözlük sırası, küme kullanımı veya zaman damgası yüzünden aynı şemadan farklı dosya çıkması.
+    ilgili_gereksinimler: [NFR-05, FR-14]
+    olasilik: 2
+    etki: 4
+    onlem: Şablonlarda zaman ve rastgele değer kullanılmaz, listeler sıralanır. 20 ardışık üretimin SHA-256 özetleri birim testinde karşılaştırılır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P2
+
+  - id: R-17
+    tur: Ürün
+    aciklama: API ve veritabanı konteynerleri yeniden başlatıldığında proje, şema sürümü, katalog veya yönetici kaydının kaybolması.
+    ilgili_gereksinimler: [NFR-11]
+    olasilik: 2
+    etki: 4
+    onlem: PostgreSQL verisi adlandırılmış Docker biriminde tutulur. docker compose restart öncesi ve sonrası kayıtlar entegrasyon testinde karşılaştırılır.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: P2
+
+  - id: R-18
+    tur: Ürün
+    aciklama: Kullanıcıların ana görevleri yönlendirme olmadan tamamlayamaması. Proje bağlantısının kopyalanmaması veya Kritik bulgunun nasıl giderileceğinin anlaşılmaması.
+    ilgili_gereksinimler: [NFR-09, FR-08, FR-12, FR-19]
+    olasilik: 3
+    etki: 3
+    onlem: Arayüz metinleri kabul kriterlerindeki ifadelerle birebir yazılır. Kullanılabilirlik testinden önce ekip içi bir deneme turu yapılır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P2
+
+  - id: R-19
+    tur: Proje
+    aciklama: Sürenin çok kısa olması. Bütün geliştirme, test ve raporlama 6-12 Aralık arasında bitmek zorunda.
+    ilgili_gereksinimler: [C-01]
+    olasilik: 5
+    etki: 4
+    onlem: İş günlük turlara bölünür, yüksek riskli gereksinimler önce yapılır ve test edilir. Takvimden sapma her tur sonunda kontrol edilir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: N/A
+
+  - id: R-20
+    tur: Proje
+    aciklama: İki kişilik ekip. Bir kişinin hastalanması veya işinin gecikmesi diğerinin işini ve PR incelemelerini bekletir.
+    ilgili_gereksinimler: [C-01]
+    olasilik: 4
+    etki: 4
+    onlem: Modüller arası sözleşmeler GELISTIRME.md'de önceden yazılıdır, iki kişi paralel çalışır. PR'lar bir sonraki adımın başında incelenir.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: N/A
+
+  - id: R-21
+    tur: Proje
+    aciklama: Paylaşılan sunucu. Aynı sunucudaki diğer projenin yükü performans ölçümlerini bozar, RAGMimar konteynerleri diğer projeyi etkileyebilir.
+    ilgili_gereksinimler: [NFR-01, NFR-02]
+    olasilik: 4
+    etki: 3
+    onlem: Konteynerlere bellek ve işlemci sınırı konur. Ölçümler aynı ortamda ve benzer saatlerde yapılır, ölçüm sırasındaki sunucu yükü kaydedilir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: N/A
+
+  - id: R-22
+    tur: Proje
+    aciklama: Bağımsız UAT yapacak grubun geç dönmesi veya geri bildirimin teslimden önce yetişmemesi.
+    ilgili_gereksinimler: [NFR-09]
+    olasilik: 3
+    etki: 4
+    onlem: UAT senaryoları ve ortam bağlantısı v1.0 ile aynı gün gönderilir. Değerlendiriciye hazır Given-When-Then formu verilir, takip günlük yapılır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: N/A
+
+  - id: R-23
+    tur: Proje
+    aciklama: Paketlerin ARM64 sunucuda kurulamaması veya derleme gerektirmesi. Sunucu kurulumu ve sistem testleri gecikir.
+    ilgili_gereksinimler: [NFR-01, NFR-02, NFR-11]
+    olasilik: 3
+    etki: 3
+    onlem: Yalnızca ARM64 imajı olan temel imajlar seçilir. Sunucu kurulumu v1.0 öncesinde bir kez denenir.
+    sorumlu: Ahmet Sudeys Soylu
+    test_onceligi: N/A
+
+  - id: R-24
+    tur: Proje
+    aciklama: Kullanılabilirlik testi için ekip dışından en az 3 gerçek katılımcının bulunamaması.
+    ilgili_gereksinimler: [NFR-09]
+    olasilik: 3
+    etki: 3
+    onlem: Katılımcılar önceden belirlenir ve gün ayarlanır. Sonuç uydurulmaz, katılımcı sayısı tutmazsa raporda açıkça yazılır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: N/A
+
+  - id: R-25
+    tur: Ürün
+    aciklama: RAG tanıtım ekranında bir aşamanın açıklama panelinin açılmaması veya amaç, girdi ve çıktı bilgisinden birinin eksik olması.
+    ilgili_gereksinimler: [FR-07]
+    olasilik: 2
+    etki: 2
+    onlem: Yedi aşamanın her biri için panel içeriği sistem testinde tek tek açılarak kontrol edilir.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P3
+
+  - id: R-26
+    tur: Ürün
+    aciklama: Şema editörünün 1366x768 çözünürlükte taşması, düğüm rozetlerinin veya bulgu listesinin görünmemesi.
+    ilgili_gereksinimler: [FR-08, NFR-09]
+    olasilik: 2
+    etki: 3
+    onlem: Sistem testlerinde tarayıcı penceresi 1366x768 boyutuna ayarlanır ve ekran görüntüsü kanıt olarak saklanır.
+    sorumlu: Hakan İslam Özdoğan
+    test_onceligi: P3
