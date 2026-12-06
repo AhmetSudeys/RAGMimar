@@ -19,7 +19,7 @@ Genel kurallar:
 |---|---|---|
 | Eşdeğerlik sınıfları (EP) | FR-05 künye alanları, FR-18 katalog alanları, parametre türleri, içe aktarma dosyaları | 13 |
 | Sınır değer analizi (BVA) | BR-02, BR-04, BR-05, BR-06, BR-09, BR-10, BR-11, BR-12, BR-13, FR-05, FR-12 | 30 |
-| Karar tablosu | BR-03, BR-01, BR-07, BR-08, BR-12 dağıtım ayrımı, Y-16 silme | 19 |
+| Karar tablosu | BR-03, BR-01, BR-07, BR-08, BR-12 dağıtım ayrımı, Y-16 silme | 20 |
 | Durum geçişi | SRS 3.4 proje durum modeli, T1-T9 ve izin verilmeyen geçişler | 13 |
 | Hata tahmini | Belirteç, slug, eşzamanlılık, silme, JSON ve kodlama hataları | 9 |
 | Gereksinim tabanlı | Sayısal sınırı veya koşul tablosu olmayan gereksinimler | 55 |
@@ -133,7 +133,7 @@ Her sınır için sınırın altı, sınırın kendisi ve sınırın üstü dene
 | Sonuç | Kritik | Bulgu yok | Uyarı | Bulgu yok | Bulgu yok | Bulgu yok |
 | Test ID | TC-UT-15 | TC-UT-16 | TC-UT-17 | TC-UT-18 | TC-UT-19 | TC-UT-20 |
 
-Ek testler: yüksek gizlilikte N3, N6 ve N7 api ise 3 ayrı Kritik (TC-UT-20). İngilizce Bulut API şablonu yüksek gizlilikli projede BR-03 Kritik üretir (AC-03.3, TC-UT-74, TC-IT-10).
+Ek testler: yüksek gizlilikte N3, N6 ve N7 api ise 3 ayrı Kritik (TC-UT-76). İngilizce Bulut API şablonu yüksek gizlilikli projede BR-03 Kritik üretir (AC-03.3, TC-UT-74, TC-IT-10).
 
 ### c.2 BR-01 dil uyumu
 

@@ -315,18 +315,17 @@ test_cases:
   - id: TC-UT-20
     gereksinimler: [BR-03, FR-11]
     kabul_kriterleri: []
-    amac: "BR-03 karar tablosu kural 6: gizlilik düşük, dağıtım yerel. Ayrıca her api bileşen için ayrı bulgu üretildiğini doğrulamak."
+    amac: "BR-03 karar tablosu kural 6: gizlilik düşük, dağıtım yerel."
     seviye: Birim
     teknik: Karar tablosu
     tur: Pozitif
     on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
-    test_verisi: "(a) privacy = düşük, bütün bileşenler yerel. (b) privacy = yüksek, N3, N6 ve N7 api"
+    test_verisi: privacy = düşük, bütün bileşenler yerel
     adimlar:
-      - (a) ile kural motorunu çalıştır.
-      - (b) ile kural motorunu çalıştır.
-    beklenen_sonuc: "(a) BR-03 bulgusu yok. (b) N3, N6 ve N7 için ayrı ayrı 3 BR-03 Kritik; N1, N2, N5 için bulgu yok (Y-06)."
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-03 bulgusu yok.
     oncelik: Yüksek
-    otomasyon: tests/unit/test_rules.py::test_br03_dusuk_yerel_ve_her_api_bilesen
+    otomasyon: tests/unit/test_rules.py::test_br03_dusuk_yerel_bulgu_yok
 
   # --- BR-01 dil uyumu (karar tablosu) ---
   - id: TC-UT-21
@@ -1184,6 +1183,21 @@ test_cases:
     beklenen_sonuc: O şablon kullanılamaz, diğerleri kullanılabilir.
     oncelik: Orta
     otomasyon: tests/unit/test_presets.py::test_pasif_bilesenli_sablon_kullanilamaz
+
+  - id: TC-UT-76
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: BR-03'ün dağıtımı api olan her bileşen için ayrı ayrı uygulandığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = yüksek, N3, N6 ve N7 api
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N3, N6 ve N7 için ayrı ayrı 3 BR-03 Kritik; N1, N2, N5 için bulgu yok (Y-06).
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_her_api_bilesen_ayri_bulgu
 
   # ===================================================================
   # ENTEGRASYON TESTLERİ (API ve test veritabanı, her test temiz veritabanıyla)
