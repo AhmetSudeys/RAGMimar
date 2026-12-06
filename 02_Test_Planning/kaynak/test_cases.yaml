@@ -1177,7 +1177,7 @@ test_cases:
     teknik: Gereksinim tabanlı
     tur: Negatif
     on_kosul: Bir şablondaki bileşenlerden biri pasif.
-    test_verisi: Minimum – Hızlı Başlangıç şablonunda N5 bileşeni pasif
+    test_verisi: Minimum – Hızlı Başlangıç şablonunda N1 bileşeni (Metin ve Markdown Yükleyici) pasif; N5 İngilizce – Bulut API şablonunda da geçtiği için seçilmez
     adimlar:
       - Şablon kullanılabilirlik fonksiyonunu çağır.
     beklenen_sonuc: O şablon kullanılamaz, diğerleri kullanılabilir.
