@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import type { Bulgu, HazirSablon, Parametreler, SurumOzeti } from '../../types'
+import { ApiError, hataMesaji, istek } from '../../api/client'
+import { DUGUMLER, type Bulgu, type HazirSablon, type Parametreler, type SurumIcerigi, type SurumOzeti } from '../../types'
 
 type ParametreHatalari = Partial<Record<keyof Parametreler, string>>
 
@@ -148,18 +149,35 @@ export function SablonPaneli({
 
 const tarihYaz = (iso: string) => new Date(iso).toLocaleString('tr-TR')
 
-/** Sürüm Geçmişi (FR-13): numara, tarih, kaynak; eski sürüm onayla geri yüklenir. */
+/** Sürüm Geçmişi (FR-13, UC-05): numara, tarih, kaynak; seçilen sürümün içeriği gösterilir, onayla geri yüklenir. */
 export function SurumPaneli({
+  token,
   surumler,
   guncel,
   mesgul,
   onGeriYukle,
+  onBulunamadi,
 }: {
+  token: string
   surumler: SurumOzeti[]
   guncel: number
   mesgul: boolean
   onGeriYukle: (surum: number) => void
+  onBulunamadi: () => void
 }) {
+  const [incelenen, setIncelenen] = useState<SurumIcerigi | null>(null)
+  const [hata, setHata] = useState('')
+
+  async function incele(surum: number) {
+    setHata('')
+    try {
+      setIncelenen(await istek<SurumIcerigi>(`/api/p/${encodeURIComponent(token)}/schema/versions/${surum}`))
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404 && e.message === 'Proje bulunamadı') onBulunamadi()
+      else setHata(hataMesaji(e))
+    }
+  }
+
   return (
     <section className="kart">
       <h2>Sürüm Geçmişi</h2>
@@ -175,7 +193,12 @@ export function SurumPaneli({
         <tbody>
           {[...surumler].reverse().map((s) => (
             <tr key={s.version}>
-              <td>{s.version}</td>
+              <td>
+                <button type="button" className="dugme-metin" onClick={() => void incele(s.version)}
+                  aria-pressed={incelenen?.version === s.version} aria-label={`Sürüm ${s.version} içeriğini göster`}>
+                  {s.version}
+                </button>
+              </td>
               <td>{tarihYaz(s.created_at)}</td>
               <td>{s.source}</td>
               <td>
@@ -191,6 +214,29 @@ export function SurumPaneli({
           ))}
         </tbody>
       </table>
+      {hata && <p className="hata">{hata}</p>}
+      {incelenen && (
+        <div aria-live="polite">
+          <h3>Sürüm {incelenen.version} içeriği</h3>
+          <ul className="kucuk">
+            {DUGUMLER.map((d) => (
+              <li key={d}>
+                {d}: {incelenen.nodes[d]?.name ?? 'Seçilmedi'}
+                {incelenen.nodes[d]?.status === 'pasif' && ' (pasif)'}
+              </li>
+            ))}
+            <li>
+              chunk_size {incelenen.params.chunk_size}, chunk_overlap {incelenen.params.chunk_overlap}, top_k{' '}
+              {incelenen.params.top_k}
+            </li>
+          </ul>
+          {incelenen.version !== guncel && (
+            <button type="button" className="dugme" disabled={mesgul} onClick={() => onGeriYukle(incelenen.version)}>
+              Geri Yükle
+            </button>
+          )}
+        </div>
+      )}
     </section>
   )
 }

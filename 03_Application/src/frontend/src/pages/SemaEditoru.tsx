@@ -266,6 +266,7 @@ export function SemaEditoru() {
               mesgul={mesgul}
               onSec={bilesenSec}
               onKapat={() => setSecili(null)}
+              onBulunamadi={() => setBulunamadi(true)}
             />
           )}
           <ParametrePaneli
@@ -275,7 +276,14 @@ export function SemaEditoru() {
             onKaydet={(p) => kaydet(secimler(sema), p)}
           />
           <SablonPaneli sablonlar={sablonlar} mesgul={mesgul} onUygula={sablonUygula} />
-          <SurumPaneli surumler={surumler} guncel={sema.version} mesgul={mesgul} onGeriYukle={geriYukle} />
+          <SurumPaneli
+            token={token}
+            surumler={surumler}
+            guncel={sema.version}
+            mesgul={mesgul}
+            onGeriYukle={geriYukle}
+            onBulunamadi={() => setBulunamadi(true)}
+          />
         </div>
       </div>
 

@@ -92,6 +92,12 @@ export interface SurumOzeti {
   created_at: string
 }
 
+/** GET /schema/versions/{v}: seçilen sürümün düğüm seçimleri ve parametreleri (UC-05 adım 2). */
+export interface SurumIcerigi extends SurumOzeti {
+  nodes: Record<DugumId, { component_id: number; name: string; status: string } | null>
+  params: Parametreler
+}
+
 export interface Alternatifler {
   node: DugumId
   has_critical: boolean
