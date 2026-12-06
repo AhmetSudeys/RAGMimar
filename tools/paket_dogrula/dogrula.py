@@ -28,6 +28,8 @@ CEKIRDEK_SINIFLAR = [
     "yaml.safe_load",
     "dotenv.load_dotenv",
     "tiktoken.get_encoding",
+    # BSHTMLLoader bs_kwargs verilmezse lxml ayrıştırıcısını ister (HTML ve Karma Yükleyici)
+    "lxml.etree.XMLParser",
 ]
 
 # pip freeze çıktısında paket adlarının yanında gösterilecek önemli dolaylı bağımlılıklar
@@ -87,9 +89,32 @@ def main():
             satirlar.append("         " + traceback.format_exception_only(hata)[-1].strip())
     satirlar += ["", f"Özet: {tamam}/{len(yollar)} sınıf yolu TAMAM"]
 
+    # Import yetmez: BSHTMLLoader eksik ayrıştırıcıyı ancak nesne kurulurken fark eder.
+    calisma_tamam = html_yukleyici_dene(satirlar)
+
     CIKTI.write_text("\n".join(satirlar) + "\n", encoding="utf-8")
     print("\n".join(satirlar))
-    return 0 if tamam == len(yollar) else 1
+    return 0 if tamam == len(yollar) and calisma_tamam else 1
+
+
+def html_yukleyici_dene(satirlar):
+    """BSHTMLLoader'ı üretilen koddaki gibi varsayılan ayarlarla kurup küçük bir HTML dosyası okur."""
+    import tempfile
+
+    satirlar += ["", "Çalışma kontrolü:"]
+    try:
+        from langchain_community.document_loaders import BSHTMLLoader
+
+        with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as dosya:
+            dosya.write("<html><head><title>Deneme</title></head><body>RAGMimar</body></html>")
+        icerik = BSHTMLLoader(dosya.name).load()[0].page_content
+        basarili = "RAGMimar" in icerik
+    except Exception as hata:  # noqa: BLE001 - hatayı rapora yazmak istiyoruz
+        satirlar.append("  HATA   BSHTMLLoader varsayılan ayarlarla HTML okuyamadı")
+        satirlar.append("         " + traceback.format_exception_only(hata)[-1].strip())
+        return False
+    satirlar.append(("  TAMAM  " if basarili else "  HATA   ") + "BSHTMLLoader varsayılan ayarlarla HTML okudu")
+    return basarili
 
 
 if __name__ == "__main__":
