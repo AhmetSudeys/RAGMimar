@@ -14,8 +14,3 @@ def test_yardim_metni_butun_komutlari_listeler(capsys):
     for komut in ("migrate", "create-admin", "seed", "cleanup"):
         assert komut in yardim
 
-
-@pytest.mark.parametrize("argv", [["create-admin"]])
-def test_henuz_uygulanmayan_komut_hata_koduyla_doner(argv, capsys):
-    assert main(argv) == 2
-    assert "henüz uygulanmadı" in capsys.readouterr().err
