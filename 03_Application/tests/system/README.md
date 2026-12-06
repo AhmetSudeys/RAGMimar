@@ -10,7 +10,7 @@ docker compose exec api python -m app.cli create-admin --email kilit@ornek.com  
 $env:BASE_URL = "http://localhost:8080"
 $env:RAGMIMAR_YONETICI_EPOSTA = "yonetici@ornek.com"; $env:RAGMIMAR_YONETICI_PAROLA = Read-Host
 $env:RAGMIMAR_KILIT_EPOSTA = "kilit@ornek.com";       $env:RAGMIMAR_KILIT_PAROLA = Read-Host
-pip install playwright; playwright install chromium   # arayüz testleri için, bir kez
+playwright install chromium   # arayüz testleri için, bir kez (paket requirements-dev.txt içinde)
 pytest -m "system and not slow" --junitxml=test-results/sistem.xml
 pytest -m slow tests/system/test_docker_build.py       # TC-ST-20, uzun sürer, Docker ister
 ```
