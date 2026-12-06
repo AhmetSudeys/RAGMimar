@@ -18,7 +18,7 @@ Bu repo Yazılım Doğrulama ve Geçerleme dersi final projesinin teslim reposud
 | Kişi | GitHub | Ana sorumluluk |
 |---|---|---|
 | Ahmet Sudeys Soylu | AhmetSudeys | Backend: erişim, proje yönetimi, kural motoru, şema ve sürümler, yönetici ve katalog API'si, entegrasyon testleri, performans ve güvenlik testleri, sunucu |
-| Hakan İslam Özdoğan | (repoya eklenince yazılacak) | Frontend, katalog ve şablon verisi, kod üretici, sistem testleri, test yürütme kayıtları, hata yönetimi, UAT |
+| Hakan İslam Özdoğan | HakaniOzdogan | Frontend, katalog ve şablon verisi, kod üretici, sistem testleri, test yürütme kayıtları, hata yönetimi, UAT |
 
 Belgeler birlikte yazılır. Her öğrenci diğerinin Pull Request'lerini inceler.
 
