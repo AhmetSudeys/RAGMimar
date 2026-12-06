@@ -115,14 +115,33 @@ def test_sablon_parametreleri_512_50_5(sablonlar):
 
 @pytest.mark.tc("TC-UT-74")
 def test_sablon_kabul_kriterleri(katalog, sablonlar):
-    """AC-03.1 ve AC-03.3. P05 (app.services.rules) birleşince arayüze göre tamamlanacak.
+    """AC-03.1 ve AC-03.3: şablonlar test_cases.yaml'daki künyeyle kural motorundan geçirilir.
 
-    Beklenen: tr, yüksek gizlilik, formatlar pdf/txt/md/html/docx olan künyede
-    "Türkçe – Tamamen Yerel" GEÇERLİ; "İngilizce – Bulut API" N3'te BR-01 Kritik,
-    api bileşenlerinde BR-03 Kritik, durum GEÇERSİZ.
+    Künye: dil tr, gizlilik yüksek, formatlar pdf ve docx. "Türkçe – Tamamen Yerel" GEÇERLİ;
+    "İngilizce – Bulut API" N3'te BR-01 Kritik, api bileşenlerinde (N3, N7) BR-03 Kritik, durum GEÇERSİZ.
     """
-    pytest.importorskip("app.services.rules", reason="Kural motoru P05'te geliyor")
-    pytest.skip("P05 birleşince evaluate arayüzüne göre tamamlanacak")
+    from app.services.rules import GECERLI, GECERSIZ, KRITIK, Bilesen, Kunye, Sema, evaluate
+
+    bilesenler = {
+        b["name"]: Bilesen(id=sira, name=b["name"], node_type=b["node_type"], attributes=b["attributes"],
+                           deployment=b["deployment"], status=b["status"])
+        for sira, b in enumerate(katalog, start=1)
+    }
+    kunye = Kunye(language="tr", formats=frozenset({"pdf", "docx"}), doc_count=1000, avg_pages=10, privacy="yüksek")
+    sonuclar = {
+        s["name"]: evaluate(kunye, Sema({d: bilesenler.get(ad) for d, ad in s["nodes"].items()}, s["params"]))
+        for s in sablonlar
+    }
+
+    yerel = sonuclar["Türkçe – Tamamen Yerel"]
+    assert yerel.status == GECERLI
+    assert yerel.kritik_sayisi == 0
+
+    bulut = sonuclar["İngilizce – Bulut API"]
+    kritikler = {(b.rule_id, b.node) for b in bulut.findings if b.severity == KRITIK}
+    assert ("BR-01", "N3") in kritikler
+    assert {("BR-03", "N3"), ("BR-03", "N7")} <= kritikler
+    assert bulut.status == GECERSIZ
 
 
 TEST_VERISI = Path(__file__).resolve().parents[3] / "02_Test_Planning" / "Test_Data" / "json_ice_aktarma"
