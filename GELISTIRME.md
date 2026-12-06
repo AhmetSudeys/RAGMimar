@@ -371,6 +371,32 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 
 Asgari hedefler: 15 birim, 6 entegrasyon, 8 sistem testi, 5 bağımsız UAT senaryosu, 5 regresyon testi, statement %80 ve branch %70 kapsam, FR ve NFR'lerin %100'ü en az bir testle. STP ve test tasarımları koddan önce GitHub'a girer. CI'da en az bir başarılı ve bir başarısız çalışma açıklanır.
 
+Yönergenin belge bazında istediği alanlar:
+
+| Belge | İçermesi gerekenler |
+|---|---|
+| STP | Amaçlar, kapsam ve kapsam dışı, test seviyeleri, strateji, araçlar, ortam ve sürümler, veri yönetimi, takvim, roller, riskler, giriş, çıkış, durdurma ve yeniden başlama kriterleri, hata yönetimi, teslim çıktıları. Önerilen çıkış hedefleri: bütün gereksinimler test edilmiş, açık kritik hata yok, yürütülen testlerin en az %95'i başarılı, kapsam hedefleri karşılanmış. Hedef tutmazsa kalan riskler ve teslim kararı gerekçelendirilir. |
+| Risk tablosu | Risk ID, olasılık 1-5, etki 1-5, skor = olasılık x etki, önlem, sorumlu. Yüksek riskli gereksinimler önce test edilir. |
+| Test tasarımı | EP: geçerli ve geçersiz sınıflar. BVA: alt ve üst sınırlar ile komşu değerler. Karar tablosu: çok koşullu kurallar. Durum geçişi: durumlu süreçler. Statement ve branch coverage. Hata tahmini isteğe bağlı ve gerekçeli. Her kara kutu tekniği için en az bir kuralda tablo ve türetilen testler. |
+| Test case | ID, gereksinim ID, amaç, seviye, teknik, pozitif veya negatif tür, ön koşul, test verisi, adımlar, beklenen sonuç. Yürütmede gerçek sonuç, Pass, Fail, Blocked veya Not Run, tarih, sürüm veya commit, kanıt, varsa Bug ID. |
+| RTM | Bütün FR ve NFR'ler, kabul kriterleri ve testlerle çift yönlü eşlenir. Sütunlar: Req ID, öncelik, Story ve AC, Test ID, test seviyesi, sürüm, sonuç, Bug ID, retest, kanıt bağlantısı. Story'si olmayan NFR'de N/A yazılabilir. Test edilmiş olmak başarılı olmak demek değildir. |
+| Code review | Her öğrenci diğerinin kodunu en az bir PR'da inceler. Algoritmik doğruluk, okunabilirlik, modülerlik, tekrar, hata yönetimi ve güvenlik kontrol edilir. Rapor: inceleme bağlantıları, bulgular, geliştirici yanıtı, kapanış kanıtı. |
+| Statik analiz | LOC, cyclomatic complexity, kod tekrarı, code smell, bakım yapılabilirlik ve güvenlik bulguları. En az üç ölçüt raporlanır. Sorunlar önceliklendirilir, düzeltilir, aynı araç ve ayarlarla önce ve sonra karşılaştırılır. |
+| Birim ve entegrasyon raporu | Test verisi, beklenen ve gerçek sonuç, araç çıktısı, kapsam raporu. |
+| Sistem test raporu | Uçtan uca fonksiyonel senaryolar, performans, güvenlik ve kullanılabilirlik. Her test ölçülebilir bir NFR'ye bağlanır. |
+| CI | Push ve PR'da birim testleri ve statik analiz. Kapsam çıktısı ve CI bağlantısı. En az bir başarılı ve bir başarısız çalışma açıklanır; doğal başarısızlık yoksa ayrı dalda kontrollü başarısızlık açıkça etiketlenir. |
+| UAT raporu | Değerlendirici grup, uygulama sürümü, senaryo ve AC ID, Given-When-Then, gerçek sonuç, Pass veya Fail, kullanıcı geri bildirimi, kanıt, kabul, koşullu kabul veya ret kararı, değerlendirici onayı. Geliştirici ekibin geri bildirimlere yanıtı ve kararları. |
+| Hata kaydı | Bug ID, ilgili gereksinim ve test, başlık, tespit sürümü, ortam, yeniden üretim adımları, beklenen ve gerçek sonuç, severity, priority, sorumlu, durum, kanıt, kök neden, düzeltme commit'i, düzeltilen sürüm, yeniden test sonucu. Akış: New, Assigned, In Progress, Resolved, Retest, Closed; tekrar başarısızsa Reopened. |
+| Değişiklik talebi | Gerekçe, etkilenen gereksinimler, modüller, testler, risk, onay. SRS, RTM ve test güncellemeleri yapılır, v1.1 etiketi oluşturulur. |
+| Regresyon raporu | Retest ile regresyon ayrı gösterilir. En az 5 mevcut test yeniden yürütülür. Önce ve sonra sonuçları, yeni hatalar, kalan riskler. |
+| Kalite metrikleri | Test Pass Rate = Pass / (Pass + Fail) x 100. Requirements Coverage = en az bir tamamlanmış testle değerlendirilen gereksinim / toplam gereksinim x 100. Defect Density = doğrulanmış benzersiz hata / KLOC. Defect Closure Rate = kapatılan hata / raporlanan doğrulanmış hata x 100. Statement ve Branch Coverage. Pass, Fail, Blocked ve Not Run sayıları ayrıca verilir. v1.0 ve v1.1 için aynı kapsamda hesaplanır. Payda sıfırsa N/A. |
+| V&V özeti | Doğrulama ve geçerleme faaliyetleri, hangi iddiayı hangi kanıtın desteklediği, hedef ve gerçekleşen metrikler, önce ve sonra karşılaştırması, açık hatalar ve kalan riskler, kabul kararı, çıkarılan dersler, gelecek iyileştirmeler. Yüksek kapsamın hatasızlık garantisi olmadığı tartışılır. Standartlar: ISO/IEC/IEEE 29148, 29119-2/3/4, ISO/IEC 25010, IEEE 1012. |
+| Bireysel katkı | Her öğrencinin görevleri, belge katkıları, commit, PR ve Issue bağlantıları, test faaliyetleri. |
+| AI kullanım beyanı | Kullanılan araç, kullanım amacı, üretilen çıktının nasıl doğrulandığı, yapılan düzeltmeler. |
+| README | Kurulum, çalıştırma, test komutları, veri hazırlama, kullanılan araç ve sürümler, belge bağlantıları. |
+
+Teslimde depo URL'si, v1.1 etiketi ve commit SHA bildirilir. Depo ders sorumlusunun erişimine açık olmalıdır.
+
 ## 13. Belge yazım kuralları
 
 - Belgeler sade Türkçeyle, herkesin anlayacağı şekilde yazılır. Uzun tire, şapkalı harf ve gereksiz parantez kullanılmaz.
