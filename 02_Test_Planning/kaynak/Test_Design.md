@@ -133,7 +133,7 @@ Her sınır için sınırın altı, sınırın kendisi ve sınırın üstü dene
 | Sonuç | Kritik | Bulgu yok | Uyarı | Bulgu yok | Bulgu yok | Bulgu yok |
 | Test ID | TC-UT-15 | TC-UT-16 | TC-UT-17 | TC-UT-18 | TC-UT-19 | TC-UT-20 |
 
-Ek testler: yüksek gizlilikte N3, N6 ve N7 api ise 3 ayrı Kritik (TC-UT-76). İngilizce Bulut API şablonu yüksek gizlilikli projede BR-03 Kritik üretir (AC-03.3, TC-UT-74, TC-IT-10).
+Kural yalnızca N3, N6 ve N7'ye değil, dağıtımı api olan her düğüme uygulanır. Ek testler: yüksek gizlilikte N3, N6, N7 ve N4 api ise, yani vektör deposu Qdrant Cloud ise, 4 ayrı Kritik (TC-UT-76). İngilizce Bulut API şablonu yüksek gizlilikli projede BR-03 Kritik üretir (AC-03.3, TC-UT-74, TC-IT-10).
 
 ### c.2 BR-01 dil uyumu
 

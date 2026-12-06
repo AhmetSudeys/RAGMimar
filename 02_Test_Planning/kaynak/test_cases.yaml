@@ -1187,15 +1187,15 @@ test_cases:
   - id: TC-UT-76
     gereksinimler: [BR-03, FR-11]
     kabul_kriterleri: []
-    amac: BR-03'ün dağıtımı api olan her bileşen için ayrı ayrı uygulandığını doğrulamak.
+    amac: BR-03'ün dağıtımı api olan her bileşen için, vektör deposu dahil, ayrı ayrı uygulandığını doğrulamak.
     seviye: Birim
     teknik: Karar tablosu
     tur: Negatif
     on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
-    test_verisi: privacy = yüksek, N3, N6 ve N7 api
+    test_verisi: privacy = yüksek; N3, N6 ve N7 api; N4 Qdrant Cloud, api
     adimlar:
       - Kural motorunu çalıştır.
-    beklenen_sonuc: N3, N6 ve N7 için ayrı ayrı 3 BR-03 Kritik; N1, N2, N5 için bulgu yok (Y-06).
+    beklenen_sonuc: N3, N4, N6 ve N7 için ayrı ayrı 4 BR-03 Kritik; N1, N2, N5 için bulgu yok (Y-06).
     oncelik: Yüksek
     otomasyon: tests/unit/test_rules.py::test_br03_her_api_bilesen_ayri_bulgu
 
