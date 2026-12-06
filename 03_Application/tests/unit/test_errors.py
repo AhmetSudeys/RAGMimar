@@ -68,6 +68,16 @@ def test_gecersiz_json_govdesi_422(ornek_routeler, istemci):
     assert yanit.json()["error_code"] == "VALIDATION_ERROR"
 
 
+def test_utf8_olmayan_govde_422(ornek_routeler, istemci):
+    # Test tasarımı H8: Windows-1254 kodlu Türkçe metin 400 veya 500 değil, standart 422 döner.
+    yanit = istemci.post("/api/_test/girdi", content='{"ad": "Iğdır"}'.encode("cp1254"),
+                         headers={"content-type": "application/json"})
+    assert yanit.status_code == 422
+    assert standart_govde_mi(yanit.json())
+    assert yanit.json()["error_code"] == "VALIDATION_ERROR"
+    assert yanit.json()["details"][0]["field"] == "body"
+
+
 def test_beklenmeyen_hata_500_ayrinti_sizdirmaz(ornek_routeler, istemci):
     yanit = istemci.get("/api/_test/patla")
     assert yanit.status_code == 500
