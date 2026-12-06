@@ -1199,6 +1199,266 @@ test_cases:
     oncelik: Yüksek
     otomasyon: tests/unit/test_rules.py::test_br03_her_api_bilesen_ayri_bulgu
 
+  # --- Yardımcı ve savunma amaçlı birim testleri (kodda var, P05'te kayıt eksiği olarak bulundu) ---
+  - id: TC-UT-77
+    gereksinimler: [BR-12, FR-11]
+    kabul_kriterleri: []
+    amac: Varsayılan şemada yalnızca BR-12 Bilgi bulgusu üretildiğini ve durumun GEÇERLİ olduğunu doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Varsayılan künye ve varsayılan şema
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: "Tek bulgu: BR-12, Bilgi, N4. Durum GEÇERLİ, eksik düğüm yok."
+    oncelik: Orta
+    otomasyon: tests/unit/test_rules.py::test_varsayilan_sema_yalnizca_br12_bilgi_uretir
+
+  - id: TC-UT-78
+    gereksinimler: [FR-11, FR-09]
+    kabul_kriterleri: []
+    amac: Kural motorunun durum ve seviye sabitlerinin veri modeliyle aynı olduğunu doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Proje durumları, bulgu seviyeleri, düğüm ve format listeleri
+    adimlar:
+      - rules ve models sabitlerini karşılaştır.
+    beklenen_sonuc: Durum ve seviye kümeleri, DUGUMLER ve FORMATLAR iki modülde aynı.
+    oncelik: Orta
+    otomasyon: tests/unit/test_rules.py::test_sabitler_veri_modeliyle_ayni
+
+  - id: TC-UT-79
+    gereksinimler: [BR-12, FR-20]
+    kabul_kriterleri: [AC-06.1]
+    amac: BR-12 Bilgi bulgusunun ölçülen değer ve mesajında GB metnini taşıdığını doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: V = 200.000, varsayılan şema
+    adimlar:
+      - Künye ve şemayla kural motorunu çalıştır.
+      - BR-12 bulgusunu incele.
+    beklenen_sonuc: "measured alanı '0,76 GB'; mesaj 'Tahmini indeks boyutu: 0,76 GB' ifadesini içerir."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br12_bilgi_bulgusu_gb_metnini_tasir
+
+  - id: TC-UT-80
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Bulguların önce düğüm sırasına, sonra seviyeye (Kritik, Uyarı, Bilgi) göre sıralandığını doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Birden çok düğümde bulgu üreten şema.
+    test_verisi: Çok bulgulu şema
+    adimlar:
+      - Kural motorunu çalıştır.
+      - Bulguların (düğüm sırası, seviye sırası) anahtarlarını çıkar.
+    beklenen_sonuc: Anahtar listesi kendi sıralı haline eşit.
+    oncelik: Orta
+    otomasyon: tests/unit/test_rules.py::test_bulgular_dugum_ve_seviye_sirasiyla
+
+  - id: TC-UT-81
+    gereksinimler: [BR-04, FR-10]
+    kabul_kriterleri: []
+    amac: Geçersiz parametreyle kural motorunun ValueError verdiğini doğrulamak.
+    seviye: Birim
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: chunk_size = 99
+    adimlar:
+      - Bu parametreyle evaluate çağır.
+    beklenen_sonuc: ValueError, mesajında chunk_size geçer.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_gecersiz_parametreyle_evaluate_hata_verir
+
+  - id: TC-UT-82
+    gereksinimler: [BR-12, FR-20]
+    kabul_kriterleri: [AC-06.1]
+    amac: GB metninin yuvarlama ve binlik ayırıcı kurallarını doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Parametreli bayt değerleri; örn. GB/200 + 1 için 0,01 GB, 1234 GB için 1.234,00 GB
+    adimlar:
+      - Her değerle format_gb çağır.
+    beklenen_sonuc: Metinler ondalık virgül ve binlik noktasıyla, iki basamağa yuvarlanmış.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_estimate.py::test_gb_metni_yuvarlama_ve_binlik_ayirici
+
+  - id: TC-UT-83
+    gereksinimler: [BR-02, BR-12]
+    kabul_kriterleri: [AC-06.3]
+    amac: Tavan bölmenin ve yerel uyarı sınırının (16 GB) doğruluğunu doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Pay 1, 5, 6, 10; bölen 5
+    adimlar:
+      - ceil_div çağır.
+      - YEREL_UYARI_SINIRI_BAYT değerini oku.
+    beklenen_sonuc: Sonuçlar 1, 1, 2, 2; sınır 17.179.869.184 bayt.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_estimate.py::test_tavan_bolme
+
+  - id: TC-UT-84
+    gereksinimler: [BR-04, BR-06, FR-10]
+    kabul_kriterleri: []
+    amac: Varsayılan parametrelerin (512, 50, 5) doğrulamadan hatasız geçtiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: chunk_size 512, chunk_overlap 50, top_k 5
+    adimlar:
+      - validate_params çağır.
+    beklenen_sonuc: Hata listesi boş.
+    oncelik: Orta
+    otomasyon: tests/unit/test_params.py::test_varsayilan_parametreler_gecerli
+
+  - id: TC-UT-85
+    gereksinimler: [BR-04, BR-06, FR-10]
+    kabul_kriterleri: []
+    amac: Eksik alanların ve birden fazla hatanın tek listede, alan sırasıyla döndüğünü doğrulamak.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "(a) boş sözlük. (b) chunk_size 99, chunk_overlap -1, top_k 51"
+    adimlar:
+      - Her girdiyle validate_params çağır.
+    beklenen_sonuc: İki durumda da alanlar sırasıyla chunk_size, chunk_overlap, top_k.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_eksik_alanlar_ve_birden_fazla_hata_tek_listede
+
+  - id: TC-UT-86
+    gereksinimler: [BR-04, FR-10]
+    kabul_kriterleri: []
+    amac: chunk_size geçersizken chunk_overlap için yalnızca negatiflik ve tür kontrolünün yapıldığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "(a) chunk_size 5000, overlap 1000. (b) chunk_size 5000, overlap 'x'"
+    adimlar:
+      - Her girdiyle validate_params çağır.
+    beklenen_sonuc: "(a) yalnızca chunk_size hatası. (b) chunk_size ve chunk_overlap hatası."
+    oncelik: Orta
+    otomasyon: tests/unit/test_params.py::test_chunk_size_gecersizken_overlap_yalnizca_negatiflik_icin_kontrol_edilir
+
+  - id: TC-UT-87
+    gereksinimler: [BR-07, FR-14]
+    kabul_kriterleri: [AC-07.2]
+    amac: Durum ile güncel değerlendirme tutarsızken (Kritik bulgu var) kod üretiminin reddedildiğini doğrulamak.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Negatif
+    on_kosul: Durum GEÇERLİ, güncel bulgularda Kritik var.
+    test_verisi: Durum GEÇERLİ, olay KOD_URET, bir Kritik bulgu
+    adimlar:
+      - next_status çağır.
+    beklenen_sonuc: Durum GEÇERLİ kalır, izin verilmez.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_durum_kayit_tutarsizsa_kod_uretimi_reddedilir
+
+  - id: TC-UT-88
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Geçiş tablosunda olmayan kendine dönüş geçişinin geçiş kimliği taşımadığını ve geri yüklemenin T1 olduğunu doğrulamak.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "(a) GEÇERLİ + SEMA_KAYDI + Uyarı. (b) TASLAK + GERI_YUKLEME, bulgu yok"
+    adimlar:
+      - Her girdiyle next_status çağır.
+    beklenen_sonuc: "(a) durum GEÇERLİ, gecis_id yok. (b) durum GEÇERLİ, gecis_id T1."
+    oncelik: Orta
+    otomasyon: tests/unit/test_status.py::test_tabloda_olmayan_kendine_donus_gecisi
+
+  - id: TC-UT-89
+    gereksinimler: [FR-12]
+    kabul_kriterleri: []
+    amac: Farklı düğüm türündeki adayların alternatif listesinden elendiğini doğrulamak.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: N3'te BR-01 Kritik olan şema.
+    test_verisi: N3 için bir N7 ve bir N3 adayı
+    adimlar:
+      - compatible_alternatives çağır.
+    beklenen_sonuc: Yalnızca N3 adayı döner.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_farkli_dugum_turundeki_adaylar_elenir
+
+  - id: TC-UT-90
+    gereksinimler: [FR-12, BR-04]
+    kabul_kriterleri: []
+    amac: Alternatifler değerlendirilirken düğümün kendi kuralının uygulandığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: chunk_size 1024, N3 max_token 512 (N2'de BR-04 Kritik).
+    test_verisi: N2 için iki parçalayıcı adayı
+    adimlar:
+      - compatible_alternatives çağır.
+    beklenen_sonuc: Kritik N2'de sürdüğü için boş liste.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_dugumun_kendi_kurali_degerlendirilir
+
+  - id: TC-UT-91
+    gereksinimler: [FR-12]
+    kabul_kriterleri: []
+    amac: Bilinmeyen düğüm kimliğiyle alternatif istenince hata verildiğini doğrulamak.
+    seviye: Birim
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: Düğüm N8
+    adimlar:
+      - compatible_alternatives çağır.
+    beklenen_sonuc: ValueError.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_bilinmeyen_dugum_hata_verir
+
+  - id: TC-UT-92
+    gereksinimler: [FR-12, FR-11]
+    kabul_kriterleri: []
+    amac: Alternatif hesaplamasının asıl şemayı değiştirmediğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: N3 bileşeni 'English Only' olan şema.
+    test_verisi: N3 için Türkçe bir aday
+    adimlar:
+      - compatible_alternatives çağır.
+      - Şemadaki N3 adını oku.
+    beklenen_sonuc: N3 adı hâlâ 'English Only'.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_asil_sema_degismez
+
+  - id: TC-UT-93
+    gereksinimler: [FR-12]
+    kabul_kriterleri: [AC-05.2]
+    amac: Alternatif adlarının Türkçe alfabe sırasıyla sıralandığını doğrulamak.
+    seviye: Birim
+    teknik: EP
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Ölçek, Ozan, Çapa, Cohere, Dense, ırmak, İnce, BM25, bge, Qdrant, Rerank
+    adimlar:
+      - turkish_sort_key ile sırala.
+    beklenen_sonuc: "Sıra: bge, BM25, Cohere, Çapa, Dense, ırmak, İnce, Ozan, Ölçek, Qdrant, Rerank."
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_turkce_alfabetik_siralama
+
   # ===================================================================
   # ENTEGRASYON TESTLERİ (API ve test veritabanı, her test temiz veritabanıyla)
   # ===================================================================

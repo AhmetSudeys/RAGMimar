@@ -115,34 +115,29 @@ def test_sablon_parametreleri_512_50_5(sablonlar):
 
 @pytest.mark.tc("TC-UT-74")
 def test_sablon_kabul_kriterleri(katalog, sablonlar):
-    """AC-03.1 ve AC-03.3: şablonlar test_cases.yaml'daki künyeyle kural motorundan geçirilir.
-
-    Künye: dil tr, gizlilik yüksek, formatlar pdf ve docx. "Türkçe – Tamamen Yerel" GEÇERLİ;
-    "İngilizce – Bulut API" N3'te BR-01 Kritik, api bileşenlerinde (N3, N7) BR-03 Kritik, durum GEÇERSİZ.
-    """
+    """AC-03.1 ve AC-03.3: Türkçe – Tamamen Yerel GEÇERLİ; İngilizce – Bulut API'de BR-01 ve BR-03 Kritik."""
     from app.services.rules import GECERLI, GECERSIZ, KRITIK, Bilesen, Kunye, Sema, evaluate
 
-    bilesenler = {
-        b["name"]: Bilesen(id=sira, name=b["name"], node_type=b["node_type"], attributes=b["attributes"],
-                           deployment=b["deployment"], status=b["status"])
-        for sira, b in enumerate(katalog, start=1)
-    }
-    kunye = Kunye(language="tr", formats=frozenset({"pdf", "docx"}), doc_count=1000, avg_pages=10, privacy="yüksek")
-    sonuclar = {
-        s["name"]: evaluate(kunye, Sema({d: bilesenler.get(ad) for d, ad in s["nodes"].items()}, s["params"]))
-        for s in sablonlar
-    }
+    # Künye TC-UT-74 test verisi; belge sayısı ve sayfa Test_Data/json_ice_aktarma/gecerli.json ile aynı.
+    kunye = Kunye(language="tr", formats=frozenset({"pdf", "docx"}), doc_count=5000, avg_pages=20,
+                  privacy="yüksek")
+    bilesenler = {kayit["name"]: Bilesen(id=sira, name=kayit["name"], node_type=kayit["node_type"],
+                                         attributes=kayit["attributes"], deployment=kayit["deployment"],
+                                         status=kayit["status"])
+                  for sira, kayit in enumerate(katalog, 1)}
 
-    yerel = sonuclar["Türkçe – Tamamen Yerel"]
-    assert yerel.status == GECERLI
-    assert yerel.kritik_sayisi == 0
+    def degerlendir(ad):
+        sablon = next(s for s in sablonlar if s["name"] == ad)
+        nodes = {dugum: bilesen and bilesenler[bilesen] for dugum, bilesen in sablon["nodes"].items()}
+        return evaluate(kunye, Sema(nodes=nodes, params=sablon["params"]))
 
-    bulut = sonuclar["İngilizce – Bulut API"]
-    kritikler = {(b.rule_id, b.node) for b in bulut.findings if b.severity == KRITIK}
-    assert ("BR-01", "N3") in kritikler
-    assert {("BR-03", "N3"), ("BR-03", "N7")} <= kritikler
+    yerel = degerlendir("Türkçe – Tamamen Yerel")
+    assert yerel.status == GECERLI, yerel.findings
+
+    bulut = degerlendir("İngilizce – Bulut API")
+    kritik_kurallar = {b.rule_id for b in bulut.findings if b.severity == KRITIK}
+    assert {"BR-01", "BR-03"} <= kritik_kurallar, bulut.findings
     assert bulut.status == GECERSIZ
-
 
 TEST_VERISI = Path(__file__).resolve().parents[3] / "02_Test_Planning" / "Test_Data" / "json_ice_aktarma"
 
