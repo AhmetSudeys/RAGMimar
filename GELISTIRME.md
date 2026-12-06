@@ -352,7 +352,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 - `main` her zaman çalışır durumdadır. Doğrudan `main`'e commit atılmaz.
 - Her iş kendi dalında yapılır: `docs/...`, `feat/...`, `test/...`, `fix/BUG-nn-...`, `cr/CR-nn-...`, `ci/...`.
 - Commit mesajları kısa, Türkçe ve ne yapıldığını söyleyen cümlelerdir: "Kural motoruna BR-02 ölçek kontrolü eklendi". İş küçük ve anlamlı commit'lere bölünür.
-- Her dal Pull Request ile gönderilir. PR'ı diğer ekip üyesi kendi bir sonraki adımına başlamadan önce inceler: gerçek bulgu varsa yorum yazar ve düzeltme ister, geliştirici düzeltip yanıtlar, inceleyen onaylayıp birleştirir. Bu kayıtlar Code Review raporunun kanıtıdır.
+- İş sırayla ilerler: bir adımı bir kişi, sonrakini diğeri yapar. Her dal Pull Request ile gönderilir. PR'ı sıradaki adımı yapacak kişi, kendi adımına başlamadan önce inceler. Gerçek bulguları PR'a yorum olarak yazar; düzeltilmesi gerekenleri aynı dalda ayrı commit'lerle düzeltir ve hangi bulgunun hangi commit'le kapandığını yorumla belirtir; CI yeşilse onaylayıp birleştirir. PR'ın sahibi yorumlara sonradan kısa bir yanıt yazar. Bu kayıtlar Code Review raporunun kanıtıdır.
 - Birleştirmeyi inceleyen kişi `gh pr merge --merge` ile yapar, commit geçmişi korunur. Dallar birleştikten sonra silinmez.
 - Hatalar GitHub Issues'ta "Hata kaydı" şablonuyla açılır. Etiketler: `bug`, `severity: critical/high/medium/low`, `priority: P1-P4`, `durum: new/assigned/in-progress/resolved/retest/closed/reopened`. Değişiklik talepleri "Değişiklik talebi" şablonuyla açılır.
 - Sürümler: ilk çalışan sürüm `v1.0`, değişiklik sonrası `v1.1`. Etiketler `git tag -a` ile açıklamalı oluşturulur ve GitHub Release yapılır.
