@@ -1,0 +1,70 @@
+{
+  "aciklama": "FR-05 künye örnekleri. Geçersiz örneklerin her biri geçerli künyenin tek bir alanını değiştirir. Sınır uzunluktaki metinler test sırasında üretilir: uzunluk alanı olan örneklerde deger yerine uretim verilir.",
+  "gecerli": [
+    {
+      "ad": "Türkçe yüksek gizlilik",
+      "kunye": {
+        "name": "Hukuk Asistanı",
+        "description": "Mahkeme kararları ve mevzuat metinleri üzerinde soru cevap yapan kurum içi bir RAG asistanı.",
+        "language": "tr",
+        "formats": ["pdf", "docx"],
+        "doc_count": 5000,
+        "avg_pages": 20,
+        "privacy": "yüksek"
+      }
+    },
+    {
+      "ad": "İngilizce düşük gizlilik",
+      "kunye": {
+        "name": "Product Docs Bot",
+        "description": "An assistant that answers questions over public product documentation pages and FAQ files.",
+        "language": "en",
+        "formats": ["html", "md"],
+        "doc_count": 1200,
+        "avg_pages": 3,
+        "privacy": "düşük"
+      }
+    },
+    {
+      "ad": "Çok dilli orta gizlilik, BR-12 örneği V = 200.000 (chunk_size 500)",
+      "kunye": {
+        "name": "Mevzuat Asistanı",
+        "description": "Türkçe ve İngilizce mevzuat metinlerini birlikte arayan, kaynak gösteren çok dilli bir asistan.",
+        "language": "multi",
+        "formats": ["pdf", "txt", "md", "html", "docx"],
+        "doc_count": 20000,
+        "avg_pages": 10,
+        "privacy": "orta"
+      }
+    },
+    {
+      "ad": "Alt sınırlar",
+      "kunye": {"name": "abc", "description": {"uretim": "a", "uzunluk": 50}, "language": "tr", "formats": ["txt"], "doc_count": 1, "avg_pages": 1, "privacy": "düşük"}
+    },
+    {
+      "ad": "Üst sınırlar",
+      "kunye": {"name": {"uretim": "a", "uzunluk": 80}, "description": {"uretim": "a", "uzunluk": 2000}, "language": "en", "formats": ["pdf", "txt", "md", "html", "docx"], "doc_count": 1000000, "avg_pages": 500, "privacy": "yüksek"}
+    }
+  ],
+  "gecersiz": [
+    {"alan": "name", "deger": "ab", "beklenen": "422, name 3-80 karakter"},
+    {"alan": "name", "deger": {"uretim": "a", "uzunluk": 81}, "beklenen": "422, name 3-80 karakter"},
+    {"alan": "name", "deger": "", "beklenen": "422, name zorunlu"},
+    {"alan": "description", "deger": {"uretim": "a", "uzunluk": 49}, "beklenen": "422, açıklama en az 50 karakter (AC-01.2)"},
+    {"alan": "description", "deger": {"uretim": "a", "uzunluk": 2001}, "beklenen": "422, açıklama en fazla 2000 karakter"},
+    {"alan": "language", "deger": "de", "beklenen": "422, dil tr, en veya multi"},
+    {"alan": "language", "deger": null, "beklenen": "422, dil zorunlu"},
+    {"alan": "formats", "deger": [], "beklenen": "422, en az 1 format"},
+    {"alan": "formats", "deger": ["xlsx"], "beklenen": "422, format pdf, txt, md, html, docx kümesinden"},
+    {"alan": "formats", "deger": "pdf", "beklenen": "422, formats liste olmalı"},
+    {"alan": "doc_count", "deger": 0, "beklenen": "422, 1-1.000.000 aralığı (AC-01.3)"},
+    {"alan": "doc_count", "deger": 1000001, "beklenen": "422, 1-1.000.000 aralığı"},
+    {"alan": "doc_count", "deger": 10.5, "beklenen": "422, tam sayı olmalı"},
+    {"alan": "doc_count", "deger": "10", "beklenen": "422, tam sayı olmalı"},
+    {"alan": "doc_count", "deger": 1000000000000000000000000000000, "beklenen": "422, çok büyük sayı 500 değil 422 alır"},
+    {"alan": "avg_pages", "deger": 0, "beklenen": "422, 1-500 aralığı"},
+    {"alan": "avg_pages", "deger": 501, "beklenen": "422, 1-500 aralığı"},
+    {"alan": "avg_pages", "deger": -3, "beklenen": "422, 1-500 aralığı"},
+    {"alan": "privacy", "deger": "kritik", "beklenen": "422, gizlilik düşük, orta veya yüksek"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "project": {
+    "name": "Mevzuat Asistanı",
+    "description": "Türkçe mevzuat metinleri üzerinde soru cevap yapan, tamamen yerel çalışan bir RAG asistanı.",
+    "language": "tr",
+    "formats": [
+      "docx",
+      "pdf"
+    ],
+    "doc_count": 5000,
+    "avg_pages": 20,
+    "privacy": "yüksek"
+  },
+  "schema": {
+    "nodes": {
+      "N1": {
+        "component_id": "Karma Yükleyici",
+        "component_name": "Karma Yükleyici"
+      },
+      "N2": {
+        "component_id": "Recursive Splitter, token tabanlı",
+        "component_name": "Recursive Splitter, token tabanlı"
+      },
+      "N3": {
+        "component_id": "multilingual-e5-large (HuggingFace)",
+        "component_name": "multilingual-e5-large (HuggingFace)"
+      },
