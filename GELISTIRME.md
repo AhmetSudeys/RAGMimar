@@ -109,7 +109,7 @@ Bizim seçtiklerimiz:
 | Backend | FastAPI, Uvicorn, SQLAlchemy 2, Alembic, Pydantic 2, psycopg 3, PyJWT, bcrypt, APScheduler, Jinja2, PyYAML |
 | Frontend | Vite, React 18 ve TypeScript, @xyflow/react (React Flow), react-router, mermaid, prism-react-renderer |
 | Test | pytest, pytest-cov ile coverage.py, httpx, Locust, Playwright (sistem testlerinde arayüz akışları için) |
-| Statik analiz | Ruff, Radon, ESLint, gitleaks, GitHub CodeQL |
+| Statik analiz | Ruff (güvenlik için Bandit kuralları dahil), Radon, ESLint, jscpd (kod tekrarı), gitleaks, pip-audit, npm audit |
 | Çalıştırma | Docker Compose: `db` (postgres:16), `api` (python:3.11-slim), `web` (nginx, derlenmiş frontend ve /api yönlendirmesi) |
 | CI | GitHub Actions |
 
