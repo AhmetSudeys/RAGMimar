@@ -66,6 +66,6 @@ def test_asil_sema_degismez():
 
 
 def test_turkce_alfabetik_siralama():
-    adlar = ["Ölçek", "Ozan", "Çapa", "Cohere", "Dense", "ırmak", "İnce", "BM25", "bge"]
+    adlar = ["Ölçek", "Ozan", "Çapa", "Cohere", "Dense", "ırmak", "İnce", "BM25", "bge", "Qdrant", "Rerank"]
     assert sorted(adlar, key=turkish_sort_key) == ["bge", "BM25", "Cohere", "Çapa", "Dense", "ırmak", "İnce",
-                                                   "Ozan", "Ölçek"]
+                                                   "Ozan", "Ölçek", "Qdrant", "Rerank"]

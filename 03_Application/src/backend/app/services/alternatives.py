@@ -13,7 +13,7 @@ EN_FAZLA_ADAY = 5
 BULUNAMADI = "Uyumlu bileşen bulunamadı"
 
 # Türk alfabesi sırası; listede olmayan karakterler (rakam, boşluk, noktalama) bu harflerden önce gelir.
-_ALFABE = "abcçdefgğhıijklmnoöprsştuüvwxyz"
+_ALFABE = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 _SIRA = {harf: i for i, harf in enumerate(_ALFABE)}
 
 
