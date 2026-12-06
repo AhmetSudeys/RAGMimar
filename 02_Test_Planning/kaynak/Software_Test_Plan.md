@@ -274,6 +274,11 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde geliştirici ek
 | <span class="nw">Y-20</span> | Temizlik görevi | APScheduler her gün `CLEANUP_HOUR` saatinde çalışır. Testlerde `python -m app.cli cleanup` komutu kullanılır. Süresi dolan projeye temizlikten önce de erişilemez, 404 döner. | Entegrasyon |
 | <span class="nw">Y-21</span> | Şablon uygulamada onay | Şemada en az bir seçim varsa onay penceresi açılır. Vazgeçilirse istek hiç gönderilmez. | Sistem, UAT |
 | <span class="nw">Y-22</span> | Kullanılabilirlik testi | Ekip dışından en az 3 gerçek katılımcı. Gözlem formları ve süreler kanıt olarak saklanır. Sonuç uydurulmaz. | Kullanılabilirlik |
+| <span class="nw">Y-23</span> | Desteklenmeyen metot | SRS 4.3 405 durumunu saymaz. Var olan bir yola desteklenmeyen metotla gelen istek, örneğin `GET /api/projects`, 405 METHOD_NOT_ALLOWED ile standart hata gövdesini döndürür. NFR-08 bütün 4xx yanıtlarının standart gövdeyi taşımasını istediği için bu kod da tabloya eklendi. | Entegrasyon |
+| <span class="nw">Y-24</span> | Boş slug | Y-17'ye göre slug boş kalırsa, örneğin "!!!" adında, `proje` kullanılır: `proje_v1.zip`. Baştaki ve sondaki tireler de atılır. | Birim |
+| <span class="nw">Y-25</span> | Kritik bulgusu olmayan düğümün alternatifleri | FR-12 listesi yalnızca Kritik bulgusu olan düğüm için hesaplanır. Kritik yoksa uç nokta 200 döner, `has_critical` false ve liste boştur; "Uyumlu bileşen bulunamadı" mesajı yalnızca Kritik varken ve aday yokken verilir. Bilinmeyen düğüm 404 olur. | Entegrasyon, Sistem |
+| <span class="nw">Y-26</span> | Aynı içerikli şema kaydı | Gönderilen seçimler ve parametreler güncel sürümle birebir aynıysa yeni sürüm oluşturulmaz, durum ve son değişiklik zamanı değişmez. Böylece kod üretildikten sonra değişiklik yapılmadıkça durum KOD_ÜRETİLDİ kalır. | Entegrasyon |
+| <span class="nw">Y-27</span> | Kodu üretilmemiş projede önizleme ve indirme | `GET files` 200 döner, `generated` false ve dosya listesi boştur. `GET files/{path}` ve `GET download` 409 GENERATION_BLOCKED döner. 404 seçilmedi, çünkü proje vardır ve arayüz her 404'ü "Proje bulunamadı" sayfasına çevirir. Üretilmiş projede olmayan bir dosya yolu 404 olur. | Entegrasyon, Sistem |
 
 ## 9. Takvim
 
