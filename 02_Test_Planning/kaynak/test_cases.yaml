@@ -1693,7 +1693,7 @@ test_cases:
       - docker compose restart api db çalıştır.
       - Aynı okumaları tekrarla (sonra).
     beklenen_sonuc: Önce ve sonra çıktıları aynı; kayıtların %100'ü erişilebilir; yönetici giriş yapabilir.
-    oncelik: Düşük
+    oncelik: Orta
     otomasyon: tests/integration/test_kalicilik.py::test_yeniden_baslatma
     not: Docker gerektirdiği için slow işaretli ve CI'da değil yerelde çalışır.
 
@@ -2268,7 +2268,7 @@ test_cases:
       - Her görevin tamamlanma durumunu ve süresini forma yaz.
       - Görev sonunda geri bildirimi kaydet.
     beklenen_sonuc: 9 denemenin en az %80'i tamamlanır; her görevde medyan süre 5 dakika veya altı.
-    oncelik: Düşük
+    oncelik: Orta
     otomasyon: Elle
     not: Sonuçlar uydurulmaz; katılımcı sayısı tutmazsa raporda açıkça yazılır.
 
