@@ -1,0 +1,5 @@
+# Testler backend'in Ruff ayarlarını kullanır; assert kullanımı (S101) testlerde serbesttir.
+extend = "../src/backend/pyproject.toml"
+
+[lint.per-file-ignores]
+"**/*.py" = ["S101"]
