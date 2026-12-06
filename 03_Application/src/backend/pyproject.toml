@@ -1,0 +1,28 @@
+[project]
+name = "ragmimar-backend"
+version = "1.0.0"
+description = "RAGMimar REST API: görsel RAG mimari tasarım ve kod üretim sistemi"
+requires-python = ">=3.11,<3.12"
+
+# Bağımlılıklar requirements.txt ve requirements-dev.txt dosyalarında tam sürümle sabitlenir.
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C90"]
+
+[tool.ruff.lint.mccabe]
+# NFR-10: fonksiyonların cyclomatic complexity değeri en fazla 10.
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+# Kökteki alembic/ göç klasörüdür; alembic paketi dış bağımlılıktır.
+known-third-party = ["alembic"]
+
+[tool.ruff.lint.per-file-ignores]
+# Alembic göç dosyaları otomatik üretilir, satır uzunluğu sınırı uygulanmaz.
+"alembic/versions/*.py" = ["E501"]

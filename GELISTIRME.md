@@ -115,7 +115,7 @@ Bizim seçtiklerimiz:
 
 Bütün imajların ARM64 sürümü vardır, uygulama ARM sunucuda da çalışır.
 
-Ortam değişkenleri `03_Application/.env.example` içinde listelenir: `DATABASE_URL`, `JWT_SECRET`, `WEB_PORT`, `CLEANUP_HOUR`, `LOG_LEVEL`. Gerçek değerler `.env` dosyasındadır ve repoya girmez.
+Ortam değişkenleri `03_Application/.env.example` içinde listelenir: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `DATABASE_URL`, `JWT_SECRET`, `WEB_PORT`, `CLEANUP_HOUR`, `LOG_LEVEL`. Docker Compose, api servisinin `DATABASE_URL` değerini `POSTGRES_*` değerlerinden kurar; `.env` içindeki `DATABASE_URL` backend Docker dışında çalıştırılırken kullanılır. Gerçek değerler `.env` dosyasındadır ve repoya girmez.
 
 Yerelde uygulama `http://localhost:8080` adresinde açılır. Sunucuda `127.0.0.1:8020` portuna bağlanır ve cloudflared tüneliyle dışarı açılır.
 
@@ -191,6 +191,7 @@ Bütün 4xx ve 5xx yanıtları şu gövdeyi döndürür: `{"error_code": "...", 
 |---|---|---|
 | 401 | UNAUTHORIZED | Yönetici kimliği yok, hatalı veya süresi dolmuş |
 | 404 | NOT_FOUND | Proje yok, belirteç geçersiz, değiştirilmiş veya süresi dolmuş |
+| 405 | METHOD_NOT_ALLOWED | Yol var ama istek metodu desteklenmiyor (Y-23) |
 | 409 | GENERATION_BLOCKED | Kod üretimi ön koşulu sağlanmadı (BR-07) |
 | 413 | FILE_TOO_LARGE | İçe aktarılan dosya 1 MiB'den büyük |
 | 422 | VALIDATION_ERROR | Girdi doğrulama veya içe aktarma kuralı ihlali |
@@ -333,6 +334,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 | Y-20 | Temizlik görevi | APScheduler her gün `CLEANUP_HOUR` saatinde çalışır. Testlerde `python -m app.cli cleanup` komutu kullanılır. Süresi dolan projeye temizlikten önce de erişilemez, 404 döner. |
 | Y-21 | Şablon uygulamada onay | Şemada en az bir seçim varsa onay penceresi açılır. Vazgeçilirse istek hiç gönderilmez. |
 | Y-22 | Kullanılabilirlik testi | Ekip dışından en az 3 gerçek katılımcı. Gözlem formları ve süreler kanıt olarak saklanır. Sonuç uydurulmaz. |
+| Y-23 | Desteklenmeyen metot | SRS 4.3 405 durumunu saymaz. Var olan bir yola desteklenmeyen metotla gelen istek, örneğin `GET /api/projects`, 405 METHOD_NOT_ALLOWED ile standart hata gövdesini döndürür. NFR-08 bütün 4xx yanıtlarının standart gövdeyi taşımasını istediği için bu kod da tabloya eklendi. |
 
 ## 10. Test kuralları
 
