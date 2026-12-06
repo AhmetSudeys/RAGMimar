@@ -1,0 +1,39 @@
+# Frontend CI: her push ve PR'da npm ci, ESLint, TypeScript tip kontrolü ve derleme.
+name: frontend
+
+on:
+  push:
+    paths:
+      - "03_Application/src/frontend/**"
+      - ".github/workflows/frontend.yml"
+  pull_request:
+    paths:
+      - "03_Application/src/frontend/**"
+      - ".github/workflows/frontend.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 03_Application/src/frontend
+
+jobs:
+  build:
+    name: Lint, tip kontrolü ve derleme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 03_Application/src/frontend/package-lock.json
+      - name: Bağımlılıkları kur
+        run: npm ci --no-fund --no-audit
+      - name: ESLint
+        run: npm run lint
+      - name: Tip kontrolü
+        run: npm run typecheck
+      - name: Derleme
+        run: npm run build
