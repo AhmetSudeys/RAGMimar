@@ -2,6 +2,8 @@ import { Link, Route, Routes } from 'react-router-dom'
 import { GirisSayfasi } from './pages/GirisSayfasi'
 import { ProjeBulunamadi } from './pages/ProjeBulunamadi'
 import { ProjeSayfasi } from './pages/ProjeSayfasi'
+import { SemaEditoru } from './pages/SemaEditoru'
+import { YeniProje } from './pages/YeniProje'
 import { YerTutucu } from './pages/YerTutucu'
 
 // Yollar GELISTIRME.md bölüm 8'deki tabloyla aynıdır.
@@ -15,8 +17,8 @@ export function App() {
       </header>
       <Routes>
         <Route path="/" element={<GirisSayfasi />} />
-        <Route path="/yeni" element={<YerTutucu baslik="Yeni Proje" aciklama="Proje künyesi formu sonraki adımda eklenecek." />} />
-        <Route path="/p/:token" element={<ProjeSayfasi baslik="Şema editörü" aciklama="Şema editörü sonraki adımda eklenecek." />} />
+        <Route path="/yeni" element={<YeniProje />} />
+        <Route path="/p/:token" element={<SemaEditoru />} />
         <Route
           path="/p/:token/kod"
           element={<ProjeSayfasi baslik="Kod önizleme" aciklama="Kod önizleme ve indirme sonraki adımda eklenecek." />}
