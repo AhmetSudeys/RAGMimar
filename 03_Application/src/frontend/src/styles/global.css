@@ -213,6 +213,12 @@ p {
   cursor: pointer;
 }
 
+/* BUG-01: React Flow, sürüklenemeyen ve seçilemeyen düğümün kapsayıcısına satır içi pointer-events: none yazar.
+   Değer düğmeye miras kaldığı için tıklama ulaşmıyordu; düğme tıklamayı kendisi alır. */
+.react-flow__node button.asama {
+  pointer-events: all;
+}
+
 button.asama:hover {
   border-color: var(--vurgu);
 }
