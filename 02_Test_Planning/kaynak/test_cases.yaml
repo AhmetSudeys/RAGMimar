@@ -1,0 +1,2372 @@
+# RAGMimar test case tanımları. Bütün test case'lerin TEK KAYNAĞI bu dosyadır.
+# Test_Cases.xlsx tools/xlsx/test_cases.py ile, Traceability_Matrix.xlsx tools/xlsx/rtm.py ile bu dosyadan üretilir.
+# Excel dosyaları elle değiştirilmez.
+#
+# ID kuralı (GELISTIRME.md bölüm 10): TC-UT birim, TC-IT entegrasyon, TC-ST sistem, TC-PT performans,
+# TC-SEC güvenlik, TC-US kullanılabilirlik. Regresyon yeni ID almaz, mevcut testleri yeniden kullanır.
+#
+# oncelik risk analizinden gelir (02_Test_Planning/kaynak/risks.yaml): test önceliği P1 olan riskin
+# gereksinimi Yüksek, P2 Orta, P3 Düşük. Hiçbir riske bağlı olmayan gereksinimde SRS önceliği kullanılır.
+#
+# otomasyon: planlanan pytest dosyası ve fonksiyon adı. Kod yazılırken fonksiyon adı değişirse burası güncellenir.
+# Her otomatik test fonksiyonu @pytest.mark.tc("<ID>") işaretini taşır.
+# not: isteğe bağlı açıklama alanı.
+
+test_cases:
+
+  # ===================================================================
+  # BİRİM TESTLERİ (veritabanı kullanmaz)
+  # ===================================================================
+
+  # --- BR-02 ölçek eşikleri (BVA) ---
+  - id: TC-UT-01
+    gereksinimler: [BR-02, FR-11]
+    kabul_kriterleri: []
+    amac: BR-02 alt sınırı. V = 0,80 x max_vektör iken bulgu üretilmediğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: N4 bileşeninin max_vectors değeri 1.000.000.
+    test_verisi: max_vectors = 1.000.000, V = 800.000
+    adimlar:
+      - V = 800.000 verecek künye ve chunk_size ile şema kur.
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N4 için BR-02 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br02_sinir_800000_bulgu_yok
+
+  - id: TC-UT-02
+    gereksinimler: [BR-02, FR-11]
+    kabul_kriterleri: []
+    amac: BR-02 sınırın hemen üstü. V = 0,80 x max_vektör + 1 iken Uyarı üretildiğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N4 bileşeninin max_vectors değeri 1.000.000.
+    test_verisi: max_vectors = 1.000.000, V = 800.001
+    adimlar:
+      - V = 800.001 verecek şema kur.
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N4 için tek bir BR-02 Uyarı bulgusu, ölçülen 800.001, izin verilen 800.000.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br02_sinir_800001_uyari
+
+  - id: TC-UT-03
+    gereksinimler: [BR-02, FR-11]
+    kabul_kriterleri: [AC-05.3]
+    amac: BR-02 üst sınırın kendisi. V = max_vektör iken Kritik değil Uyarı üretildiğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N4 bileşeninin max_vectors değeri 1.000.000.
+    test_verisi: max_vectors = 1.000.000, V = 1.000.000; ayrıca AC-05.3 için V = 900.000
+    adimlar:
+      - V = 1.000.000 verecek şema kur ve kural motorunu çalıştır.
+      - V = 900.000 ile tekrarla.
+    beklenen_sonuc: İki durumda da N4 için BR-02 Uyarı, Kritik yok. Durum GEÇERLİ kalır, kod üretimi engellenmez.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br02_sinir_1000000_uyari
+
+  - id: TC-UT-04
+    gereksinimler: [BR-02, FR-11]
+    kabul_kriterleri: []
+    amac: BR-02 üst sınırın hemen üstü. V > max_vektör iken Kritik üretildiğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N4 bileşeninin max_vectors değeri 1.000.000.
+    test_verisi: max_vectors = 1.000.000, V = 1.000.001
+    adimlar:
+      - V = 1.000.001 verecek şema kur.
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N4 için tek bir BR-02 Kritik bulgusu, durum GEÇERSİZ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br02_sinir_1000001_kritik
+
+  - id: TC-UT-05
+    gereksinimler: [BR-02, BR-12, FR-20]
+    kabul_kriterleri: []
+    amac: V formülünün tam sayı aritmetiğiyle ve yukarı yuvarlayarak hesaplandığını doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "(a) doc_count 1000, avg_pages 10, chunk_size 512: ceil(5000/512) = 10, V = 10.000. (b) doc_count 1000, avg_pages 1, chunk_size 500: ceil(500/500) = 1, V = 1.000. (c) doc_count 1000, avg_pages 1, chunk_size 499: ceil(500/499) = 2, V = 2.000. (d) doc_count 1.000.000, avg_pages 500, chunk_size 100: V = 2.500.000.000"
+    adimlar:
+      - Her veri için estimate fonksiyonunu çağır.
+    beklenen_sonuc: V değerleri sırasıyla 10.000, 1.000, 2.000 ve 2.500.000.000. Sonuç tam sayı, ondalık hata yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_estimate.py::test_v_formulu_tavan_bolme
+
+  # --- BR-04 parçalama parametreleri (BVA) ---
+  - id: TC-UT-06
+    gereksinimler: [BR-04, FR-10]
+    kabul_kriterleri: []
+    amac: chunk_size alt sınırı. 99 reddedilir, 100 ve 101 kabul edilir.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: chunk_overlap 0, top_k 5.
+    test_verisi: chunk_size = 99, 100, 101
+    adimlar:
+      - Her değer için validate_params çağır.
+    beklenen_sonuc: 99 için chunk_size alanında BR-04 hatası, izin verilen 100-2048. 100 ve 101 için hata yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_chunk_size_alt_sinir
+
+  - id: TC-UT-07
+    gereksinimler: [BR-04, FR-10]
+    kabul_kriterleri: [AC-04.2]
+    amac: chunk_size üst sınırı. 2047 ve 2048 kabul, 2049 ret.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: chunk_overlap 0, top_k 5.
+    test_verisi: chunk_size = 2047, 2048, 2049
+    adimlar:
+      - Her değer için validate_params çağır.
+    beklenen_sonuc: 2047 ve 2048 için hata yok. 2049 için chunk_size alanında BR-04 hatası, izin verilen 100-2048.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_chunk_size_ust_sinir
+
+  - id: TC-UT-08
+    gereksinimler: [BR-04, FR-10]
+    kabul_kriterleri: []
+    amac: chunk_overlap sınırları. -1 ve chunk_size//2 + 1 reddedilir, 0 ve chunk_size//2 kabul edilir; tek sayılı chunk_size'da aşağı yuvarlama.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: top_k 5.
+    test_verisi: "chunk_size 512 iken chunk_overlap = -1, 0, 256, 257. chunk_size 101 iken chunk_overlap = 50, 51."
+    adimlar:
+      - Her çift için validate_params çağır.
+    beklenen_sonuc: "-1, 257 ve (101, 51) için chunk_overlap alanında BR-04 hatası. 0, 256 ve (101, 50) için hata yok."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_chunk_overlap_sinirlari
+
+  - id: TC-UT-09
+    gereksinimler: [BR-04, BR-06, FR-10]
+    kabul_kriterleri: []
+    amac: Parametrelerde tam sayı olmayan değerlerin reddedildiğini doğrulamak (EP geçersiz sınıflar).
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "chunk_size 512.5, chunk_size \"abc\", chunk_size null, top_k 5.0, chunk_overlap true"
+    adimlar:
+      - Her değer için validate_params çağır.
+    beklenen_sonuc: Her değer ilgili alanda hata verir. Hata listesi alan adını içerir.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_tam_sayi_olmayan_degerler
+
+  - id: TC-UT-10
+    gereksinimler: [BR-04, FR-11]
+    kabul_kriterleri: []
+    amac: chunk_size ile embedding max_token karşılaştırması. Eşitlikte bulgu yok, bir fazlasında N2 Kritik.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N3 bileşeninin max_token değeri 512.
+    test_verisi: chunk_size = 512 ve 513
+    adimlar:
+      - Her chunk_size için kural motorunu çalıştır.
+    beklenen_sonuc: 512 için BR-04 bulgusu yok. 513 için N2 düğümünde BR-04 Kritik, ölçülen 513, izin verilen 512.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br04_max_token_siniri
+
+  # --- BR-05 vektör boyutu (BVA) ---
+  - id: TC-UT-11
+    gereksinimler: [BR-05, FR-11]
+    kabul_kriterleri: []
+    amac: Embedding boyutu ile vektör deposu max_dimension karşılaştırması.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N4 bileşeninin max_dimension değeri 2000.
+    test_verisi: N3 dimension = 1999, 2000, 2001
+    adimlar:
+      - Her boyut için kural motorunu çalıştır.
+    beklenen_sonuc: 1999 ve 2000 için bulgu yok. 2001 için N4 düğümünde BR-05 Kritik.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br05_boyut_siniri
+
+  # --- BR-06 top_k ve bağlam penceresi (BVA) ---
+  - id: TC-UT-12
+    gereksinimler: [BR-06, FR-10]
+    kabul_kriterleri: []
+    amac: top_k alt sınırı. 0 ret, 1 ve 2 kabul.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: chunk_size 512, chunk_overlap 50.
+    test_verisi: top_k = 0, 1, 2
+    adimlar:
+      - Her değer için validate_params çağır.
+    beklenen_sonuc: 0 için top_k alanında BR-06 hatası, izin verilen 1-50. 1 ve 2 için hata yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_top_k_alt_sinir
+
+  - id: TC-UT-13
+    gereksinimler: [BR-06, FR-10]
+    kabul_kriterleri: []
+    amac: top_k üst sınırı. 49 ve 50 kabul, 51 ret.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: chunk_size 512, chunk_overlap 50.
+    test_verisi: top_k = 49, 50, 51
+    adimlar:
+      - Her değer için validate_params çağır.
+    beklenen_sonuc: 49 ve 50 için hata yok. 51 için top_k alanında BR-06 hatası.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_params.py::test_top_k_ust_sinir
+
+  - id: TC-UT-14
+    gereksinimler: [BR-06, FR-11]
+    kabul_kriterleri: []
+    amac: top_k x chunk_size ile 0,75 x bağlam penceresi karşılaştırması.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N7 context_window 10.000, chunk_size 750.
+    test_verisi: top_k = 10 (7.500) ve 11 (8.250)
+    adimlar:
+      - Her top_k için kural motorunu çalıştır.
+    beklenen_sonuc: 10 için BR-06 bulgusu yok. 11 için N5 düğümünde BR-06 Uyarı, ölçülen 8.250, izin verilen 7.500.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br06_baglam_penceresi_siniri
+
+  # --- BR-03 gizlilik ve dağıtım (karar tablosu, 6 kural) ---
+  - id: TC-UT-15
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: [AC-03.3]
+    amac: "BR-03 karar tablosu kural 1: gizlilik yüksek, dağıtım api."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = yüksek, N7 deployment = api
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N7 için BR-03 Kritik.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_yuksek_api_kritik
+
+  - id: TC-UT-16
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: [AC-03.1]
+    amac: "BR-03 karar tablosu kural 2: gizlilik yüksek, dağıtım yerel."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = yüksek, N7 deployment = yerel
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-03 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_yuksek_yerel_bulgu_yok
+
+  - id: TC-UT-17
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-03 karar tablosu kural 3: gizlilik orta, dağıtım api."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = orta, N3 deployment = api
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N3 için BR-03 Uyarı, Kritik yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_orta_api_uyari
+
+  - id: TC-UT-18
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-03 karar tablosu kural 4: gizlilik orta, dağıtım yerel."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = orta, bütün bileşenler yerel
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-03 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_orta_yerel_bulgu_yok
+
+  - id: TC-UT-19
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-03 karar tablosu kural 5: gizlilik düşük, dağıtım api."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = düşük, N3, N6, N7 deployment = api
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-03 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_dusuk_api_bulgu_yok
+
+  - id: TC-UT-20
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-03 karar tablosu kural 6: gizlilik düşük, dağıtım yerel."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = düşük, bütün bileşenler yerel
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-03 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_dusuk_yerel_bulgu_yok
+
+  # --- BR-01 dil uyumu (karar tablosu) ---
+  - id: TC-UT-21
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: [AC-05.2]
+    amac: "BR-01 karar tablosu: içerik dili tr, bileşen listesinde tr var."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = tr, N3 languages = [en, multi, tr]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-01 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_tr_var
+
+  - id: TC-UT-22
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: [AC-05.1]
+    amac: "BR-01 karar tablosu: içerik dili tr, bileşen listesinde tr yok."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = tr, N3 languages = [en]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N3 için tek bir BR-01 Kritik, durum GEÇERSİZ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_tr_yok_kritik
+
+  - id: TC-UT-23
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-01 karar tablosu: içerik dili en, bileşen listesinde en var."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = en, N3 languages = [en]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-01 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_en_var
+
+  - id: TC-UT-24
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-01 karar tablosu: içerik dili en, bileşen listesinde en yok."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = en, N7 languages = [tr]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N7 için BR-01 Kritik.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_en_yok_kritik
+
+  - id: TC-UT-25
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-01 karar tablosu: içerik dili çok dilli, bileşen listesinde multi var."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = multi, N3, N6, N7 languages = [en, multi, tr]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: BR-01 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_multi_var
+
+  - id: TC-UT-26
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: []
+    amac: "BR-01 karar tablosu: içerik dili çok dilli, listede multi yok. tr ve en'in birlikte olması multi yerine geçmez."
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer kurallar bulgu üretmeyecek şema.
+    test_verisi: language = multi, N6 languages = [en, tr]
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N6 için BR-01 Kritik.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_multi_yok_kritik
+
+  - id: TC-UT-27
+    gereksinimler: [BR-01, FR-11]
+    kabul_kriterleri: []
+    amac: BR-01'in N3, N6 ve N7'ye ayrı ayrı uygulandığını ve boş N6'da kuralın çalışmadığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "(a) language = tr, N3 ve N7 yalnızca en, N6 boş. (b) language = tr, N1 ve N2 dil özelliği taşımıyor."
+    adimlar:
+      - (a) ile kural motorunu çalıştır.
+      - (b) ile kural motorunu çalıştır.
+    beklenen_sonuc: "(a) N3 ve N7 için birer BR-01 Kritik, toplam 2; N6 için bulgu yok. (b) N1, N2, N4, N5 için BR-01 bulgusu yok."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br01_dugum_bazinda
+
+  # --- BR-08 format uyumu ---
+  - id: TC-UT-28
+    gereksinimler: [BR-08, FR-11]
+    kabul_kriterleri: []
+    amac: Künyedeki formatlardan biri yükleyicide yoksa tek Kritik ve mesajda eksik format.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "formats = {pdf, docx}, N1 formats = {pdf}; ayrıca formats = {pdf, docx, html}, N1 formats = {pdf}"
+    adimlar:
+      - Her çift için kural motorunu çalıştır.
+    beklenen_sonuc: "Her durumda N1 için TEK bir BR-08 Kritik. Mesajda ilkinde docx, ikincisinde docx ve html geçer."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br08_eksik_format_tek_kritik
+
+  - id: TC-UT-29
+    gereksinimler: [BR-08, FR-11]
+    kabul_kriterleri: []
+    amac: Bütün formatlar yükleyicide varsa bulgu üretilmediğini doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "formats = {pdf, docx}, N1 formats = {pdf, docx}; formats = {md}, N1 formats = {pdf, txt, md, html, docx}"
+    adimlar:
+      - Her çift için kural motorunu çalıştır.
+    beklenen_sonuc: BR-08 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br08_formatlar_tam
+
+  # --- BR-12 tahmini indeks boyutu ---
+  - id: TC-UT-30
+    gereksinimler: [BR-12, FR-20]
+    kabul_kriterleri: [AC-06.1]
+    amac: S değerinin GB olarak iki ondalık ve Türkçe virgülle gösterildiğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: N3 ve N4 seçili.
+    test_verisi: V = 200.000, dimension = 1024
+    adimlar:
+      - estimate fonksiyonunu çağır.
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: S = 819.200.000 bayt, metin "0,76 GB". N4 için BR-12 Bilgi bulgusu.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_estimate.py::test_br12_0_76_gb
+
+  - id: TC-UT-31
+    gereksinimler: [BR-12, FR-20]
+    kabul_kriterleri: [AC-06.2]
+    amac: Embedding boyutu değişince tahminin güncellendiğini doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: N3 ve N4 seçili.
+    test_verisi: V = 200.000, dimension = 3072
+    adimlar:
+      - estimate fonksiyonunu çağır.
+    beklenen_sonuc: S = 2.457.600.000 bayt, metin "2,29 GB".
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_estimate.py::test_br12_2_29_gb
+
+  - id: TC-UT-32
+    gereksinimler: [BR-12, FR-11]
+    kabul_kriterleri: [AC-06.3]
+    amac: Yerel vektör deposunda 16 GB sınırı. Tam 16 GB'da Uyarı yok, bir vektör fazlasında Uyarı.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: N4 deployment = yerel, dimension = 1024, max_vectors V'den büyük.
+    test_verisi: V = 4.194.304 (S = 17.179.869.184) ve V = 4.194.305
+    adimlar:
+      - Her V için kural motorunu çalıştır.
+    beklenen_sonuc: 4.194.304 için yalnızca Bilgi. 4.194.305 için N4 düğümünde BR-12 Uyarı ve Bilgi. Kod üretimi engellenmez.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br12_yerel_16_gb_siniri
+
+  - id: TC-UT-33
+    gereksinimler: [BR-12, FR-11]
+    kabul_kriterleri: []
+    amac: api dağıtımlı vektör deposunda 16 GB aşılsa da Uyarı üretilmediğini doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: N4 deployment = api.
+    test_verisi: V = 4.194.305, dimension = 1024
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N4 için yalnızca BR-12 Bilgi, BR-12 Uyarı yok.
+    oncelik: Orta
+    otomasyon: tests/unit/test_rules.py::test_br12_api_depoda_uyari_yok
+
+  - id: TC-UT-34
+    gereksinimler: [FR-20, BR-12]
+    kabul_kriterleri: []
+    amac: N3 veya N4 boşken tahmin yerine hesaplanamadı sonucunun döndüğünü doğrulamak.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "(a) N3 boş, N4 dolu. (b) N3 dolu, N4 boş. (c) ikisi de boş."
+    adimlar:
+      - Her durum için estimate fonksiyonunu çağır.
+    beklenen_sonuc: "Üç durumda da sonuç hesaplanamadı, metin \"Hesaplanamadı: embedding ve vektör deposu seçin\". BR-12 bulgusu yok."
+    oncelik: Orta
+    otomasyon: tests/unit/test_estimate.py::test_hesaplanamadi
+
+  # --- FR-11 genel ---
+  - id: TC-UT-35
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Bir kuralın ihtiyaç duyduğu düğüm boşken kuralın çalışmadığını ve hata vermediğini doğrulamak.
+    seviye: Birim
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: Bütün düğümler boş şema; ayrıca yalnızca N7 dolu şema
+    adimlar:
+      - Her şema için kural motorunu çalıştır.
+    beklenen_sonuc: İstisna yok. Boş şemada bulgu listesi boş. Yalnızca N7 dolu şemada BR-02, BR-04, BR-05, BR-06, BR-08 ve BR-12 bulgusu yok.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_bos_dugumde_kural_calismaz
+
+  - id: TC-UT-36
+    gereksinimler: [FR-11, FR-18]
+    kabul_kriterleri: []
+    amac: Pasif bileşen içeren düğüm için FR-18 Bilgi bulgusu üretildiğini doğrulamak (Y-09).
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: N5 bileşeni status = pasif
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N5 için rule_id = FR-18, seviye Bilgi. Bu bulgu durumu değiştirmez.
+    oncelik: Orta
+    otomasyon: tests/unit/test_rules.py::test_pasif_bilesen_bilgi
+
+  - id: TC-UT-37
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Her bulgunun rule_id, severity, node, message, measured ve allowed alanlarını taşıdığını doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Aynı anda BR-01, BR-02 ve BR-12 bulgusu üreten şema
+    adimlar:
+      - Kural motorunu çalıştır.
+      - Her bulgunun alanlarını kontrol et.
+    beklenen_sonuc: Bütün bulgularda 6 alan dolu. Mesaj Türkçe ve ölçülen ile izin verilen değeri içerir.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_bulgu_alanlari
+
+  # --- Durum hesabı ve durum geçişleri ---
+  - id: TC-UT-38
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Durum hesabı. Zorunlu düğüm boşsa TASLAK; N6 boşluğu TASLAK yapmaz.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "(a) N4 boş. (b) N1-N5 ve N7 dolu, N6 boş, bulgu yok."
+    adimlar:
+      - Her şema için durumu hesapla.
+    beklenen_sonuc: (a) TASLAK. (b) GEÇERLİ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_eksik_dugum_taslak
+
+  - id: TC-UT-39
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: Durum hesabı. Kritik varsa GEÇERSİZ; yalnızca Uyarı veya Bilgi varsa GEÇERLİ.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Negatif
+    on_kosul: Zorunlu düğümler dolu.
+    test_verisi: "(a) 1 Kritik. (b) 2 Uyarı ve 1 Bilgi."
+    adimlar:
+      - Her bulgu kümesi için durumu hesapla.
+    beklenen_sonuc: (a) GEÇERSİZ. (b) GEÇERLİ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_kritik_gecersiz_uyari_gecerli
+
+  - id: TC-UT-40
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: TASLAK durumundan çıkan geçişler T1 ve T2; eksik düğüm sürdükçe durumun TASLAK kalması.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Önceki durum TASLAK.
+    test_verisi: "T1: şema kaydı, eksik yok, Kritik yok. T2: şema kaydı, eksik yok, Kritik var. Ayrıca eksik düğüm sürerken şema kaydı ve künye güncellemesi."
+    adimlar:
+      - Her olay için next_status çağır.
+    beklenen_sonuc: T1 GEÇERLİ, T2 GEÇERSİZ. Eksik düğüm sürerken şema kaydında da künye güncellemesinde de durum TASLAK kalır (FR-11).
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_t1_t2
+
+  - id: TC-UT-41
+    gereksinimler: [FR-11]
+    kabul_kriterleri: []
+    amac: GEÇERLİ ile GEÇERSİZ arasındaki geçişler T3 ve T4.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Zorunlu düğümler dolu.
+    test_verisi: "T3: GEÇERLİ, şema veya künye değişikliği, Kritik var. T4: GEÇERSİZ, değişiklik, Kritik yok."
+    adimlar:
+      - Her olay için next_status çağır.
+      - Aynı olayı hem şema hem künye değişikliği olarak dene.
+    beklenen_sonuc: T3 GEÇERSİZ, T4 GEÇERLİ; şema ve künye değişikliği aynı sonucu verir.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_t3_t4
+
+  - id: TC-UT-42
+    gereksinimler: [FR-14, BR-07]
+    kabul_kriterleri: [AC-07.1]
+    amac: Kod üretimi geçişleri T5 ve T6.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "T5: GEÇERLİ + kod üret. T6: KOD_ÜRETİLDİ + kod üret."
+    adimlar:
+      - Her olay için next_status çağır.
+    beklenen_sonuc: İkisi de KOD_ÜRETİLDİ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_t5_t6
+
+  - id: TC-UT-43
+    gereksinimler: [FR-11, FR-15]
+    kabul_kriterleri: [AC-07.3]
+    amac: KOD_ÜRETİLDİ durumundan değişiklikle çıkan geçişler T7 ve T8.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Önceki durum KOD_ÜRETİLDİ.
+    test_verisi: "T7: değişiklik, Kritik yok. T8: değişiklik, Kritik var."
+    adimlar:
+      - Her olay için next_status çağır.
+    beklenen_sonuc: T7 GEÇERLİ, T8 GEÇERSİZ.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_t7_t8
+
+  - id: TC-UT-44
+    gereksinimler: [FR-13, FR-11]
+    kabul_kriterleri: []
+    amac: Eksik düğümlü sürümün geri yüklenmesi T9, üç kaynak durumdan.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Kaynak durum GEÇERLİ, GEÇERSİZ ve KOD_ÜRETİLDİ; olay eksik düğümlü sürümün geri yüklenmesi
+    adimlar:
+      - Her kaynak durum için next_status çağır.
+    beklenen_sonuc: Üçünde de TASLAK.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_t9
+
+  - id: TC-UT-45
+    gereksinimler: [BR-07, FR-14]
+    kabul_kriterleri: [AC-07.2]
+    amac: İzin verilmeyen geçişler. TASLAK ve GEÇERSİZ durumunda kod üretme olayı reddedilir, durum değişmez.
+    seviye: Birim
+    teknik: Durum geçişi
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: Kaynak durum TASLAK ve GEÇERSİZ; olay kod üret
+    adimlar:
+      - Her kaynak durum için next_status çağır.
+    beklenen_sonuc: Fonksiyon reddi belirtir (API'de 409 karşılığı). Durum TASLAK ve GEÇERSİZ olarak kalır.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_izin_verilmeyen_gecisler
+
+  - id: TC-UT-46
+    gereksinimler: [BR-07, FR-14]
+    kabul_kriterleri: [AC-07.2]
+    amac: BR-07 karar tablosunun 4 kuralı. Eksik zorunlu düğüm ve Kritik bulgu kombinasyonları.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "Eksik var ve Kritik var; eksik var ve Kritik yok; eksik yok ve Kritik var; eksik yok ve Kritik yok"
+    adimlar:
+      - Her kombinasyon için üretim ön koşulu kontrolünü çağır.
+    beklenen_sonuc: Yalnızca son kombinasyonda üretime izin verilir. Diğer üçünde ret, eksik düğümler ve Kritik bulgular listelenir.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_status.py::test_br07_karar_tablosu
+
+  # --- FR-12 uyumlu alternatifler ---
+  - id: TC-UT-47
+    gereksinimler: [FR-12]
+    kabul_kriterleri: [AC-05.2]
+    amac: Uyumlu aday sayısı 5'i aşınca ada göre alfabetik ilk 5'in döndüğünü doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: N3 için Kritik bulgusu olan şema; katalogda aynı türde uyumlu 5 ve 6 aktif aday.
+    test_verisi: "Uyumlu aday sayısı 5 ve 6; adlar alfabetik olmayan sırada"
+    adimlar:
+      - Her katalog için alternatifler fonksiyonunu çağır.
+    beklenen_sonuc: 5 adayda 5 aday, 6 adayda ilk 5; ikisinde de ada göre alfabetik sıra.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_en_fazla_bes_alfabetik
+
+  - id: TC-UT-48
+    gereksinimler: [FR-12]
+    kabul_kriterleri: []
+    amac: Uyumlu aday yoksa boş liste döndüğünü doğrulamak.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Katalogda o düğüm türünde hiç uyumlu aktif aday yok.
+    test_verisi: Uyumlu aday sayısı 0
+    adimlar:
+      - Alternatifler fonksiyonunu çağır.
+    beklenen_sonuc: Boş liste. Arayüz "Uyumlu bileşen bulunamadı" gösterir.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_bos_liste
+
+  - id: TC-UT-49
+    gereksinimler: [FR-12, FR-18]
+    kabul_kriterleri: []
+    amac: Başka düğümdeki bulguların listeyi etkilemediğini ve pasif adayların listelenmediğini doğrulamak (Y-02).
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: N3 için BR-01 Kritik; adaylardan biri N4'te BR-05 Kritik doğuruyor; bir aday pasif.
+    test_verisi: "Aday A: tr destekli, 1024 boyut. Aday B: tr destekli, boyutu N4 sınırını aşıyor. Aday C: tr destekli, pasif."
+    adimlar:
+      - N3 için alternatifler fonksiyonunu çağır.
+    beklenen_sonuc: A ve B listede, C listede değil.
+    oncelik: Orta
+    otomasyon: tests/unit/test_alternatives.py::test_baska_dugum_ve_pasif
+
+  # --- M1 parola, belirteç, kilit ---
+  - id: TC-UT-50
+    gereksinimler: [BR-11, FR-03]
+    kabul_kriterleri: []
+    amac: Parola uzunluk sınırları.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: Büyük harf, küçük harf ve rakam içeren 7, 8, 64 ve 65 karakterlik parolalar
+    adimlar:
+      - Her parola için parola kuralı fonksiyonunu çağır.
+    beklenen_sonuc: 7 ve 65 ret, uzunluk kuralı ihlali listelenir. 8 ve 64 kabul.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_auth.py::test_parola_uzunluk_siniri
+
+  - id: TC-UT-51
+    gereksinimler: [BR-11, FR-03]
+    kabul_kriterleri: [AC-12.3]
+    amac: Parola karakter sınıfı kuralları (EP).
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "admin123 (büyük harf yok), ADMIN123 (küçük harf yok), Adminadmin (rakam yok), Admin1234 (geçerli)"
+    adimlar:
+      - Her parola için parola kuralı fonksiyonunu çağır.
+    beklenen_sonuc: İlk üçü ret ve her birinde eksik sınıfı belirten kural listelenir. Admin1234 kabul.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_auth.py::test_parola_karakter_siniflari
+
+  - id: TC-UT-52
+    gereksinimler: [NFR-06]
+    kabul_kriterleri: []
+    amac: Parola özetinin bcrypt ve maliyet 12 ile üretildiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Parola Admin1234
+    adimlar:
+      - Özet fonksiyonunu çağır.
+      - Özeti doğrulama fonksiyonuyla dene.
+    beklenen_sonuc: Özet $2b$12$ ile başlar, düz parolayı içermez; doğru parola doğrulanır, yanlış parola doğrulanmaz.
+    oncelik: Orta
+    otomasyon: tests/unit/test_auth.py::test_bcrypt_maliyet_12
+
+  - id: TC-UT-53
+    gereksinimler: [NFR-12, FR-04]
+    kabul_kriterleri: []
+    amac: Belirtecin 43 karakter URL güvenli olduğunu, özetin SHA-256 olduğunu ve 10.000 üretimde çakışma olmadığını doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: 10.000 belirteç üretimi
+    adimlar:
+      - 10.000 belirteç üret.
+      - Uzunluk, karakter kümesi ve tekilliği kontrol et.
+      - Bir belirtecin özetini hashlib.sha256 ile karşılaştır.
+    beklenen_sonuc: Hepsi 43 karakter ve [A-Za-z0-9_-] kümesinde; 10.000 benzersiz; özet 64 karakter hex ve sha256 ile aynı.
+    oncelik: Orta
+    otomasyon: tests/unit/test_tokens.py::test_belirtec_uretimi_10000
+
+  - id: TC-UT-54
+    gereksinimler: [NFR-12]
+    kabul_kriterleri: []
+    amac: Log maskeleme fonksiyonunun belirtecin yalnızca ilk 6 karakterini bıraktığını doğrulamak.
+    seviye: Birim
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "/api/p/<43 karakter>/schema, /api/p/<43 karakter>, /api/p/<43 karakter>/files/rag/query.py yolları"
+    adimlar:
+      - Her yol için maskeleme fonksiyonunu çağır.
+    beklenen_sonuc: Çıktıda belirtecin ilk 6 karakteri ve maske var; 7. karakterden sonrası hiçbir çıktıda yok.
+    oncelik: Orta
+    otomasyon: tests/unit/test_tokens.py::test_log_maskeleme
+
+  - id: TC-UT-55
+    gereksinimler: [BR-09, FR-02]
+    kabul_kriterleri: []
+    amac: Kilit süresi hesabının sınır anları (saf fonksiyon, sabit saat).
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: locked_until = kilit anı + 15 dk.
+    test_verisi: "Kilitten 14 dk 59 sn ve 15 dk 00 sn sonra; kalan dakika hesabı"
+    adimlar:
+      - Her an için kilit kontrol fonksiyonunu çağır.
+    beklenen_sonuc: 14 dk 59 sn sonra kilitli, kalan süre 1 dakika olarak verilir. 15 dk 00 sn sonra kilitli değil.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_auth.py::test_kilit_suresi_siniri
+
+  # --- BR-10 saklama süresi ---
+  - id: TC-UT-56
+    gereksinimler: [BR-10, FR-23]
+    kabul_kriterleri: [AC-02.1]
+    amac: Kalan gün hesabı (Y-07).
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: Sabit saat.
+    test_verisi: "Son değişiklikten 0 sn, 10 g 00 sa, 10 g 23 sa 59 dk, 29 g 23 sa 59 dk sonra"
+    adimlar:
+      - Her an için kalan gün fonksiyonunu çağır.
+    beklenen_sonuc: Sırasıyla 30, 20, 20, 1.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_retention.py::test_kalan_gun
+
+  - id: TC-UT-57
+    gereksinimler: [BR-10, FR-23]
+    kabul_kriterleri: [AC-02.3]
+    amac: 30 x 24 saat sınırı. Son dakikada erişilebilir, tam sınırda süresi dolmuş.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Sabit saat.
+    test_verisi: Son değişiklikten 29 g 23 sa 59 dk ve 30 g 00 sa 00 dk sonra
+    adimlar:
+      - Her an için süre doldu mu fonksiyonunu çağır.
+    beklenen_sonuc: İlki erişilebilir, ikincisi süresi dolmuş.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_retention.py::test_30_gun_siniri
+
+  # --- FR-16 slug ---
+  - id: TC-UT-58
+    gereksinimler: [FR-16, FR-21]
+    kabul_kriterleri: [AC-08.1, AC-10.1]
+    amac: Slug üretimi (Y-17).
+    seviye: Birim
+    teknik: EP
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "Hukuk Asistanı, Mevzuat Asistanı, ÇĞİÖŞÜ çğıöşü, \"  Çok   Boşluk  \", Proje #1 (Taslak)!, a--b"
+    adimlar:
+      - Her ad için slug fonksiyonunu çağır.
+    beklenen_sonuc: "hukuk-asistani, mevzuat-asistani, cgiosu-cgiosu, cok-bosluk, proje-1-taslak, a-b. Çıktıda harf, rakam ve tire dışında karakter yok, art arda tire yok."
+    oncelik: Orta
+    otomasyon: tests/unit/test_slug.py::test_slug_ornekleri
+    not: Baştaki ve sondaki tirelerin atılması Y-17'de açık yazmıyor; "  Çok   Boşluk  " için beklenen değer bu yorumla verildi. Yalnızca özel karakterden oluşan adda slug'ın boş kalması Test_Design hata tahmini bölümünde açık soru olarak kayıtlı.
+
+  # --- FR-05 künye EP ve BVA ---
+  - id: TC-UT-59
+    gereksinimler: [FR-05, FR-06]
+    kabul_kriterleri: [AC-01.2]
+    amac: Künye metin alanlarının uzunluk sınırları.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Diğer alanlar geçerli.
+    test_verisi: "ad 2, 3, 80, 81 karakter; açıklama 49, 50, 2000, 2001 karakter"
+    adimlar:
+      - Her değer için künye doğrulamasını çağır.
+    beklenen_sonuc: ad 2 ve 81, açıklama 49 ve 2001 ret; hata ilgili alanda ve izin verilen aralık mesajda. Diğerleri kabul.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_kunye.py::test_metin_uzunluk_sinirlari
+
+  - id: TC-UT-60
+    gereksinimler: [FR-05, FR-06]
+    kabul_kriterleri: [AC-01.3]
+    amac: Künye sayı alanlarının sınırları.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Diğer alanlar geçerli.
+    test_verisi: "doc_count 0, 1, 1.000.000, 1.000.001; avg_pages 0, 1, 500, 501; doc_count 10.5 ve \"10\""
+    adimlar:
+      - Her değer için künye doğrulamasını çağır.
+    beklenen_sonuc: 0, 1.000.001, 501 ve tam sayı olmayan değerler ret; doc_count hatasında 1-1.000.000 aralığı mesajda. Diğerleri kabul.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_kunye.py::test_sayi_sinirlari
+
+  - id: TC-UT-61
+    gereksinimler: [FR-05]
+    kabul_kriterleri: []
+    amac: Künye seçim alanlarının eşdeğerlik sınıfları.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Diğer alanlar geçerli.
+    test_verisi: "language tr, en, multi, de, boş; formats [pdf], [pdf, txt, md, html, docx], [], [xlsx], [pdf, pdf]; privacy düşük, orta, yüksek, kritik"
+    adimlar:
+      - Her değer için künye doğrulamasını çağır.
+    beklenen_sonuc: "language de ve boş, formats [] ve [xlsx], privacy kritik ret. Geçerli sınıflar kabul. [pdf, pdf] tekrarsız {pdf} olarak kabul edilir."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_kunye.py::test_secim_alanlari
+    not: Tekrarlı format listesinin davranışı SRS'te yazmıyor. Beklenen sonuç kümeye çevirme yorumuna göre verildi, P07'de farklı karar verilirse güncellenir.
+
+  # --- FR-18 katalog EP ---
+  - id: TC-UT-62
+    gereksinimler: [FR-18, FR-17]
+    kabul_kriterleri: [AC-11.2]
+    amac: Katalog bileşeni doğrulamasının eşdeğerlik sınıfları.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Yok.
+    test_verisi: "Eksik name; dimension 0, -1, 1.5; languages []; pip_package langchain-openai (sürümsüz), langchain-openai>=0.3, langchain-openai==0.3.1 (geçerli); node_type N8"
+    adimlar:
+      - Her kayıt için katalog doğrulamasını çağır.
+    beklenen_sonuc: Geçerli kayıt dışındakilerin hepsi ret ve hata ilgili alanda. Boş dil listesinde en az 1 eleman gerektiği belirtilir.
+    oncelik: Orta
+    otomasyon: tests/unit/test_katalog.py::test_katalog_dogrulama_ep
+
+  # --- FR-21, FR-22, BR-13 JSON ---
+  - id: TC-UT-63
+    gereksinimler: [FR-21, FR-22]
+    kabul_kriterleri: [AC-10.1]
+    amac: Dışa aktarma biçiminin sabit olduğunu doğrulamak (Y-14).
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: Türkçe karakterli künye ve 6 dolu, N6 boş şema
+    adimlar:
+      - Dışa aktarma fonksiyonunu çağır.
+      - Baytları incele.
+    beklenen_sonuc: "format_version 1; anahtar sırası sabit; 2 boşluk girinti; Türkçe karakterler kaçışsız; UTF-8; sonda tek satır sonu; belirteç, zaman damgası ve sürüm geçmişi yok."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_json_io.py::test_disa_aktarma_bicimi
+
+  - id: TC-UT-64
+    gereksinimler: [BR-13, FR-22]
+    kabul_kriterleri: [AC-10.3, AC-10.4]
+    amac: İçe aktarma doğrulamasının bütün hataları tek listede alan ve düğüm bazında topladığını doğrulamak.
+    seviye: Birim
+    teknik: EP
+    tur: Negatif
+    on_kosul: Katalog kayıt listesi verilir.
+    test_verisi: "Test_Data/json_ice_aktarma altındaki bozuk.json, format_v2.json, bilinmeyen_bilesen.json; ayrıca künye ve parametre hatası birlikte olan dosya"
+    adimlar:
+      - Her dosya için içe aktarma doğrulamasını çağır.
+    beklenen_sonuc: "bozuk.json için \"Dosya geçerli bir RAGMimar şeması değil\" ve hatanın satır ve sütunu. format_v2.json için format_version hatası. bilinmeyen_bilesen.json için N3 ve bileşen kimliği. Çok hatalı dosyada bütün hatalar tek listede."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_json_io.py::test_ice_aktarma_hatalari
+
+  # --- M5 kod üretici ---
+  - id: TC-UT-65
+    gereksinimler: [FR-14]
+    kabul_kriterleri: [AC-07.1, AC-08.1]
+    amac: Üretimin tam olarak 8 dosya verdiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: GEÇERLİ şema, seed kataloğu.
+    test_verisi: Minimum – Hızlı Başlangıç şablonu
+    adimlar:
+      - generate fonksiyonunu çağır.
+    beklenen_sonuc: "Anahtarlar tam olarak README.md, requirements.txt, config.yaml, .env.example, Dockerfile, rag/components.py, rag/ingest.py, rag/query.py."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen.py::test_sekiz_dosya
+
+  - id: TC-UT-66
+    gereksinimler: [FR-14]
+    kabul_kriterleri: []
+    amac: requirements.txt'in tekrarsız, alfabetik ve ad==sürüm biçiminde olduğunu doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Aynı pip paketini paylaşan iki bileşen seçili şema.
+    test_verisi: "Türkçe – Tamamen Yerel şablonu; çekirdek paketlerle çakışan bir bileşen paketi"
+    adimlar:
+      - generate fonksiyonunu çağır ve requirements.txt'i satırlara ayır.
+    beklenen_sonuc: Her satır ad==sürüm; tekrar yok; satırlar alfabetik; core_packages.txt'teki bütün paketler var.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen.py::test_requirements_sirali_tekrarsiz
+
+  - id: TC-UT-67
+    gereksinimler: [FR-14, NFR-04]
+    kabul_kriterleri: []
+    amac: .env.example'ın yalnızca değişken adlarını boş değerle içerdiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: env_vars listeleri çakışan iki api bileşeni seçili şema.
+    test_verisi: İngilizce – Bulut API şablonu
+    adimlar:
+      - generate fonksiyonunu çağır ve .env.example'ı satırlara ayır.
+    beklenen_sonuc: Her satır AD= biçiminde, eşittirden sonra değer yok; adlar tekrarsız ve alfabetik.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen.py::test_env_example_bos_degerler
+
+  - id: TC-UT-68
+    gereksinimler: [FR-14, FR-15]
+    kabul_kriterleri: [AC-07.1]
+    amac: README'de tam bir mermaid bloğu olduğunu ve N6 boşken N5'in doğrudan N7'ye bağlandığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: "(a) N6 dolu şema. (b) N6 boş şema."
+    adimlar:
+      - Her şema için generate çağır ve README.md'yi incele.
+    beklenen_sonuc: "Her ikisinde tam 1 mermaid bloğu ve seçili bileşen adları. (a) N5 --> N6 --> N7. (b) N6 yok, N5 --> N7."
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen.py::test_mermaid_tek_blok_n6_bos
+
+  - id: TC-UT-69
+    gereksinimler: [FR-14]
+    kabul_kriterleri: []
+    amac: config.yaml'ın şemadaki bütün seçimleri ve parametreleri içerdiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yok.
+    test_verisi: N6 boş, parametreler 700, 100, 8 olan şema
+    adimlar:
+      - generate çağır ve config.yaml'ı yaml.safe_load ile oku.
+    beklenen_sonuc: 7 düğüm anahtarı var; dolu düğümlerde bileşen adı, sınıf yolu, model ve dağıtım şemayla aynı; N6 null; chunk_size 700, chunk_overlap 100, top_k 8.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen.py::test_config_yaml_sema_ile_ayni
+
+  - id: TC-UT-70
+    gereksinimler: [NFR-03, FR-14]
+    kabul_kriterleri: []
+    amac: 30 farklı GEÇERLİ şemadan üretilen kodun sözdizimsel doğruluğu. Her şema ayrı test sonucu verir.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Seed kataloğu; şemalar Test_Data/nfr03_sema_seti.md kurallarıyla deterministik oluşturulur ve rules.py ile GEÇERLİ oldukları doğrulanır.
+    test_verisi: 30 şema (3 hazır şablon dahil)
+    adimlar:
+      - Her şema için generate çağır, geçici klasöre yaz.
+      - Bütün .py dosyalarını python -m py_compile ile derle.
+      - ruff check --select E9,F63,F7,F82 çalıştır.
+      - config.yaml'ı YAML, requirements.txt'i satır satır ad==sürüm olarak ayrıştır.
+      - README.md'de mermaid bloklarını say.
+    beklenen_sonuc: 30/30 şema için derleme hatası 0, ruff bulgusu 0, iki dosya ayrıştırılır, README'de tam 1 mermaid bloğu.
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_codegen_nfr03.py::test_uretilen_kod_soz_dizimi
+
+  - id: TC-UT-71
+    gereksinimler: [NFR-04, FR-14]
+    kabul_kriterleri: []
+    amac: 30 paketin hiçbirinde gizli değer olmadığını regex ile, anahtarların os.environ ile okunduğunu doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: TC-UT-70 ile aynı 30 şema.
+    test_verisi: "Regex: sk-, sk-ant-, AKIA, ghp_, Bearer, api_key = \"...\", password = \"...\" ve 20+ karakterlik rastgele görünen değerler"
+    adimlar:
+      - 30 paketin bütün dosyalarını regex ile tara.
+      - components.py'de anahtar okuyan satırları kontrol et.
+    beklenen_sonuc: Regex eşleşmesi 0; anahtar okuyan her satır os.environ kullanır; Dockerfile'da ENV ile değer atanmış gizli değişken yok.
+    oncelik: Orta
+    otomasyon: tests/unit/test_codegen_nfr03.py::test_gizli_deger_yok
+
+  - id: TC-UT-72
+    gereksinimler: [NFR-05, FR-14]
+    kabul_kriterleri: []
+    amac: Aynı şema sürümünden 20 ardışık üretimde dosyaların aynı olduğunu doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: GEÇERLİ ve 7 düğümü dolu şema.
+    test_verisi: Türkçe – Tamamen Yerel şablonu, 20 üretim
+    adimlar:
+      - 20 kez generate çağır.
+      - Her dosyanın SHA-256 özetini hesapla.
+    beklenen_sonuc: 8 dosyanın her biri için 20 özet aynı (%100).
+    oncelik: Orta
+    otomasyon: tests/unit/test_codegen.py::test_belirlenimcilik_20_uretim
+
+  # --- Katalog ve şablon seed verisi ---
+  - id: TC-UT-73
+    gereksinimler: [FR-17, FR-18, FR-09]
+    kabul_kriterleri: []
+    amac: Seed kataloğunun yapısını doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: app/seed/catalog.json.
+    test_verisi: Seed kataloğu
+    adimlar:
+      - catalog.json'ı oku.
+      - Her kaydı katalog doğrulamasından geçir.
+    beklenen_sonuc: Her düğüm türünde en az 2 aktif bileşen; her pip_package ad==sürüm; N1, N2, N5 yerel; dil listeleri Y-04'e uygun; adlar tekrarsız.
+    oncelik: Orta
+    otomasyon: tests/unit/test_seed.py::test_katalog_yapisi
+
+  - id: TC-UT-74
+    gereksinimler: [FR-19, BR-01, BR-03]
+    kabul_kriterleri: [AC-03.1, AC-03.3]
+    amac: Hazır şablonların katalogla tutarlı olduğunu ve kabul kriterlerini sağladığını kural motoruyla doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Seed kataloğu ve presets.json.
+    test_verisi: "Künye: language tr, privacy yüksek, formats [pdf, docx]"
+    adimlar:
+      - Her şablonun bileşenlerini katalogda ara.
+      - Türkçe – Tamamen Yerel ve İngilizce – Bulut API şablonlarını künyeyle kural motoruna ver.
+    beklenen_sonuc: "Bütün şablon bileşenleri katalogda ve aktif; parametreler 512, 50, 5. Türkçe – Tamamen Yerel GEÇERLİ. İngilizce – Bulut API'de BR-01 ve BR-03 Kritik, durum GEÇERSİZ."
+    oncelik: Orta
+    otomasyon: tests/unit/test_seed.py::test_sablon_kabul_kriterleri
+
+  - id: TC-UT-75
+    gereksinimler: [FR-19, FR-18]
+    kabul_kriterleri: []
+    amac: Pasif bileşen içeren şablonun kullanılamaz olarak işaretlendiğini doğrulamak.
+    seviye: Birim
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Bir şablondaki bileşenlerden biri pasif.
+    test_verisi: Minimum – Hızlı Başlangıç şablonunda N5 bileşeni pasif
+    adimlar:
+      - Şablon kullanılabilirlik fonksiyonunu çağır.
+    beklenen_sonuc: O şablon kullanılamaz, diğerleri kullanılabilir.
+    oncelik: Orta
+    otomasyon: tests/unit/test_presets.py::test_pasif_bilesenli_sablon_kullanilamaz
+
+  - id: TC-UT-76
+    gereksinimler: [BR-03, FR-11]
+    kabul_kriterleri: []
+    amac: BR-03'ün dağıtımı api olan her bileşen için, vektör deposu dahil, ayrı ayrı uygulandığını doğrulamak.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Diğer bütün kurallar bulgu üretmeyecek şema.
+    test_verisi: privacy = yüksek; N3, N6 ve N7 api; N4 Qdrant Cloud, api
+    adimlar:
+      - Kural motorunu çalıştır.
+    beklenen_sonuc: N3, N4, N6 ve N7 için ayrı ayrı 4 BR-03 Kritik; N1, N2, N5 için bulgu yok (Y-06).
+    oncelik: Yüksek
+    otomasyon: tests/unit/test_rules.py::test_br03_her_api_bilesen_ayri_bulgu
+
+  # ===================================================================
+  # ENTEGRASYON TESTLERİ (API ve test veritabanı, her test temiz veritabanıyla)
+  # ===================================================================
+
+  - id: TC-IT-01
+    gereksinimler: [FR-05, NFR-12, FR-23]
+    kabul_kriterleri: [AC-01.1]
+    amac: Geçerli künyeyle proje oluşturma.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Temiz veritabanı, seed kataloğu.
+    test_verisi: Test_Data/kunye_ornekleri.json içindeki ilk geçerli künye
+    adimlar:
+      - POST /api/projects gönder.
+      - Dönen belirteçle GET /api/p/{belirteç} ve GET /api/p/{belirteç}/schema gönder.
+      - projects tablosunu oku.
+    beklenen_sonuc: "201; belirteç 43 karakter; durum TASLAK; şema sürüm 1, bütün düğümler null, parametreler 512, 50, 5 (Y-18); kalan gün 30; tabloda yalnızca token_hash var, belirtecin kendisi yok."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_projects.py::test_proje_olusturma
+
+  - id: TC-IT-02
+    gereksinimler: [FR-05, NFR-08]
+    kabul_kriterleri: [AC-01.2, AC-01.3]
+    amac: Geçersiz künyede 422 ve alan bazlı hata; proje oluşmaz.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: Temiz veritabanı.
+    test_verisi: "49 karakterlik açıklama; doc_count 0; ikisi birlikte"
+    adimlar:
+      - Her künye için POST /api/projects gönder.
+      - projects tablosundaki satır sayısını oku.
+    beklenen_sonuc: "422 VALIDATION_ERROR; details içinde description alanı ve en az 50 karakter, doc_count alanı ve 1-1.000.000 aralığı; iki hatalı alanda iki ayrı detay; tabloda satır yok."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_projects.py::test_gecersiz_kunye_422
+
+  - id: TC-IT-03
+    gereksinimler: [FR-04, FR-06]
+    kabul_kriterleri: [AC-02.2]
+    amac: Belirteç doğrulaması. Bir karakteri değişmiş belirteç 404 alır, proje verisi sızmaz; proje listeleyen uç nokta yok.
+    seviye: Entegrasyon
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Bir proje var.
+    test_verisi: Geçerli belirteç; son karakteri değiştirilmiş belirteç; sonuna boşluk eklenmiş belirteç; rastgele 43 karakter
+    adimlar:
+      - Her belirteçle GET /api/p/{belirteç} gönder.
+      - GET /api/projects gönder.
+    beklenen_sonuc: Geçerli belirteç 200. Diğerleri 404 NOT_FOUND, gövdede proje adı veya başka alan yok. GET /api/projects proje listesi döndürmez (404 veya 405).
+    oncelik: Orta
+    otomasyon: tests/integration/test_projects.py::test_belirtec_dogrulama
+
+  - id: TC-IT-04
+    gereksinimler: [FR-06, FR-11]
+    kabul_kriterleri: [AC-02.4]
+    amac: Künye güncellemesinin doğrulamayı yeniden çalıştırdığını ve silmenin ilişkili kayıtları kaldırdığını doğrulamak.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: "Künyesi avg_pages 20, doc_count 5000 olan; Türkçe – Tamamen Yerel şablonu (Chroma, max_vectors 1.000.000, chunk_size 512) uygulanmış ve kodu üretilmiş proje."
+    test_verisi: "Künye güncelleme: doc_count 60.000. V = 60.000 x ceil(10.000/512) = 1.200.000"
+    adimlar:
+      - PUT /api/p/{belirteç} ile doc_count'u 60.000 yap.
+      - GET /api/p/{belirteç}/findings ve GET /api/p/{belirteç} gönder.
+      - DELETE /api/p/{belirteç} gönder.
+      - Aynı belirteçle GET gönder; tabloları oku.
+    beklenen_sonuc: "Güncelleme 200. Bulgularda N4 için BR-02 Kritik, durum KOD_ÜRETİLDİ'den GEÇERSİZ'e geçer (T8). DELETE başarılı; sonraki GET 404; projeye ait schema_versions, findings ve generated_artifacts satırları silinmiş."
+    oncelik: Orta
+    otomasyon: tests/integration/test_projects.py::test_kunye_guncelleme_ve_silme
+
+  - id: TC-IT-05
+    gereksinimler: [FR-09, FR-08, FR-13]
+    kabul_kriterleri: [AC-04.1]
+    amac: Bileşen seçiminin yeni şema sürümü olarak kaydedilmesi ve seçim kuralları.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: TASLAK proje.
+    test_verisi: "N3 için bir embedding; N3 düğümüne N4 türünde bileşen; dolu N3'ü null yapma; dolu N6'yı null yapma"
+    adimlar:
+      - GET /api/catalog?node=N3 gönder.
+      - PUT schema ile N3 seç.
+      - Yanlış türde bileşen, zorunlu düğümü boşaltma ve N6 kaldırma isteklerini gönder.
+    beklenen_sonuc: "Katalog yanıtında yalnızca N3 türünde aktif bileşenler. N3 seçimi sürüm 2'yi oluşturur ve GET schema bileşeni döndürür. Yanlış tür ve zorunlu düğümü boşaltma 422, sürüm oluşmaz. N6 kaldırma kabul edilir."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_schema.py::test_bilesen_secimi
+    not: Daha önce dolu olan zorunlu düğümü null yapma isteğinin 422 ile reddi FR-09 metninden yorumlandı.
+
+  - id: TC-IT-06
+    gereksinimler: [FR-10, BR-04, BR-06, NFR-08]
+    kabul_kriterleri: [AC-04.2]
+    amac: Geçersiz parametrenin kaydedilmediğini ve alan bazlı 422 döndüğünü doğrulamak.
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Bir proje, şema sürüm 1.
+    test_verisi: chunk_size 2049; chunk_overlap 300 (chunk_size 512); top_k 51
+    adimlar:
+      - Her değerle PUT schema gönder.
+      - GET schema/versions ile sürüm sayısını oku.
+    beklenen_sonuc: "Her istek 422 VALIDATION_ERROR; details içinde field, rule (BR-04 veya BR-06) ve allowed (100-2048 gibi). Sürüm sayısı değişmez."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_schema.py::test_gecersiz_parametre_422
+
+  - id: TC-IT-07
+    gereksinimler: [FR-11, FR-08]
+    kabul_kriterleri: [AC-05.1, AC-05.2]
+    amac: Şema kaydı sonrası bulguların ve durumun API üzerinden güncellendiğini, T1-T4 geçişlerini doğrulamak.
+    seviye: Entegrasyon
+    teknik: Durum geçişi
+    tur: Negatif
+    on_kosul: Dili tr olan TASLAK proje.
+    test_verisi: "Sıra: zorunlu düğümleri uyumlu doldur (T1), N3'e yalnızca en destekli model (T3), N3'e tr destekli model (T4)"
+    adimlar:
+      - Her adımda PUT schema gönder, ardından GET findings ve GET /api/p/{belirteç} gönder.
+    beklenen_sonuc: "Durum sırasıyla GEÇERLİ, GEÇERSİZ, GEÇERLİ. GEÇERSİZ adımında N3 için BR-01 Kritik ve 6 alan dolu. Son adımda Kritik yok."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_schema.py::test_bulgular_ve_durum
+
+  - id: TC-IT-08
+    gereksinimler: [FR-12]
+    kabul_kriterleri: [AC-05.2]
+    amac: Uyumlu alternatifler uç noktası ve listeden seçimle Kritiğin kalkması.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: N3'te BR-01 Kritik olan proje.
+    test_verisi: Seed kataloğu
+    adimlar:
+      - GET /api/p/{belirteç}/nodes/N3/alternatives gönder.
+      - Listeden ilk bileşeni PUT schema ile seç.
+      - Kritiği olmayan bir düğüm için alternatifler iste.
+    beklenen_sonuc: Liste en fazla 5 aktif N3 bileşeni, alfabetik, hepsi tr destekli. Seçimden sonra N3 Kritik yok. Kritiği olmayan düğüm için boş liste veya 4xx; SRS bu durumu tanımlamıyor, davranış P07'de belirlenip burada güncellenir.
+    oncelik: Orta
+    otomasyon: tests/integration/test_schema.py::test_uyumlu_alternatifler
+
+  - id: TC-IT-09
+    gereksinimler: [FR-13, FR-11]
+    kabul_kriterleri: [AC-09.1]
+    amac: Sürüm geçmişi ve geri yükleme. Geri yükleme yeni sürüm oluşturur, geçmiş silinmez; eksik düğümlü sürüm TASLAK yapar (T9).
+    seviye: Entegrasyon
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: 5 sürümü olan proje; sürüm 1 boş, sürüm 5 GEÇERLİ.
+    test_verisi: Sürüm 3 ve sürüm 1
+    adimlar:
+      - GET schema/versions gönder.
+      - POST schema/versions/3/restore gönder.
+      - POST schema/versions/1/restore gönder.
+    beklenen_sonuc: "Liste numara, tarih ve kaynakla 5 sürüm. Sürüm 3 geri yükleme sürüm 6'yı sürüm 3'ün düğümleri ve parametreleriyle, kaynak geri yükleme olarak oluşturur; 1-5 duruyor. Sürüm 1 geri yükleme sürüm 7'yi oluşturur, durum TASLAK."
+    oncelik: Orta
+    otomasyon: tests/integration/test_versions.py::test_geri_yukleme
+
+  - id: TC-IT-10
+    gereksinimler: [FR-19, FR-11, BR-01, BR-03]
+    kabul_kriterleri: [AC-03.1, AC-03.3]
+    amac: Hazır şablon listesi ve uygulanması.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: language tr ve privacy yüksek olan iki boş şemalı proje.
+    test_verisi: Türkçe – Tamamen Yerel ve İngilizce – Bulut API
+    adimlar:
+      - GET /api/presets gönder.
+      - Birinci projeye Türkçe – Tamamen Yerel uygula.
+      - İkinci projeye İngilizce – Bulut API uygula.
+    beklenen_sonuc: "En az 3 şablon ve kullanılabilirlik bilgisi. Birinci proje: 7 düğüm ve 3 parametre dolu, yeni sürüm kaynağı şablon, durum GEÇERLİ. İkinci proje: şablon uygulanır, BR-01 ve BR-03 Kritik listelenir, durum GEÇERSİZ."
+    oncelik: Orta
+    otomasyon: tests/integration/test_presets.py::test_sablon_uygulama
+
+  - id: TC-IT-11
+    gereksinimler: [FR-19, FR-18]
+    kabul_kriterleri: []
+    amac: Pasif bileşen içeren şablonun kullanılamaz gösterilip uygulanamadığını doğrulamak.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Minimum – Hızlı Başlangıç şablonundaki bir bileşen yönetici tarafından pasif yapılmış.
+    test_verisi: Minimum – Hızlı Başlangıç
+    adimlar:
+      - GET /api/presets gönder.
+      - Şablonu bir projeye uygulamayı dene.
+    beklenen_sonuc: Şablon kullanılamaz olarak işaretli. Uygulama isteği 4xx ile reddedilir, şema ve sürüm sayısı değişmez.
+    oncelik: Orta
+    otomasyon: tests/integration/test_presets.py::test_pasif_bilesenli_sablon
+
+  - id: TC-IT-12
+    gereksinimler: [FR-20, BR-12]
+    kabul_kriterleri: [AC-06.1, AC-06.2]
+    amac: findings yanıtındaki depolama tahmininin değerleri ve değişince yeniden hesaplanması.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: V = 200.000 verecek künye (örneğin doc_count 20.000, avg_pages 10, chunk_size 500).
+    test_verisi: 1024 boyutlu embedding, ardından 3072 boyutlu embedding; ardından N3 boş
+    adimlar:
+      - Her şema değişikliğinden sonra GET findings gönder.
+    beklenen_sonuc: "Önce 0,76 GB, V 200.000, boyut 1024. Sonra 2,29 GB, boyut 3072. N3 boşken hesaplanamadı bilgisi."
+    oncelik: Orta
+    otomasyon: tests/integration/test_schema.py::test_depolama_tahmini
+
+  - id: TC-IT-13
+    gereksinimler: [FR-21]
+    kabul_kriterleri: [AC-10.1]
+    amac: JSON dışa aktarma dosya adı ve içeriği.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Adı Mevzuat Asistanı ve şeması sürüm 3 olan proje.
+    test_verisi: Mevzuat Asistanı
+    adimlar:
+      - GET /api/p/{belirteç}/export gönder.
+    beklenen_sonuc: "Content-Disposition dosya adı mevzuat-asistani_v3.json. format_version 1, künye alanları, düğüm başına bileşen kimliği ve adı, parametreler var; belirteç, zaman damgası ve sürüm geçmişi yok. last_modified_at değişmez (Y-08)."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_json_io.py::test_disa_aktarma
+
+  - id: TC-IT-14
+    gereksinimler: [FR-22, FR-21, BR-13, FR-11]
+    kabul_kriterleri: [AC-10.2]
+    amac: İçe aktarma ile yeni proje ve dışa, içe, tekrar dışa aktarmada bayt bazında aynı dosya.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Seed kataloğu.
+    test_verisi: Test_Data/json_ice_aktarma/gecerli.json
+    adimlar:
+      - POST /api/projects/import ile dosyayı yükle.
+      - Yeni projeyi dışa aktar (A).
+      - A'yı içe aktar, yeni projeyi dışa aktar (B).
+    beklenen_sonuc: "Yeni proje ve yeni belirteç; şema sürüm 1 dosyadaki şema, kaynak içe aktarma; bulgular hesaplanmış. A ve B bayt bazında aynı."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_json_io.py::test_ice_aktarma_ve_bayt_esitligi
+
+  - id: TC-IT-15
+    gereksinimler: [BR-13, FR-22, NFR-08]
+    kabul_kriterleri: [AC-10.3, AC-10.4]
+    amac: Hatalı içe aktarma dosyalarında proje oluşmadığını ve bütün hataların tek 422'de listelendiğini doğrulamak.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: Seed kataloğu.
+    test_verisi: bozuk.json, format_v2.json, bilinmeyen_bilesen.json, UTF-8 olmayan dosya, künye ve parametre hatası birlikte olan dosya, boş dosya
+    adimlar:
+      - Her dosyayı POST /api/projects/import ile yükle.
+      - projects tablosundaki satır sayısını oku.
+    beklenen_sonuc: "Her dosya 422 VALIDATION_ERROR. bozuk.json mesajı \"Dosya geçerli bir RAGMimar şeması değil\" ve yer bilgisi; bilinmeyen_bilesen.json için details içinde node N3 ve bileşen kimliği; çok hatalı dosyada bütün hatalar tek yanıtta. Hiç proje oluşmaz."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_json_io.py::test_hatali_ice_aktarma_422
+
+  - id: TC-IT-16
+    gereksinimler: [BR-13, FR-22]
+    kabul_kriterleri: []
+    amac: İçe aktarma dosya boyutu sınırı.
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Dosyalar test sırasında üretilir, repoya konmaz.
+    test_verisi: Geçerli JSON, boşlukla tam 1.048.576 bayta ve 1.048.577 bayta tamamlanmış
+    adimlar:
+      - İki dosyayı POST /api/projects/import ile yükle.
+    beklenen_sonuc: 1.048.576 bayt kabul, proje oluşur. 1.048.577 bayt 413 FILE_TOO_LARGE (Y-12), proje oluşmaz.
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_json_io.py::test_boyut_siniri
+
+  - id: TC-IT-17
+    gereksinimler: [FR-14, BR-07]
+    kabul_kriterleri: [AC-07.1, AC-07.2]
+    amac: Kod üretim uç noktası. TASLAK ve GEÇERSİZ projede 409; GEÇERLİ ve KOD_ÜRETİLDİ projede üretim (T5, T6).
+    seviye: Entegrasyon
+    teknik: Durum geçişi
+    tur: Negatif
+    on_kosul: TASLAK, GEÇERSİZ ve GEÇERLİ birer proje.
+    test_verisi: Seed kataloğu
+    adimlar:
+      - Her projeye POST generate gönder.
+      - GEÇERLİ projeye ikinci kez POST generate gönder.
+    beklenen_sonuc: "TASLAK ve GEÇERSİZ 409 GENERATION_BLOCKED, details içinde eksik düğümler veya Kritik bulgular, durum değişmez. GEÇERLİ proje KOD_ÜRETİLDİ olur, generated_artifacts satırı oluşur, last_modified_at güncellenir. İkinci üretim de başarılı, sürüm başına tek güncel üretim."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_codegen_api.py::test_uretim_409_ve_basari
+
+  - id: TC-IT-18
+    gereksinimler: [FR-15, FR-11]
+    kabul_kriterleri: [AC-07.3]
+    amac: Dosya ağacı ve içerik uç noktaları; üretimden sonra şema değişince güncel değil bilgisi (T7).
+    seviye: Entegrasyon
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Kodu üretilmiş proje.
+    test_verisi: top_k 5'ten 6'ya
+    adimlar:
+      - GET files ve GET files/rag/query.py gönder.
+      - PUT schema ile top_k değiştir.
+      - GET files ve GET /api/p/{belirteç} gönder.
+    beklenen_sonuc: "İlk yanıtta 8 dosyalık ağaç ve güncel bilgisi, dosya içeriği döner. Değişiklikten sonra güncel değil bilgisi, durum GEÇERLİ."
+    oncelik: Orta
+    otomasyon: tests/integration/test_codegen_api.py::test_dosyalar_ve_guncel_degil
+
+  - id: TC-IT-19
+    gereksinimler: [FR-16, FR-14]
+    kabul_kriterleri: [AC-08.1]
+    amac: ZIP adı ve içeriği.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Adı Hukuk Asistanı olan, şeması sürüm 4'te ve kodu üretilmiş proje.
+    test_verisi: Hukuk Asistanı
+    adimlar:
+      - GET /api/p/{belirteç}/download gönder.
+      - ZIP'i bellekte aç.
+    beklenen_sonuc: "Dosya adı hukuk-asistani_v4.zip. ZIP kökünde README.md, requirements.txt, config.yaml, .env.example, Dockerfile ve rag/ altında 3 dosya, toplam 8 (Y-15). İçerikler files uç noktasındakilerle aynı. last_modified_at değişmez."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_codegen_api.py::test_zip_adi_ve_icerigi
+
+  - id: TC-IT-20
+    gereksinimler: [FR-14, FR-18]
+    kabul_kriterleri: []
+    amac: Seçili bileşeni pasif yapılmış projede üretimin yine yapıldığını ve Bilgi bulgusu görüldüğünü doğrulamak (UC-03 2a).
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: GEÇERLİ proje; seçili N5 bileşeni sonradan pasif yapılmış.
+    test_verisi: Seed kataloğu
+    adimlar:
+      - GET findings gönder.
+      - POST generate gönder.
+    beklenen_sonuc: Bulgularda N5 için FR-18 Bilgi. Üretim başarılı, durum KOD_ÜRETİLDİ.
+    oncelik: Orta
+    otomasyon: tests/integration/test_codegen_api.py::test_pasif_bilesenle_uretim
+
+  - id: TC-IT-21
+    gereksinimler: [FR-01, NFR-06]
+    kabul_kriterleri: [AC-12.1]
+    amac: Yönetici girişi. Doğru bilgiyle 60 dakikalık JWT; hatalı bilgide alanı belli etmeyen 401.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Pozitif
+    on_kosul: create-admin ile oluşturulmuş yönetici; e-posta ve parola test ortam değişkeninden.
+    test_verisi: Doğru e-posta ve parola; doğru e-posta ve yanlış parola; kayıtlı olmayan e-posta
+    adimlar:
+      - Her kimlik bilgisiyle POST /api/admin/login gönder.
+      - Dönen JWT'yi çöz.
+    beklenen_sonuc: "Doğru bilgi 200 ve JWT; exp - iat = 3600 sn, HS256. Diğer ikisi 401 UNAUTHORIZED ve iki yanıtın message alanı aynı."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_admin.py::test_giris
+
+  - id: TC-IT-22
+    gereksinimler: [FR-02, BR-09]
+    kabul_kriterleri: [AC-12.2]
+    amac: Hesap kilitleme. 4. hatada kilit yok, 5. hata doğrudan 423 (Y-13); kilitte doğru parola reddedilir; 15. dakikada açılır; başarılı giriş sayacı sıfırlar.
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Kilitli olmayan yönetici; saat fikstürü.
+    test_verisi: Yanlış parola 4 ve 5 kez; kilitten 14 dk 59 sn ve 15 dk 00 sn sonra doğru parola; 3 hata, başarılı giriş, 4 hata
+    adimlar:
+      - 4 hatalı giriş gönder.
+      - 5. hatalı girişi gönder.
+      - Saat fikstürüyle zamanı ilerletip doğru parolayla dene.
+      - Sayaç sıfırlama dizisini çalıştır.
+    beklenen_sonuc: "4. deneme 401. 5. deneme 423 ACCOUNT_LOCKED ve kalan 15 dakika. 14 dk 59 sn'de doğru parola 423. 15 dk 00 sn'de 200. 3 hata ve başarılı girişten sonraki 4 hata kilitlemez."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_admin.py::test_kilitleme
+
+  - id: TC-IT-23
+    gereksinimler: [FR-03, BR-11]
+    kabul_kriterleri: [AC-12.3]
+    amac: Parola değiştirme. Kural ihlalinde 422 ve ihlal edilen kurallar; mevcut parola yanlışsa ret; başarıda yeni parolayla giriş.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: Giriş yapmış yönetici.
+    test_verisi: "Yeni parola admin123; yanlış mevcut parola; geçerli yeni parola"
+    adimlar:
+      - Her istekle PUT /api/admin/password gönder.
+      - Başarılı değişiklikten sonra eski ve yeni parolayla giriş dene.
+    beklenen_sonuc: "admin123 için 422 ve büyük harf kuralı details içinde, parola değişmez. Yanlış mevcut parola 4xx, parola değişmez. Geçerli değişiklik sonrası eski parola 401, yeni parola 200."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_admin.py::test_parola_degistirme
+
+  - id: TC-IT-24
+    gereksinimler: [FR-17, FR-09]
+    kabul_kriterleri: [AC-11.1]
+    amac: Katalog ekleme, görüntüleme ve güncelleme; yeni bileşenin kullanıcı listesinde görünmesi.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yönetici JWT'si.
+    test_verisi: "Yeni N3 bileşeni: languages [en, multi, tr], dimension 768, max_token 512, deployment yerel, geçerli pip paketi"
+    adimlar:
+      - POST /api/catalog gönder.
+      - GET /api/catalog?node=N3 gönder (JWT'siz).
+      - PUT /api/catalog/{id} ile max_token'ı değiştir.
+    beklenen_sonuc: Kayıt 201 ve status aktif. JWT'siz listede görünür. Güncelleme kalıcı.
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_catalog.py::test_ekleme_ve_listeleme
+
+  - id: TC-IT-25
+    gereksinimler: [FR-18, FR-17]
+    kabul_kriterleri: [AC-11.2, AC-11.3]
+    amac: Katalog doğrulaması ve silme davranışı (Y-16, Y-19).
+    seviye: Entegrasyon
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Yönetici JWT'si; bir bileşen 2 projenin şemasında, bir bileşen bir şablonda, bir bileşen hiçbir yerde kullanılmıyor.
+    test_verisi: Boş dil listeli kayıt; sürümsüz pip paketli kayıt; üç bileşen için DELETE
+    adimlar:
+      - Geçersiz kayıtları POST et.
+      - Üç bileşeni sil.
+      - GET /api/catalog (JWT'siz) ve GET /api/catalog?include_inactive=true (JWT ile) gönder.
+      - Bileşeni kullanan projenin bulgularını iste.
+    beklenen_sonuc: "Geçersiz kayıtlar 422, dil listesi için en az 1 eleman mesajı. Şemada ve şablonda kullanılan bileşenler pasif yapılır, kullanılmayan kalıcı silinir; yanıt hangisinin olduğunu söyler. Pasifler JWT'siz listede yok, include_inactive ile var. Projede FR-18 Bilgi bulgusu."
+    oncelik: Orta
+    otomasyon: tests/integration/test_catalog.py::test_dogrulama_ve_silme
+
+  - id: TC-IT-26
+    gereksinimler: [FR-04, FR-17]
+    kabul_kriterleri: [AC-11.4]
+    amac: Katalog yazma uç noktalarının geçerli JWT olmadan 401 döndüğünü ve kataloğun değişmediğini doğrulamak.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: Seed kataloğu.
+    test_verisi: Başlıksız istek; süresi dolmuş JWT (saat fikstürüyle 61. dakika); yanlış anahtarla imzalanmış JWT
+    adimlar:
+      - Her durumda POST, PUT ve DELETE /api/catalog isteklerini gönder.
+      - Katalog satır sayısını ve içeriğini karşılaştır.
+    beklenen_sonuc: Bütün istekler 401 UNAUTHORIZED. Katalog değişmez.
+    oncelik: Orta
+    otomasyon: tests/integration/test_catalog.py::test_jwt_olmadan_401
+
+  - id: TC-IT-27
+    gereksinimler: [FR-23, BR-10]
+    kabul_kriterleri: [AC-02.1, AC-02.3]
+    amac: Saklama süresi sınırları API'de; görüntülemenin süreyi uzatmaması (Y-08); temizlik komutunun ilişkili kayıtları silmesi (Y-20).
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Saat fikstürü; kodu üretilmiş bir proje.
+    test_verisi: Son değişiklikten 10 gün, 29 g 23 sa 59 dk ve 30 g 00 sa 00 dk sonra
+    adimlar:
+      - 10. günde GET /api/p/{belirteç} gönder, kalan günü oku; GET export, files ve download gönder.
+      - 29 g 23 sa 59 dk'da GET gönder.
+      - 30 g 00 sa 00 dk'da GET gönder.
+      - python -m app.cli cleanup çalıştır, tabloları oku.
+    beklenen_sonuc: "10. günde kalan 20 gün ve görüntüleme, dışa aktarma, önizleme, indirme last_modified_at'i değiştirmez. 29 g 23 sa 59 dk'da 200. 30. günde 404 NOT_FOUND. Temizlikten sonra projeye ait projects, schema_versions, findings, generated_artifacts satırları yok; süresi dolmamış diğer proje duruyor."
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_retention.py::test_saklama_suresi_ve_temizlik
+
+  - id: TC-IT-28
+    gereksinimler: [FR-23]
+    kabul_kriterleri: []
+    amac: Son değişiklik zamanını güncelleyen işlemlerin süreyi yenilediğini doğrulamak (Y-08).
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Saat fikstürü; 20 gün önce değişmiş proje.
+    test_verisi: Künye güncelleme, şema kaydı, şablon uygulama, sürüm geri yükleme, kod üretimi
+    adimlar:
+      - Her işlemi ayrı bir projede yap ve kalan günü oku.
+    beklenen_sonuc: Her işlemden sonra kalan gün 30.
+    oncelik: Yüksek
+    otomasyon: tests/integration/test_retention.py::test_sureyi_yenileyen_islemler
+
+  - id: TC-IT-29
+    gereksinimler: [NFR-08]
+    kabul_kriterleri: []
+    amac: Standart hata gövdesi. 401, 404, 409, 413, 422, 423 yanıtları aynı JSON şemasına uyar; veritabanı yokken 503.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Test istemcisi; veritabanı bağlantısı bozulmuş ikinci uygulama örneği.
+    test_verisi: Her hata koduna yol açan birer istek; veritabanı kapalıyken GET /api/health ve GET /api/p/{belirteç}
+    adimlar:
+      - İstekleri gönder, gövdeleri JSON şemasıyla doğrula.
+      - Veritabanı kapalıyken istekleri gönder.
+    beklenen_sonuc: "Her gövdede error_code, message, details var; error_code GELISTIRME.md 6.4 tablosundaki değer. Veritabanı kapalıyken 503 DB_UNAVAILABLE."
+    oncelik: Orta
+    otomasyon: tests/integration/test_errors.py::test_standart_hata_govdesi
+
+  - id: TC-IT-30
+    gereksinimler: [NFR-11]
+    kabul_kriterleri: []
+    amac: API ve veritabanı konteynerleri yeniden başlatıldıktan sonra kayıtların korunduğunu doğrulamak.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: docker compose ile çalışan sistem.
+    test_verisi: 10 proje, toplam 30 şema sürümü, 1 yönetici, seed kataloğu
+    adimlar:
+      - Kayıtları oluştur ve projeleri, sürümleri, kataloğu, yöneticiyi API'den oku (önce).
+      - docker compose restart api db çalıştır.
+      - Aynı okumaları tekrarla (sonra).
+    beklenen_sonuc: Önce ve sonra çıktıları aynı; kayıtların %100'ü erişilebilir; yönetici giriş yapabilir.
+    oncelik: Düşük
+    otomasyon: tests/integration/test_kalicilik.py::test_yeniden_baslatma
+    not: Docker gerektirdiği için slow işaretli ve CI'da değil yerelde çalışır.
+
+  # ===================================================================
+  # SİSTEM TESTLERİ (çalışan sisteme dışarıdan, BASE_URL; ui testleri Playwright)
+  # ===================================================================
+
+  - id: TC-ST-01
+    gereksinimler: [FR-05, FR-19, FR-06, FR-23]
+    kabul_kriterleri: [AC-01.1, AC-03.1, AC-02.1]
+    amac: Hazır şablonla proje oluşturup bağlantıyla geri dönme.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Çalışan sistem, seed yapılmış.
+    test_verisi: "Künye: Hukuk Asistanı, tr, [pdf, docx], 5000, 20, yüksek"
+    adimlar:
+      - Proje oluştur, bağlantıyı al.
+      - Türkçe – Tamamen Yerel şablonunu uygula.
+      - Aynı bağlantıyla yeni istemciden projeyi aç.
+    beklenen_sonuc: Proje TASLAK oluşur, şablon sonrası GEÇERLİ. Yeniden açılışta şema son sürümüyle ve kalan 30 günle gelir.
+    oncelik: Orta
+    otomasyon: tests/system/test_akislar.py::test_sablonla_proje_ve_geri_donus
+
+  - id: TC-ST-02
+    gereksinimler: [FR-11, FR-12, BR-01, FR-08]
+    kabul_kriterleri: [AC-05.1, AC-05.2]
+    amac: Künye uyumsuzluğu yüzünden Kritik bulgu ve uyumlu alternatifle düzeltme.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: tr dilli GEÇERLİ proje.
+    test_verisi: N3 için Cohere embed-english-v3.0
+    adimlar:
+      - N3'e yalnızca en destekli modeli seç.
+      - Bulguları ve durumu oku.
+      - Uyumlu alternatifleri iste, ilkini seç.
+    beklenen_sonuc: BR-01 Kritik N3'te, durum GEÇERSİZ. Alternatif seçiminden sonra Kritik yok, durum GEÇERLİ.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_kritik_ve_alternatif
+
+  - id: TC-ST-03
+    gereksinimler: [FR-10, BR-04, BR-06]
+    kabul_kriterleri: [AC-04.2]
+    amac: Parametre sınır ihlalinin kaydedilmemesi.
+    seviye: Sistem
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Bir proje.
+    test_verisi: chunk_size 2049, top_k 0
+    adimlar:
+      - Değerleri kaydetmeyi dene.
+      - Şemayı ve sürüm geçmişini oku.
+    beklenen_sonuc: 422 ve alan bazlı hata, 100-2048 aralığı mesajda. Şema ve sürüm sayısı değişmez.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_parametre_siniri
+
+  - id: TC-ST-04
+    gereksinimler: [FR-20, BR-12]
+    kabul_kriterleri: [AC-06.1, AC-06.2, AC-06.3]
+    amac: Depolama tahmininin şema değişince güncellenmesi ve yerel depoda 16 GB uyarısı.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: V = 200.000 verecek künyeli proje.
+    test_verisi: multilingual-e5-large (1024), text-embedding-3-large (3072); ardından doc_count'u 16 GB'ı aşacak kadar artırma ve yerel FAISS
+    adimlar:
+      - Her değişiklikten sonra bulguları oku.
+      - Kod üretmeyi dene.
+    beklenen_sonuc: "0,76 GB, sonra 2,29 GB. 16 GB aşımında N4'te BR-12 Uyarı ve kod üretimi başarılı."
+    oncelik: Orta
+    otomasyon: tests/system/test_akislar.py::test_depolama_tahmini
+
+  - id: TC-ST-05
+    gereksinimler: [FR-14, FR-15, FR-16]
+    kabul_kriterleri: [AC-07.1, AC-08.1]
+    amac: Kod üretme, dosya ağacı, ZIP indirme ve ZIP içinde 8 dosya.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Adı Hukuk Asistanı olan ve 4 şema sürümü bulunan GEÇERLİ proje.
+    test_verisi: Hukuk Asistanı
+    adimlar:
+      - Kod üret.
+      - Dosya ağacını ve README.md'yi oku.
+      - ZIP'i indir ve aç.
+    beklenen_sonuc: Durum KOD_ÜRETİLDİ; 8 dosyalık ağaç; README'de 1 mermaid bloğu; ZIP adı hukuk-asistani_v4.zip ve içinde Dockerfile dahil 8 dosya.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_kod_uret_ve_zip
+
+  - id: TC-ST-06
+    gereksinimler: [FR-15, FR-11]
+    kabul_kriterleri: [AC-07.3]
+    amac: Üretimden sonra şema değişince güncel değil bilgisi.
+    seviye: Sistem
+    teknik: Durum geçişi
+    tur: Pozitif
+    on_kosul: Kodu üretilmiş proje.
+    test_verisi: top_k 5'ten 7'ye
+    adimlar:
+      - top_k'yı değiştir.
+      - Dosya ağacını ve proje durumunu oku.
+    beklenen_sonuc: Dosya yanıtında güncel değil bilgisi, durum GEÇERLİ.
+    oncelik: Orta
+    otomasyon: tests/system/test_akislar.py::test_kod_guncel_degil
+
+  - id: TC-ST-07
+    gereksinimler: [FR-13]
+    kabul_kriterleri: [AC-09.1]
+    amac: Sürüm geri yükleme.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: 5 sürümlü proje.
+    test_verisi: Sürüm 3
+    adimlar:
+      - Sürüm geçmişini oku.
+      - Sürüm 3'ü geri yükle.
+      - Geçmişi tekrar oku.
+    beklenen_sonuc: Sürüm 6 sürüm 3'ün içeriğiyle oluşur; 1-5 geçmişte.
+    oncelik: Orta
+    otomasyon: tests/system/test_akislar.py::test_surum_geri_yukleme
+
+  - id: TC-ST-08
+    gereksinimler: [FR-21, FR-22]
+    kabul_kriterleri: [AC-10.1, AC-10.2]
+    amac: JSON dışa aktar, içe aktar ve tekrar dışa aktarmada aynı dosya.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Adı Mevzuat Asistanı ve şeması sürüm 3 olan proje.
+    test_verisi: Mevzuat Asistanı
+    adimlar:
+      - Dışa aktar (A).
+      - A'yı içe aktar, yeni bağlantıyı al.
+      - Yeni projeyi dışa aktar (B).
+    beklenen_sonuc: A'nın adı mevzuat-asistani_v3.json. Yeni proje ve farklı belirteç oluşur, şeması A'daki gibi. A ve B bayt bazında aynı.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_json_gidis_donus
+
+  - id: TC-ST-09
+    gereksinimler: [FR-22, BR-13]
+    kabul_kriterleri: [AC-10.3, AC-10.4]
+    amac: Bozuk JSON ve bilinmeyen bileşen içeren dosyanın reddi.
+    seviye: Sistem
+    teknik: EP
+    tur: Negatif
+    on_kosul: Çalışan sistem.
+    test_verisi: bozuk.json, bilinmeyen_bilesen.json
+    adimlar:
+      - İki dosyayı içe aktarmayı dene.
+    beklenen_sonuc: İkisi de 422, proje oluşmaz. bozuk.json için "Dosya geçerli bir RAGMimar şeması değil" ve yer. bilinmeyen_bilesen.json için N3 ve bileşen kimliği.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_bozuk_json_reddi
+
+  - id: TC-ST-10
+    gereksinimler: [FR-01, FR-17, FR-09]
+    kabul_kriterleri: [AC-12.1, AC-11.1]
+    amac: Yönetici girişi, bileşen ekleme ve bileşenin kullanıcı listesinde görünmesi.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Yönetici hesabı; bilgiler ortam değişkeninden.
+    test_verisi: Sentetik N3 bileşeni (adında test çalıştırma kimliği)
+    adimlar:
+      - Giriş yap.
+      - Bileşeni ekle.
+      - Bir kullanıcı projesinde N3 listesini iste.
+    beklenen_sonuc: Giriş başarılı. Bileşen aktif ve kullanıcı listesinde görünür.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_yonetici_bilesen_ekleme
+    not: Test kendi eklediği bileşeni sonunda siler; kullanılmadığı için kalıcı silinir.
+
+  - id: TC-ST-11
+    gereksinimler: [FR-02, BR-09]
+    kabul_kriterleri: [AC-12.2]
+    amac: Yönetici kilitleme ve kalan süre mesajı.
+    seviye: Sistem
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Bu teste ayrılmış ikinci yönetici hesabı.
+    test_verisi: 5 hatalı parola
+    adimlar:
+      - 5 kez hatalı parola gönder.
+      - Doğru parolayla dene.
+    beklenen_sonuc: 4. deneme 401, 5. deneme 423 ve kalan dakika. Doğru parola da 423.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_yonetici_kilitleme
+    not: 15 dakikalık bekleme sistem testinde yapılmaz; kilidin açılması TC-IT-22'de saat fikstürüyle doğrulanır.
+
+  - id: TC-ST-12
+    gereksinimler: [FR-06, FR-04]
+    kabul_kriterleri: [AC-02.4, AC-02.2]
+    amac: Proje silme ve sonrasında 404; değiştirilmiş belirteçte 404.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Bir proje.
+    test_verisi: Projenin belirteci ve bir karakteri değiştirilmiş hali
+    adimlar:
+      - Değiştirilmiş belirteçle projeyi aç.
+      - Projeyi sil.
+      - Asıl belirteçle aç.
+    beklenen_sonuc: Değiştirilmiş belirteç ve silme sonrası istek 404, gövdede proje verisi yok.
+    oncelik: Orta
+    otomasyon: tests/system/test_akislar.py::test_silme_ve_404
+
+  - id: TC-ST-13
+    gereksinimler: [FR-07]
+    kabul_kriterleri: [AC-13.1]
+    amac: RAG tanıtım ekranında 7 aşama ve açıklama panelleri.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Tarayıcı 1366x768.
+    test_verisi: Giriş ekranı
+    adimlar:
+      - Giriş ekranını aç.
+      - 7 aşamanın her birine tıkla, panelleri oku.
+      - Yeni Proje, JSON İçe Aktar ve Proje Bağlantısıyla Devam Et seçeneklerini kontrol et.
+    beklenen_sonuc: 7 aşama görünür; her panelde amaç, girdi ve çıktı var (Vektör Deposu dahil); üç seçenek görünür. Ekran görüntüleri kanıt klasöründe.
+    oncelik: Düşük
+    otomasyon: tests/system/ui/test_ui.py::test_tanitim_ekrani
+
+  - id: TC-ST-14
+    gereksinimler: [FR-08, FR-09]
+    kabul_kriterleri: [AC-04.1, AC-05.1]
+    amac: Şema editöründe düğüm adı, Seçilmedi, zorunlu veya opsiyonel etiketi ve rozet renkleri.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Tarayıcı 1366x768; boş, Uyarılı ve Kritikli düğümleri olan proje.
+    test_verisi: Seed kataloğu
+    adimlar:
+      - Boş projeyi editörde aç.
+      - Embedding düğümüne tıklayıp bir model seç.
+      - Kritik ve Uyarı üreten seçimler yap.
+    beklenen_sonuc: "Boş düğümlerde Seçilmedi; N6 opsiyonel, diğerleri zorunlu etiketli. Listede yalnızca embedding bileşenleri; seçilen ad düğümde. Kritik kırmızı, Uyarı sarı, bulgu yok veya yalnızca Bilgi yeşil (Y-11)."
+    oncelik: Yüksek
+    otomasyon: tests/system/ui/test_ui.py::test_sema_editoru_rozetler
+
+  - id: TC-ST-15
+    gereksinimler: [FR-14, FR-15, FR-16]
+    kabul_kriterleri: [AC-07.1]
+    amac: Kod önizleme ekranında dosya ağacı, sözdizimi renklendirme ve çizilmiş mermaid diyagramı.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Tarayıcı; GEÇERLİ proje.
+    test_verisi: Minimum – Hızlı Başlangıç şablonu
+    adimlar:
+      - Kod Üret'e bas.
+      - README.md'yi aç, sonra rag/query.py'yi aç.
+      - ZIP İndir'e bas.
+    beklenen_sonuc: README'de diyagram SVG olarak çizilmiş; query.py renklendirilmiş; ZIP sunucunun verdiği adla iner.
+    oncelik: Orta
+    otomasyon: tests/system/ui/test_ui.py::test_kod_onizleme
+
+  - id: TC-ST-16
+    gereksinimler: [BR-07, FR-14]
+    kabul_kriterleri: [AC-07.2]
+    amac: Kritik bulgusu olan projede Kod Üret düğmesinin devre dışı olması ve engelleyen bulgunun listelenmesi.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Tarayıcı; 1 Kritik bulgusu olan proje.
+    test_verisi: tr dilli projede N3 Cohere embed-english-v3.0
+    adimlar:
+      - Editörü aç.
+      - Kod Üret düğmesini incele.
+    beklenen_sonuc: Düğme devre dışı; BR-01 Kritik bulgusu engelleyen bulgu olarak listelenir.
+    oncelik: Yüksek
+    otomasyon: tests/system/ui/test_ui.py::test_kod_uret_devre_disi
+
+  - id: TC-ST-17
+    gereksinimler: [FR-19]
+    kabul_kriterleri: [AC-03.2]
+    amac: Şablon onay penceresinde Vazgeç'e basınca hiçbir istek gönderilmemesi (Y-21).
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Tarayıcı; şemasında seçim olan proje.
+    test_verisi: Herhangi bir şablon
+    adimlar:
+      - Ağ isteklerini dinlemeye başla.
+      - Şablon seç, onay penceresinde Vazgeç'e bas.
+      - Şemayı ve sürüm numarasını oku.
+    beklenen_sonuc: apply isteği gönderilmez; şema ve sürüm numarası değişmez.
+    oncelik: Orta
+    otomasyon: tests/system/ui/test_ui.py::test_sablon_vazgec
+
+  - id: TC-ST-18
+    gereksinimler: [BR-02, BR-07]
+    kabul_kriterleri: [AC-05.3]
+    amac: BR-02 Uyarısının kod üretimini engellemediğini uçtan uca doğrulamak.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Chroma (max_vectors 1.000.000) seçili, V = 900.000 verecek künyeli GEÇERLİ proje.
+    test_verisi: doc_count 90.000, avg_pages 10, chunk_size 500
+    adimlar:
+      - Bulguları oku.
+      - Kod üret.
+    beklenen_sonuc: N4'te BR-02 Uyarı; üretim başarılı, durum KOD_ÜRETİLDİ.
+    oncelik: Yüksek
+    otomasyon: tests/system/test_akislar.py::test_br02_uyari_uretimi_engellemez
+
+  - id: TC-ST-19
+    gereksinimler: [FR-17, FR-18, FR-03]
+    kabul_kriterleri: [AC-11.2, AC-11.3, AC-12.3]
+    amac: Yönetici ekranlarında doğrulama ve pasifleştirme mesajları.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Tarayıcı; yönetici hesabı; 2 projede kullanılan bir test bileşeni.
+    test_verisi: Boş dil listeli bileşen; kullanılan bileşeni silme; admin123 parolası
+    adimlar:
+      - Boş dil listeli bileşeni kaydetmeyi dene.
+      - Kullanılan bileşeni sil.
+      - Parola ekranında admin123 dene.
+    beklenen_sonuc: Dil listesi hatası alanın altında; kullanımda olduğu için pasif yapıldı mesajı ve bileşen yeni seçim listelerinde yok; parola kuralı ihlali gösterilir.
+    oncelik: Orta
+    otomasyon: tests/system/ui/test_ui.py::test_yonetici_ekranlari
+
+  - id: TC-ST-20
+    gereksinimler: [FR-14, FR-16]
+    kabul_kriterleri: [AC-08.2]
+    amac: İndirilen ZIP'teki Dockerfile ile imajın hatasız oluşturulması.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Docker kurulu makine; internet erişimi.
+    test_verisi: 3 hazır şablon
+    adimlar:
+      - tools/uretilen_kod_docker_dogrula betiğini çalıştır.
+    beklenen_sonuc: 3 şablonun her birinde docker build çıkış kodu 0. Çıktılar 05_Dynamic_Testing/kanit/docker_build_<şablon>.txt dosyalarında.
+    oncelik: Orta
+    otomasyon: tests/system/test_docker_build.py::test_uretilen_kod_docker_build
+    not: slow işaretli; ağır paketler nedeniyle uzun sürer.
+
+  - id: TC-ST-21
+    gereksinimler: [FR-05, FR-23]
+    kabul_kriterleri: [AC-01.1]
+    amac: Proje bağlantısı penceresinin arayüz metinleri ve Kopyala düğmesi.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Tarayıcı; panoya erişim izni.
+    test_verisi: Test_Data/kunye_ornekleri.json ilk geçerli künye
+    adimlar:
+      - /yeni formunu doldurup proje oluştur.
+      - Kopyala'ya bas, panoyu oku.
+    beklenen_sonuc: Pencerede tam bağlantı, Kopyala düğmesi ve "Son değişiklikten 30 gün sonra silinir" metni; panodaki değer bağlantıyla aynı.
+    oncelik: Yüksek
+    otomasyon: tests/system/ui/test_ui.py::test_proje_baglantisi_penceresi
+
+  - id: TC-ST-22
+    gereksinimler: [NFR-10]
+    kabul_kriterleri: []
+    amac: "Kod kalitesi ve test kapsamı analizi. Doğrulama yöntemi Analiz: CI çıktıları değerlendirilir."
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Backend kodu tamamlanmış; CI çalışıyor.
+    test_verisi: 03_Application/src/backend/app (tests hariç)
+    adimlar:
+      - radon cc -s -a ve radon cc -j ile fonksiyon karmaşıklıklarını al.
+      - ruff check çalıştır.
+      - pytest -m "unit or integration" --cov=app --cov-branch çalıştır.
+    beklenen_sonuc: Fonksiyonların en az %95'i CC 10 veya altında; Ruff 0 hata; statement en az %80, branch en az %70.
+    oncelik: Orta
+    otomasyon: "CI: .github/workflows/backend.yml lint ve test işleri; değerlendirme elle"
+
+  # ===================================================================
+  # PERFORMANS TESTLERİ (Locust, sunucu ortamı)
+  # ===================================================================
+
+  - id: TC-PT-01
+    gereksinimler: [NFR-01, FR-11]
+    kabul_kriterleri: []
+    amac: Doğrulamalı şema kaydının yük altında yanıt süresi.
+    seviye: Performans
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: "Sunucu ortamı; seed --perf ile katalogda 100 bileşen; veritabanında 100 proje; ölçüm sırasındaki sunucu yükü not edilir."
+    test_verisi: 20 eşzamanlı sanal kullanıcı, 5 dakika, 1 sn düşünme süresi
+    adimlar:
+      - locust ile PUT /api/p/{belirteç}/schema senaryosunu çalıştır.
+      - CSV çıktısından p95 ve hata oranını al.
+    beklenen_sonuc: p95 500 ms veya altı; hata oranı %1'in altında.
+    oncelik: Orta
+    otomasyon: tests/performance/locustfile.py::SemaKaydiKullanicisi
+
+  - id: TC-PT-02
+    gereksinimler: [NFR-02, FR-14, FR-16]
+    kabul_kriterleri: []
+    amac: Kod üretimi ve ZIP indirmenin yük altında yanıt süresi.
+    seviye: Performans
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: TC-PT-01 ile aynı ortam; her projede 7 düğümü dolu GEÇERLİ şema.
+    test_verisi: 20 eşzamanlı sanal kullanıcı, 5 dakika
+    adimlar:
+      - locust ile POST generate ve GET download senaryosunu çalıştır.
+      - CSV çıktısından iki uç noktanın p95 değerini al.
+    beklenen_sonuc: İki uç noktada p95 2 saniye veya altı.
+    oncelik: Orta
+    otomasyon: tests/performance/locustfile.py::KodUretimKullanicisi
+
+  # ===================================================================
+  # GÜVENLİK TESTLERİ (yalnızca ekibin kendi ortamında)
+  # ===================================================================
+
+  - id: TC-SEC-01
+    gereksinimler: [FR-04, NFR-12]
+    kabul_kriterleri: [AC-02.2]
+    amac: Belirteç tahmini ve değiştirme denemelerinin projenin varlığını açığa çıkarmaması.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Bir aktif proje, bir silinmiş proje, bir süresi dolmuş proje.
+    test_verisi: 100 rastgele 43 karakterlik belirteç; aktif projenin belirtecinin harf büyüklüğü değiştirilmiş, kısaltılmış ve uzatılmış hali; silinmiş ve süresi dolmuş projelerin belirteçleri
+    adimlar:
+      - Her belirteçle GET /api/p/{belirteç} ve GET /api/p/{belirteç}/schema gönder.
+    beklenen_sonuc: Hepsi aynı 404 gövdesini döndürür; yanıtlar arasında proje varlığını ayırt ettiren fark yok.
+    oncelik: Orta
+    otomasyon: tests/security/test_erisim.py::test_belirtec_tahmini
+
+  - id: TC-SEC-02
+    gereksinimler: [NFR-12]
+    kabul_kriterleri: []
+    amac: Veritabanında ve loglarda belirtecin açık halinin bulunmaması.
+    seviye: Güvenlik
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Bütün proje uç noktalarına istek atılmış çalışan sistem.
+    test_verisi: Test sırasında oluşturulan 5 projenin belirteçleri
+    adimlar:
+      - Bütün /api/p uç noktalarına istek gönder.
+      - Veritabanı dökümünü ve api konteyner loglarını belirteçler için tara.
+    beklenen_sonuc: Dökümde belirtecin kendisi 0 kez geçer, SHA-256 özeti geçer. Loglarda belirtecin 7. karakterinden uzun hiçbir parça yok.
+    oncelik: Orta
+    otomasyon: tests/security/test_gizlilik.py::test_belirtec_db_ve_log
+    not: Veritabanı ve log taraması İnceleme olarak da raporlanır.
+
+  - id: TC-SEC-03
+    gereksinimler: [NFR-06]
+    kabul_kriterleri: []
+    amac: Yönetici parolasının veritabanında ve loglarda düz metin olmaması.
+    seviye: Güvenlik
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: create-admin ile oluşturulmuş yönetici; başarılı ve başarısız girişler, parola değiştirme yapılmış.
+    test_verisi: Test yöneticisinin eski ve yeni parolaları
+    adimlar:
+      - Veritabanı dökümünü ve api loglarını parolalar için tara.
+      - admins.password_hash önekini oku.
+    beklenen_sonuc: Parolalar hiçbir yerde geçmez; özet $2b$12$ veya daha yüksek maliyetle başlar.
+    oncelik: Orta
+    otomasyon: tests/security/test_gizlilik.py::test_parola_duz_metin_yok
+
+  - id: TC-SEC-04
+    gereksinimler: [NFR-07, FR-05, FR-17, FR-22]
+    kabul_kriterleri: []
+    amac: 20 SQL injection ve XSS yükünün künye, katalog ve JSON içe aktarma uç noktalarında 5xx'e veya veri sızıntısına yol açmaması.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: İki ayrı proje (A ve B); yönetici JWT'si.
+    test_verisi: Test_Data/guvenlik_yukleri.json (11 SQL injection, 9 XSS)
+    adimlar:
+      - Her yükü A projesinin künye metin alanlarına, katalog metin alanlarına ve içe aktarma dosyasının metin alanlarına gönder.
+      - Yanıt kodlarını ve gövdelerini kaydet.
+      - Veritabanı tablolarının satır sayılarını önce ve sonra karşılaştır.
+    beklenen_sonuc: Hiçbir yanıt 5xx değil; hiçbir yanıtta B projesinin verisi yok; tablolar silinmemiş veya bozulmamış; kaydedilen değerler gönderildiği gibi saklanır.
+    oncelik: Orta
+    otomasyon: tests/security/test_girdi.py::test_sql_injection_ve_xss_yukleri
+
+  - id: TC-SEC-05
+    gereksinimler: [NFR-07]
+    kabul_kriterleri: []
+    amac: Kaydedilen XSS yüklerinin arayüzde betik olarak çalışmaması.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Tarayıcı; TC-SEC-04'teki XSS yükleriyle adlandırılmış proje ve bileşenler.
+    test_verisi: "<script>alert(1)</script> ve guvenlik_yukleri.json içindeki diğer XSS yükleri"
+    adimlar:
+      - Projeyi şema editöründe, bileşeni yönetici kataloğunda ve kod önizlemede aç.
+      - Diyalog ve konsol olaylarını dinle.
+    beklenen_sonuc: Hiçbir diyalog açılmaz, betik çalışmaz; yükler düz metin olarak görünür.
+    oncelik: Orta
+    otomasyon: tests/system/ui/test_ui.py::test_xss_calismaz
+    not: Otomatik teste ek olarak elle kontrol edilir ve ekran görüntüsü kanıt klasörüne konur.
+
+  - id: TC-SEC-06
+    gereksinimler: [NFR-04]
+    kabul_kriterleri: []
+    amac: Üretilen 30 paketin gitleaks ile taranması.
+    seviye: Güvenlik
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: tools/uretilen_paketleri_yaz.py ile 30 paket 05_Dynamic_Testing/uretilen_paketler/ altına yazılmış.
+    test_verisi: NFR-03 ile aynı 30 paket
+    adimlar:
+      - gitleaks detect --no-git --source 05_Dynamic_Testing/uretilen_paketler çalıştır.
+    beklenen_sonuc: 0 bulgu; çıktı kanıt olarak saklanır.
+    oncelik: Orta
+    otomasyon: "CI: .github/workflows/guvenlik.yml gitleaks adımı"
+
+  - id: TC-SEC-07
+    gereksinimler: [BR-09, FR-02]
+    kabul_kriterleri: [AC-12.2]
+    amac: Kaba kuvvet denemesinin 5. hatada durdurulması ve kilit süresince doğru parolanın da reddedilmesi.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Kilitli olmayan yönetici.
+    test_verisi: Sözlükten 10 yanlış parola, ardından doğru parola
+    adimlar:
+      - Yanlış parolaları sırayla gönder.
+      - Doğru parolayı gönder.
+    beklenen_sonuc: 5. denemeden itibaren bütün yanıtlar 423; doğru parola da 423; hiçbir yanıt JWT içermez.
+    oncelik: Yüksek
+    otomasyon: tests/security/test_erisim.py::test_kaba_kuvvet_kilidi
+
+  - id: TC-SEC-08
+    gereksinimler: [FR-04, FR-03]
+    kabul_kriterleri: [AC-11.4]
+    amac: Sahte veya bozuk JWT ile yönetici uç noktalarına erişilememesi.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Seed kataloğu.
+    test_verisi: "alg none ile imzasız JWT; payload'ı değiştirilmiş JWT; başka anahtarla imzalı JWT; süresi dolmuş JWT; Bearer öneki olmadan JWT"
+    adimlar:
+      - Her JWT ile POST /api/catalog ve PUT /api/admin/password gönder.
+    beklenen_sonuc: Hepsi 401 UNAUTHORIZED; katalog ve parola değişmez.
+    oncelik: Orta
+    otomasyon: tests/security/test_erisim.py::test_sahte_jwt
+
+  - id: TC-SEC-09
+    gereksinimler: [NFR-08, NFR-07]
+    kabul_kriterleri: []
+    amac: Hata yanıtlarında yığın izi, SQL ifadesi veya iç yol bilgisi sızmaması.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Test ortamında beklenmeyen hata üreten uç nokta; veritabanı durdurulabilir.
+    test_verisi: Beklenmeyen istisna; veritabanı kapalı; aşırı büyük sayı (10^30) içeren künye
+    adimlar:
+      - İstekleri gönder, gövdeleri incele.
+    beklenen_sonuc: 500 INTERNAL_ERROR ve 503 DB_UNAVAILABLE gövdelerinde Traceback, SELECT, INSERT, dosya yolu yok. Aşırı büyük sayı 422 alır, 500 değil.
+    oncelik: Orta
+    otomasyon: tests/security/test_hata_sizintisi.py::test_hata_govdesinde_sizinti_yok
+
+  # ===================================================================
+  # KULLANILABİLİRLİK TESTİ
+  # ===================================================================
+
+  - id: TC-US-01
+    gereksinimler: [NFR-09, FR-19, FR-12, FR-16]
+    kabul_kriterleri: [AC-01.1, AC-05.2, AC-08.1]
+    amac: Ekip dışından katılımcıların G1, G2 ve G3 görevlerini yönlendirme olmadan tamamlaması.
+    seviye: Kullanılabilirlik
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Sunucu ortamında v1.0; ekip dışından en az 3 gerçek katılımcı (Y-22); gözlem formu ve kronometre.
+    test_verisi: "G1 hazır şablonla proje oluşturup bağlantıyı kopyalamak; G2 Kritik bir uyumsuzluğu gidermek; G3 kod üretip ZIP indirmek"
+    adimlar:
+      - Katılımcıya görevleri yazılı ver, yardım etme.
+      - Her görevin tamamlanma durumunu ve süresini forma yaz.
+      - Görev sonunda geri bildirimi kaydet.
+    beklenen_sonuc: 9 denemenin en az %80'i tamamlanır; her görevde medyan süre 5 dakika veya altı.
+    oncelik: Düşük
+    otomasyon: Elle
+    not: Sonuçlar uydurulmaz; katılımcı sayısı tutmazsa raporda açıkça yazılır.
+
+# ===================================================================
+# UAT SENARYOLARI (bağımsız değerlendirici grup, Given-When-Then)
+# ===================================================================
+uat_senaryolari:
+
+  - id: UAT-01
+    baslik: Hazır şablonla proje oluşturup proje bağlantısını kopyalamak
+    kabul_kriterleri: [AC-01.1, AC-03.1, AC-03.2, AC-02.1]
+    gereksinimler: [FR-05, FR-19, FR-23]
+    given: Giriş ekranındayım ve elimde Türkçe, gizliliği yüksek bir projenin bilgileri var.
+    when: Yeni Proje ile künyeyi doldurup projeyi oluşturuyor, bağlantıyı kopyalıyor ve Türkçe – Tamamen Yerel şablonunu uyguluyorum.
+    then: Proje bağlantısı, Kopyala düğmesi ve 30 gün bilgisi görünür; şablon sonrası 7 düğüm dolar ve proje GEÇERLİ olur; bağlantıyı yeni sekmede açınca şema aynı gelir.
+    adimlar:
+      - Giriş ekranında Yeni Proje'ye bas.
+      - "Künye: ad Hukuk Asistanı, dil tr, formatlar pdf ve docx, 5000 doküman, 20 sayfa, gizlilik yüksek."
+      - Projeyi oluştur, Kopyala'ya bas.
+      - Şema editöründe hazır şablonlardan Türkçe – Tamamen Yerel'i seç.
+      - Başka bir şablon seçip onay penceresinde Vazgeç'e bas.
+      - Kopyaladığın bağlantıyı yeni sekmede aç.
+    beklenen_sonuc: "Bağlantı penceresinde 'Kopyala' ve 'Son değişiklikten 30 gün sonra silinir' görünür. Şablon uygulanınca durum GEÇERLİ. Vazgeç'ten sonra şema ve sürüm numarası değişmez. Yeni sekmede aynı şema ve kalan 30 gün görünür."
+
+  - id: UAT-02
+    baslik: Kritik bulguyu uyumlu alternatifle gidermek
+    kabul_kriterleri: [AC-04.1, AC-05.1, AC-05.2, AC-06.1]
+    gereksinimler: [FR-08, FR-09, FR-11, FR-12, FR-20]
+    given: İçerik dili tr olan ve şablonla GEÇERLİ hale gelmiş bir projem var.
+    when: Embedding düğümünde yalnızca İngilizce destekleyen bir model seçiyor, sonra uyumlu alternatiflerden birini seçiyorum.
+    then: Önce Embedding düğümü kırmızı olur, BR-01 Kritik listelenir ve proje GEÇERSİZ olur; alternatif seçilince bulgu kaybolur, rozet yeşile döner ve proje GEÇERLİ olur.
+    adimlar:
+      - UAT-01'deki projeyi aç.
+      - Embedding düğümüne tıkla; listede yalnızca embedding bileşenleri olduğunu gör.
+      - Cohere embed-english-v3.0'ı seç.
+      - Bulgu listesini ve düğüm rozetini incele.
+      - Uyumlu alternatifler düğmesine bas, listeden ilkini seç.
+      - Depolama tahminini oku.
+    beklenen_sonuc: Seçimden sonra N3 kırmızı, BR-01 Kritik ve durum GEÇERSİZ. Alternatif seçiminden sonra N3 yeşil ve durum GEÇERLİ. Tahmini indeks boyutu GB olarak, V ve vektör boyutuyla görünür.
+
+  - id: UAT-03
+    baslik: Kod üretip ZIP indirmek
+    kabul_kriterleri: [AC-07.1, AC-07.2, AC-07.3, AC-08.1, AC-08.2]
+    gereksinimler: [FR-14, FR-15, FR-16, BR-07]
+    given: GEÇERLİ durumda bir projem var.
+    when: Kod Üret'e basıyor, dosyaları inceliyor ve ZIP İndir'e basıyorum.
+    then: 8 dosya üretilir, README'de mimari diyagramı çizilir, proje KOD_ÜRETİLDİ olur; inen ZIP'te 8 dosya vardır ve README'deki docker build komutu hatasız çalışır.
+    adimlar:
+      - Kritik bulgusu olan bir durumda Kod Üret düğmesinin devre dışı olduğunu gör.
+      - Kritik bulguyu gider, Kod Üret'e bas.
+      - Dosya ağacında README.md'yi ve rag/query.py'yi aç.
+      - ZIP İndir'e bas, ZIP'i aç, dosyaları say.
+      - Şemada top_k'yı değiştirip önizlemeye dön.
+      - Docker kurulu makinede README'deki docker build komutunu çalıştır.
+    beklenen_sonuc: "Kritik varken düğme devre dışı ve engelleyen bulgu listelenir. Üretimden sonra durum KOD_ÜRETİLDİ ve diyagram çizili. ZIP adı <slug>_v<sürüm>.zip, içinde 8 dosya. top_k değişince 'Kod güncel değil, yeniden üretin' uyarısı. docker build hatasız biter."
+
+  - id: UAT-04
+    baslik: Şemayı JSON olarak dışa ve içe aktarmak
+    kabul_kriterleri: [AC-10.1, AC-10.2, AC-10.3, AC-10.4]
+    gereksinimler: [FR-21, FR-22, BR-13]
+    given: Şeması en az 3 sürümlü bir projem ve değerlendiriciye verilen bozuk ve bilinmeyen bileşenli JSON dosyaları var.
+    when: Projeyi JSON olarak dışa aktarıp giriş ekranında içe aktarıyor, ardından hatalı dosyaları içe aktarmayı deniyorum.
+    then: Dışa aktarılan dosya adı slug ve sürüm içerir; içe aktarınca yeni bağlantıyla aynı şemalı yeni proje oluşur; hatalı dosyalarda proje oluşmaz ve hatanın yeri gösterilir.
+    adimlar:
+      - Projede JSON Dışa Aktar'a bas, dosya adını not et.
+      - Giriş ekranında JSON İçe Aktar ile dosyayı yükle.
+      - Yeni projenin şemasını eskisiyle karşılaştır.
+      - bozuk.json'ı içe aktar.
+      - bilinmeyen_bilesen.json'ı içe aktar.
+    beklenen_sonuc: "Dosya adı <slug>_v<sürüm>.json. Yeni proje farklı bağlantıyla açılır, şema aynı. bozuk.json için 'Dosya geçerli bir RAGMimar şeması değil' ve yer. bilinmeyen_bilesen.json için hangi düğümdeki hangi kimliğin bulunamadığı gösterilir."
+
+  - id: UAT-05
+    baslik: Şema sürümünü geri yüklemek ve projeyi silmek
+    kabul_kriterleri: [AC-09.1, AC-02.2, AC-02.4]
+    gereksinimler: [FR-13, FR-06, FR-04]
+    given: Şemasında en az 5 sürüm olan bir projem var.
+    when: Sürüm Geçmişi'nden sürüm 3'ü geri yüklüyor, ardından projeyi siliyorum.
+    then: Sürüm 3'ün içeriğiyle yeni sürüm oluşur ve eski sürümler geçmişte kalır; silmeden sonra bağlantı 'Proje bulunamadı' gösterir.
+    adimlar:
+      - Şemada 5 sürüm oluşacak şekilde 4 değişiklik yap.
+      - Sürüm Geçmişi'ni aç, sürüm 3'ü seç, düğüm seçimlerini incele.
+      - Geri Yükle'ye bas ve onayla.
+      - Bağlantının bir karakterini değiştirip aç.
+      - Projeyi Sil'e bas ve onayla, bağlantıyı tekrar aç.
+    beklenen_sonuc: "Sürüm 6 sürüm 3'ün içeriğiyle oluşur, 1-5 listede durur. Değiştirilmiş bağlantı ve silme sonrası bağlantı 'Proje bulunamadı' gösterir, hiçbir proje verisi görünmez."
+
+  - id: UAT-06
+    baslik: Yönetici olarak bileşen eklemek
+    kabul_kriterleri: [AC-12.1, AC-11.1, AC-11.2, AC-11.3, AC-12.3]
+    gereksinimler: [FR-01, FR-03, FR-17, FR-18]
+    given: Değerlendiriciye ayrı bir test yönetici hesabı verilmiş.
+    when: /admin'den giriş yapıp yeni bir embedding bileşeni ekliyor, boş dil listesiyle kayıt deniyor ve kullanılan bir bileşeni siliyorum.
+    then: Giriş sonrası katalog ekranı açılır; geçerli bileşen kullanıcı listesinde görünür; boş dil listesi reddedilir; kullanılan bileşen pasif yapılır.
+    adimlar:
+      - /admin'de e-posta ve parolayla giriş yap.
+      - Yeni Bileşen ile geçerli bir N3 bileşeni ekle.
+      - Bir kullanıcı projesinde Embedding listesinde bileşeni ara.
+      - Dil listesi boş bir bileşeni kaydetmeyi dene.
+      - Bir projede kullanılan bileşeni sil.
+      - Parola ekranında admin123 parolasını dene.
+    beklenen_sonuc: Giriş sonrası katalog ekranı. Yeni bileşen kullanıcı listesinde. Boş dil listesi için en az 1 eleman uyarısı. Kullanılan bileşen silinmez, pasif yapılır ve yeni seçimlerde görünmez. admin123 reddedilir ve ihlal edilen kural gösterilir.

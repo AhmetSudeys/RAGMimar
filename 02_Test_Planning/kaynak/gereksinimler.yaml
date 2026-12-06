@@ -1,0 +1,65 @@
+# RAGMimar gereksinim listesi.
+# Kaynak: 01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/SRS.pdf, bölüm 3.1, 3.2, 3.3 ve 5.
+# Traceability_Matrix.xlsx bu dosyadan ve test_cases.yaml'dan tools/xlsx/rtm.py ile üretilir.
+#
+# Alanlar:
+#   id, baslik, tur (FR, NFR, BR), oncelik (SRS'teki öncelik), dogrulama (SRS'teki doğrulama yöntemi),
+#   us, ac, uc (SRS bölüm 5 tablosu ve Use_Case_Specs bölüm 1).
+# NFR'lerin User Story'si yoktur, bu yüzden us ve ac boştur; RTM'de N/A yazılır.
+# BR'lerin önceliği SRS'te verilmez. BR'ye onu uygulayan FR'nin önceliği verilir (SRS 3.3 "Uygulayan" sütunu).
+# BR'lerin us değeri uygulayan FR'den gelir; ac değeri yalnızca kuralı açıkça anan kabul kriterleridir.
+
+gereksinimler:
+  # Fonksiyonel gereksinimler (SRS 3.1)
+  - {id: FR-01, tur: FR, baslik: Yönetici girişi, oncelik: Yüksek, dogrulama: Test, us: [US-12], ac: [AC-12.1, AC-12.2, AC-12.3], uc: [UC-06]}
+  - {id: FR-02, tur: FR, baslik: Yönetici hesap kilitleme, oncelik: Yüksek, dogrulama: Test, us: [US-12], ac: [AC-12.1, AC-12.2, AC-12.3], uc: [UC-06]}
+  - {id: FR-03, tur: FR, baslik: Yönetici parola değiştirme, oncelik: Orta, dogrulama: Test, us: [US-12], ac: [AC-12.1, AC-12.2, AC-12.3], uc: [UC-06]}
+  - {id: FR-04, tur: FR, baslik: Erişim kontrolü, oncelik: Yüksek, dogrulama: Test, us: [US-02, US-11], ac: [AC-02.1, AC-02.2, AC-02.3, AC-02.4, AC-11.1, AC-11.2, AC-11.3, AC-11.4], uc: [UC-01, UC-06]}
+  - {id: FR-05, tur: FR, baslik: Proje oluşturma ve proje bağlantısı, oncelik: Yüksek, dogrulama: Test, us: [US-01], ac: [AC-01.1, AC-01.2, AC-01.3], uc: [UC-01]}
+  - {id: FR-06, tur: FR, baslik: Künye güncelleme ve proje silme, oncelik: Orta, dogrulama: Test, us: [US-02], ac: [AC-02.1, AC-02.2, AC-02.3, AC-02.4], uc: []}
+  - {id: FR-07, tur: FR, baslik: RAG tanıtım ekranı, oncelik: Düşük, dogrulama: Gösterim, us: [US-13], ac: [AC-13.1], uc: []}
+  - {id: FR-08, tur: FR, baslik: Mimari şema görüntüleme, oncelik: Yüksek, dogrulama: Test, us: [US-04], ac: [AC-04.1, AC-04.2], uc: [UC-02]}
+  - {id: FR-09, tur: FR, baslik: Bileşen seçimi, oncelik: Yüksek, dogrulama: Test, us: [US-04], ac: [AC-04.1, AC-04.2], uc: [UC-02]}
+  - {id: FR-10, tur: FR, baslik: Parametre düzenleme, oncelik: Yüksek, dogrulama: Test, us: [US-04], ac: [AC-04.1, AC-04.2], uc: [UC-02]}
+  - {id: FR-11, tur: FR, baslik: Uyumluluk doğrulaması, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [AC-05.1, AC-05.2, AC-05.3], uc: [UC-02, UC-04, UC-05]}
+  - {id: FR-12, tur: FR, baslik: Uyumlu alternatif listesi, oncelik: Orta, dogrulama: Test, us: [US-05], ac: [AC-05.1, AC-05.2, AC-05.3], uc: [UC-02]}
+  - {id: FR-13, tur: FR, baslik: Şema sürümleme ve geri yükleme, oncelik: Orta, dogrulama: Test, us: [US-09], ac: [AC-09.1], uc: [UC-02, UC-05]}
+  - {id: FR-14, tur: FR, baslik: Kod üretimi, oncelik: Yüksek, dogrulama: Test, us: [US-07, US-08], ac: [AC-07.1, AC-07.2, AC-07.3, AC-08.1, AC-08.2], uc: [UC-03]}
+  - {id: FR-15, tur: FR, baslik: Kod önizleme, oncelik: Orta, dogrulama: Gösterim, us: [US-07], ac: [AC-07.1, AC-07.2, AC-07.3], uc: [UC-03]}
+  - {id: FR-16, tur: FR, baslik: ZIP olarak indirme, oncelik: Yüksek, dogrulama: Test, us: [US-08], ac: [AC-08.1, AC-08.2], uc: [UC-03]}
+  - {id: FR-17, tur: FR, baslik: Katalog yönetimi, oncelik: Yüksek, dogrulama: Test, us: [US-11], ac: [AC-11.1, AC-11.2, AC-11.3, AC-11.4], uc: [UC-06]}
+  - {id: FR-18, tur: FR, baslik: Katalog girdi doğrulama ve pasifleştirme, oncelik: Orta, dogrulama: Test, us: [US-11], ac: [AC-11.1, AC-11.2, AC-11.3, AC-11.4], uc: [UC-05, UC-06]}
+  - {id: FR-19, tur: FR, baslik: Hazır mimari şablonları, oncelik: Orta, dogrulama: Test, us: [US-03], ac: [AC-03.1, AC-03.2, AC-03.3], uc: [UC-01]}
+  - {id: FR-20, tur: FR, baslik: Depolama tahmini gösterimi, oncelik: Orta, dogrulama: Test, us: [US-06], ac: [AC-06.1, AC-06.2, AC-06.3], uc: [UC-02]}
+  - {id: FR-21, tur: FR, baslik: JSON dışa aktarma, oncelik: Orta, dogrulama: Test, us: [US-10], ac: [AC-10.1, AC-10.2, AC-10.3, AC-10.4], uc: [UC-04]}
+  - {id: FR-22, tur: FR, baslik: JSON içe aktarma, oncelik: Orta, dogrulama: Test, us: [US-10], ac: [AC-10.1, AC-10.2, AC-10.3, AC-10.4], uc: [UC-04]}
+  - {id: FR-23, tur: FR, baslik: Saklama süresi ve otomatik silme, oncelik: Yüksek, dogrulama: Test, us: [US-01, US-02], ac: [AC-01.1, AC-01.2, AC-01.3, AC-02.1, AC-02.2, AC-02.3, AC-02.4], uc: [UC-01]}
+
+  # Fonksiyonel olmayan gereksinimler (SRS 3.2). UC sütunu Use_Case_Specs bölüm 1'den.
+  - {id: NFR-01, tur: NFR, baslik: Doğrulama yanıt süresi, oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: [UC-02]}
+  - {id: NFR-02, tur: NFR, baslik: Kod üretimi ve ZIP yanıt süresi, oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: [UC-03]}
+  - {id: NFR-03, tur: NFR, baslik: Üretilen kodun sözdizimsel doğruluğu, oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: [UC-03]}
+  - {id: NFR-04, tur: NFR, baslik: Üretilen kodda gizli değer bulunmaması, oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: [UC-03]}
+  - {id: NFR-05, tur: NFR, baslik: Kod üretiminin belirlenimciliği, oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: [UC-03]}
+  - {id: NFR-06, tur: NFR, baslik: Yönetici parolasının saklanması, oncelik: Yüksek, dogrulama: "Test, İnceleme", us: [], ac: [], uc: [UC-06]}
+  - {id: NFR-07, tur: NFR, baslik: Girdi güvenliği, oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: [UC-04]}
+  - {id: NFR-08, tur: NFR, baslik: Standart hata yanıtı, oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: NFR-09, tur: NFR, baslik: Görev tamamlama, oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: NFR-10, tur: NFR, baslik: Kod kalitesi ve test kapsamı, oncelik: Orta, dogrulama: Analiz, us: [], ac: [], uc: []}
+  - {id: NFR-11, tur: NFR, baslik: Veri kalıcılığı, oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: NFR-12, tur: NFR, baslik: Proje belirteci güvenliği, oncelik: Yüksek, dogrulama: "Test, İnceleme", us: [], ac: [], uc: [UC-01]}
+
+  # İş kuralları (SRS 3.3)
+  - {id: BR-01, tur: BR, baslik: Dil uyumu, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [AC-03.3, AC-05.1, AC-05.2], uc: [UC-02]}
+  - {id: BR-02, tur: BR, baslik: Ölçek eşikleri, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [AC-05.3], uc: [UC-02]}
+  - {id: BR-03, tur: BR, baslik: Gizlilik ve dağıtım uyumu, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [AC-03.3], uc: [UC-02]}
+  - {id: BR-04, tur: BR, baslik: Parçalama parametreleri, oncelik: Yüksek, dogrulama: Test, us: [US-04, US-05], ac: [AC-04.2], uc: [UC-02]}
+  - {id: BR-05, tur: BR, baslik: Vektör boyutu uyumu, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [], uc: [UC-02]}
+  - {id: BR-06, tur: BR, baslik: Getirme miktarı ve bağlam penceresi, oncelik: Yüksek, dogrulama: Test, us: [US-04, US-05], ac: [], uc: [UC-02]}
+  - {id: BR-07, tur: BR, baslik: Kod üretimi ön koşulu, oncelik: Yüksek, dogrulama: Test, us: [US-07, US-08], ac: [AC-07.2], uc: [UC-03]}
+  - {id: BR-08, tur: BR, baslik: Doküman formatı uyumu, oncelik: Yüksek, dogrulama: Test, us: [US-05], ac: [], uc: [UC-02]}
+  - {id: BR-09, tur: BR, baslik: Yönetici hesap kilitleme, oncelik: Yüksek, dogrulama: Test, us: [US-12], ac: [AC-12.2], uc: [UC-06]}
+  - {id: BR-10, tur: BR, baslik: Proje saklama süresi, oncelik: Yüksek, dogrulama: Test, us: [US-01, US-02], ac: [AC-02.1, AC-02.3], uc: [UC-01]}
+  - {id: BR-11, tur: BR, baslik: Yönetici parola politikası, oncelik: Orta, dogrulama: Test, us: [US-12], ac: [AC-12.3], uc: [UC-06]}
+  - {id: BR-12, tur: BR, baslik: Tahmini indeks boyutu, oncelik: Orta, dogrulama: Test, us: [US-05, US-06], ac: [AC-06.1, AC-06.2, AC-06.3], uc: [UC-02]}
+  - {id: BR-13, tur: BR, baslik: JSON içe aktarma kuralları, oncelik: Orta, dogrulama: Test, us: [US-10], ac: [AC-10.2, AC-10.3, AC-10.4], uc: [UC-04]}
