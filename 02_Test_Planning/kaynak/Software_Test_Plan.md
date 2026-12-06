@@ -153,7 +153,12 @@ Kapsam hedefi statement %80 ve branch %70'tir. Kapsam yalnızca `03_Application/
 Testler iki ilkeye göre tasarlanır:
 
 1. **Gereksinim tabanlı tasarım:** Her test case SRS'teki bir FR, NFR veya BR'den ve varsa bir kabul kriterinden türetilir. Sayısal sınırlar, mesajlar ve durum kodları SRS'teki metinle birebir karşılaştırılır.
-2. **Risk tabanlı önceliklendirme:** Risk_Analysis.xlsx'teki skora göre test önceliği verilir. P1 öncelikli riskler ilk test turunda, P2 öncelikliler ikinci turda, P3 öncelikliler zaman kalırsa test edilir. Kural motoru, durum makinesi, kod üretici ve saklama süresi P1'dir ve bunların birim testleri kodla birlikte yazılır.
+2. **Risk tabanlı önceliklendirme:** Her ürün riskinin test önceliği Risk_Analysis.xlsx'teki skordan şu kuralla verilir:
+    - Taban öncelik skordan gelir: 15 ve üstü P1, 8-14 arası P2, 8'in altı P3.
+    - Yanlış sonucu kullanıcıya hata vermeden üretebilen bir risk bir üst önceliğe çıkarılabilir. Bu durumda gerekçe risks.yaml'daki `oncelik_gerekcesi` alanına yazılır ve Excel'de görünür. Skor 12 olan R-06, R-07, R-10 ve R-12 bu yüzden P1'dir.
+    - Hiçbir risk taban önceliğin altına indirilmez. Proje risklerinin test önceliği yoktur, N/A yazılır.
+
+    Kuralı `tools/xlsx/risk_analysis.py` denetler, kurala uymayan risk listesinden Excel üretilmez. P1 öncelikli riskler ilk test turunda, P2 öncelikliler ikinci turda, P3 öncelikliler zaman kalırsa test edilir. Kural motoru, durum makinesi, kod üretici ve saklama süresi P1'dir ve bunların birim testleri kodla birlikte yazılır.
 
 ### 4.2 Test tasarım teknikleri
 
