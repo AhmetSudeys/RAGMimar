@@ -19,6 +19,8 @@ CIKTI = KOK / "02_Test_Planning" / "Risk_Analysis.xlsx"
 ALANLAR = ("id", "tur", "aciklama", "ilgili_gereksinimler", "olasilik", "etki",
            "onlem", "sorumlu", "test_onceligi")
 SEVIYE_RENK = {"Yüksek": "FFC7CE", "Orta": "FFEB9C", "Düşük": "C6EFCE"}
+TURLER = ("Ürün", "Proje")
+ONCELIKLER = ("P1", "P2", "P3")
 
 
 def seviye(skor):
@@ -30,8 +32,36 @@ def seviye(skor):
     return "Düşük"
 
 
+def taban_oncelik(skor):
+    """Skordan gelen taban test önceliği: 15 ve üstü P1, 8-14 P2, altı P3."""
+    if skor >= 15:
+        return "P1"
+    if skor >= 8:
+        return "P2"
+    return "P3"
+
+
+def oncelik_denetle(risk):
+    """Öncelik kuralını denetler: ürün riski tabandan en fazla bir üste çıkar, gerekçe şarttır; alta inmez."""
+    rid, oncelik = risk["id"], risk["test_onceligi"]
+    if risk["tur"] == "Proje":
+        if oncelik != "N/A":
+            raise ValueError(f"{rid}: proje riskinin test önceliği N/A olmalı")
+        return
+    if oncelik not in ONCELIKLER:
+        raise ValueError(f"{rid}: test önceliği P1, P2 veya P3 olmalı, {oncelik!r} verildi")
+    taban = taban_oncelik(risk["skor"])
+    fark = ONCELIKLER.index(taban) - ONCELIKLER.index(oncelik)
+    if fark < 0:
+        raise ValueError(f"{rid}: öncelik {oncelik}, skordan gelen {taban} önceliğinin altına indirilemez")
+    if fark > 1:
+        raise ValueError(f"{rid}: öncelik {taban} tabanından en fazla bir üste çıkarılabilir")
+    if fark == 1 and not risk.get("oncelik_gerekcesi"):
+        raise ValueError(f"{rid}: {taban} yerine {oncelik} verildiği için oncelik_gerekcesi zorunlu")
+
+
 def riskleri_oku(yol):
-    """YAML'daki riskleri okur, alanları ve 1-5 aralığını denetler, skoru ekler."""
+    """YAML'daki riskleri okur, alanları, değer kümelerini ve öncelik kuralını denetler, skoru ekler."""
     with open(yol, encoding="utf-8") as dosya:
         riskler = yaml.safe_load(dosya)["riskler"]
     gorulen = set()
@@ -46,23 +76,26 @@ def riskleri_oku(yol):
             deger = risk[alan]
             if not isinstance(deger, int) or not 1 <= deger <= 5:
                 raise ValueError(f"{risk['id']}: {alan} 1-5 arası tam sayı olmalı, {deger!r} verildi")
+        if risk["tur"] not in TURLER:
+            raise ValueError(f"{risk['id']}: tür Ürün veya Proje olmalı, {risk['tur']!r} verildi")
         risk["skor"] = risk["olasilik"] * risk["etki"]
         risk["seviye"] = seviye(risk["skor"])
+        oncelik_denetle(risk)
     # Skora göre azalan, eşitlikte ID'ye göre artan sıra; çıktı her çalıştırmada aynı olur.
     return sorted(riskler, key=lambda r: (-r["skor"], r["id"]))
 
 
 def risk_sayfasi(sayfa, riskler):
     basliklar = ["Risk ID", "Tür", "Açıklama", "İlgili gereksinimler", "Olasılık", "Etki",
-                 "Skor", "Seviye", "Önlem", "Sorumlu", "Test önceliği"]
+                 "Skor", "Seviye", "Önlem", "Sorumlu", "Test önceliği", "Öncelik gerekçesi"]
     satirlar = [
         [r["id"], r["tur"], r["aciklama"], ", ".join(r["ilgili_gereksinimler"]),
          r["olasilik"], r["etki"], r["skor"], r["seviye"], r["onlem"], r["sorumlu"],
-         r["test_onceligi"]]
+         r["test_onceligi"], r.get("oncelik_gerekcesi", "")]
         for r in riskler
     ]
     tablo_yaz(sayfa, basliklar, satirlar,
-              genislikler=[9, 9, 55, 22, 9, 7, 7, 9, 55, 20, 10])
+              genislikler=[9, 9, 55, 22, 9, 7, 7, 9, 55, 20, 10, 45])
     for satir in sayfa.iter_rows(min_row=2, min_col=8, max_col=8):
         hucre = satir[0]
         hucre.fill = PatternFill("solid", fgColor=SEVIYE_RENK[hucre.value])

@@ -2,6 +2,9 @@
 # Risk_Analysis.xlsx bu dosyadan tools/xlsx/risk_analysis.py ile üretilir. Excel elle değiştirilmez.
 # Skor = olasilik x etki. Seviye: 15 ve üstü Yüksek, 8-14 Orta, altı Düşük.
 # test_onceligi: P1 ilk test turunda, P2 ikinci turda, P3 zaman kalırsa. Proje risklerinde N/A.
+# Öncelik kuralı: taban öncelik skordan gelir; 15 ve üstü P1, 8-14 P2, altı P3.
+# Bir ürün riski, yanlış sonucu kullanıcıya hata vermeden üretebiliyorsa bir üst önceliğe çıkarılabilir.
+# Bu durumda oncelik_gerekcesi alanı zorunludur. Hiçbir risk taban önceliğin altına indirilmez.
 
 riskler:
   - id: R-01
@@ -63,6 +66,7 @@ riskler:
     onlem: Zaman testlerde dışarıdan verilir. 29 g 23 sa 59 dk ve 30 g 00 sa 00 dk sınırları ile Y-07 ve Y-08 kararları testle doğrulanır.
     sorumlu: Ahmet Sudeys Soylu
     test_onceligi: P1
+    oncelik_gerekcesi: Süre hesabındaki hata projeyi erken siler veya süresi dolan projeyi açık bırakır, kullanıcı hatayı fark etmez. Silinen veri geri gelmez.
 
   - id: R-07
     tur: Ürün
@@ -73,6 +77,7 @@ riskler:
     onlem: Y-14'teki sabit biçim tek bir yardımcı fonksiyonda uygulanır. Zincir entegrasyon testinde bayt bazında karşılaştırılır.
     sorumlu: Ahmet Sudeys Soylu
     test_onceligi: P1
+    oncelik_gerekcesi: Bayt farkı hata mesajı vermez, yalnızca karşılaştırmada görülür. AC-10.2 ve FR-22'deki bayt eşitliği şartı doğrudan bozulur.
 
   - id: R-08
     tur: Ürün
@@ -103,6 +108,7 @@ riskler:
     onlem: Deneme sayısı ve kilit süresi BVA ile, parola kuralı EP ve BVA ile test edilir. Y-13 kararı entegrasyon testinde doğrulanır.
     sorumlu: Ahmet Sudeys Soylu
     test_onceligi: P1
+    oncelik_gerekcesi: Kilitleme veya parola kuralındaki hata hiçbir hata vermeden yönetici hesabını kaba kuvvete açık bırakır, katalog yetkisiz değişebilir.
 
   - id: R-11
     tur: Ürün
@@ -123,6 +129,7 @@ riskler:
     onlem: BR-01 ve BR-03 karar tablosuyla bütün kombinasyonlar test edilir. BR-08 için eksik format listesinin mesajda yer aldığı kontrol edilir.
     sorumlu: Ahmet Sudeys Soylu
     test_onceligi: P1
+    oncelik_gerekcesi: Yanlış karar kuralı uyumsuz mimariyi GEÇERLİ gösterir ve kod üretimine izin verir. Ürünün ana amacı olan uyumsuzluk yakalama sessizce bozulur.
 
   - id: R-13
     tur: Ürün
@@ -172,7 +179,7 @@ riskler:
     etki: 4
     onlem: PostgreSQL verisi adlandırılmış Docker biriminde tutulur. docker compose restart öncesi ve sonrası kayıtlar entegrasyon testinde karşılaştırılır.
     sorumlu: Ahmet Sudeys Soylu
-    test_onceligi: P3
+    test_onceligi: P2
 
   - id: R-18
     tur: Ürün
@@ -182,7 +189,7 @@ riskler:
     etki: 3
     onlem: Arayüz metinleri kabul kriterlerindeki ifadelerle birebir yazılır. Kullanılabilirlik testinden önce ekip içi bir deneme turu yapılır.
     sorumlu: Hakan İslam Özdoğan
-    test_onceligi: P3
+    test_onceligi: P2
 
   - id: R-19
     tur: Proje
