@@ -2,13 +2,12 @@
 
 Komutlar:
   migrate       Veritabanı göçlerini en son sürüme uygular (Alembic upgrade head).
-  create-admin  Yönetici hesabı oluşturur; parola BR-11'e uymalı (FR-01). P11'de eklenecek.
+  create-admin  Yönetici hesabı oluşturur; parola BR-11'e uymalı (FR-01). Parola ekrana yazılmadan sorulur.
   seed          Başlangıç kataloğunu ve hazır şablonları yükler; --perf yük testi verisi ekler.
   cleanup       Saklama süresi dolan projeleri kalıcı olarak siler (BR-10, Y-20).
 """
 import argparse
 import sys
-from collections.abc import Callable
 from pathlib import Path
 
 BACKEND_KOKU = Path(__file__).resolve().parents[1]
@@ -47,12 +46,37 @@ def cleanup_komutu(_: argparse.Namespace) -> int:
     return 0
 
 
-def _henuz_yok(adim: str) -> Callable[[argparse.Namespace], int]:
-    def komut(args: argparse.Namespace) -> int:
-        print(f"'{args.komut}' komutu henüz uygulanmadı ({adim}).", file=sys.stderr)
-        return 2
+def create_admin_komutu(args: argparse.Namespace) -> int:
+    """Yönetici hesabı açar. Arayüzden kayıt yoktur (FR-01). Parola ekrana yazılmaz ve hiçbir yere loglanmaz."""
+    from getpass import getpass
 
-    return komut
+    from sqlalchemy import func, select
+
+    from app.db import get_sessionmaker
+    from app.models import Admin
+    from app.services.auth import hash_password, password_violations
+
+    email = (args.email or input("E-posta: ")).strip().lower()
+    if "@" not in email:
+        print("Geçerli bir e-posta girin.", file=sys.stderr)
+        return 2
+    parola = getpass("Parola: ")
+    ihlaller = password_violations(parola)
+    if ihlaller:
+        for ihlal in ihlaller:
+            print(ihlal["message"], file=sys.stderr)
+        return 2
+    if getpass("Parola tekrar: ") != parola:
+        print("Parolalar aynı değil.", file=sys.stderr)
+        return 2
+    with get_sessionmaker()() as oturum:
+        if oturum.scalar(select(Admin.id).where(func.lower(Admin.email) == email)):
+            print("Bu e-postayla bir yönetici zaten var.", file=sys.stderr)
+            return 2
+        oturum.add(Admin(email=email, password_hash=hash_password(parola)))
+        oturum.commit()
+    print(f"Yönetici oluşturuldu: {email}")
+    return 0
 
 
 def parser_olustur() -> argparse.ArgumentParser:
@@ -63,7 +87,7 @@ def parser_olustur() -> argparse.ArgumentParser:
 
     admin = alt.add_parser("create-admin", help="Yönetici hesabı oluşturur (FR-01, BR-11)")
     admin.add_argument("--email", help="Yönetici e-postası; verilmezse sorulur")
-    admin.set_defaults(calistir=_henuz_yok("P11"))
+    admin.set_defaults(calistir=create_admin_komutu)
 
     seed = alt.add_parser("seed", help="Başlangıç kataloğunu ve hazır şablonları yükler")
     seed.add_argument("--perf", action="store_true",
