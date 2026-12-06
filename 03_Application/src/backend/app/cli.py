@@ -3,7 +3,7 @@
 Komutlar:
   migrate       Veritabanı göçlerini en son sürüme uygular (Alembic upgrade head).
   create-admin  Yönetici hesabı oluşturur; parola BR-11'e uymalı (FR-01). P11'de eklenecek.
-  seed          Başlangıç kataloğunu ve hazır şablonları yükler; --perf yük testi verisi ekler. P06'da eklenecek.
+  seed          Başlangıç kataloğunu ve hazır şablonları yükler; --perf yük testi verisi ekler.
   cleanup       Saklama süresi dolan projeleri kalıcı olarak siler (BR-10, Y-20). P07'de eklenecek.
 """
 import argparse
@@ -20,6 +20,20 @@ def migrate(_: argparse.Namespace) -> int:
 
     command.upgrade(Config(str(BACKEND_KOKU / "alembic.ini")), "head")
     print("Göçler uygulandı.")
+    return 0
+
+
+def seed_komutu(args: argparse.Namespace) -> int:
+    from app.db import get_sessionmaker
+    from app.seed.yukle import bos_ise_yukle, seed
+
+    with get_sessionmaker()() as oturum:
+        sonuclar = bos_ise_yukle(oturum, args.perf) if args.bos_ise else seed(oturum, args.perf)
+    if sonuclar is None:
+        print("Katalog dolu, seed atlandı.")
+        return 0
+    for ad, sonuc in sonuclar.items():
+        print(f"{ad}: {sonuc.eklenen} eklendi, {sonuc.guncellenen} güncellendi")
     return 0
 
 
@@ -42,8 +56,10 @@ def parser_olustur() -> argparse.ArgumentParser:
     admin.set_defaults(calistir=_henuz_yok("P11"))
 
     seed = alt.add_parser("seed", help="Başlangıç kataloğunu ve hazır şablonları yükler")
-    seed.add_argument("--perf", action="store_true", help="NFR-01 için 100 bileşene tamamlayan sentetik kayıtlar")
-    seed.set_defaults(calistir=_henuz_yok("P06"))
+    seed.add_argument("--perf", action="store_true",
+                      help="NFR-01 için kataloğu 100 bileşene tamamlayan sentetik kayıtlar; yalnızca test ortamı için")
+    seed.add_argument("--bos-ise", action="store_true", help="Yalnızca katalog boşsa yükler, doluysa bir şey yapmaz")
+    seed.set_defaults(calistir=seed_komutu)
 
     alt.add_parser("cleanup", help="Saklama süresi dolan projeleri siler (BR-10, Y-20)").set_defaults(
         calistir=_henuz_yok("P07"))
