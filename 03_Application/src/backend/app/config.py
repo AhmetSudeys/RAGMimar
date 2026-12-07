@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     jwt_secret: str = Field(min_length=32, description="Yönetici JWT imza anahtarı (HS256)")
     cleanup_hour: int = Field(default=3, ge=0, le=23, description="Günlük temizlik görevinin saati (Y-20)")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    # CR-01: testlerde "sahte" verilir, gerçek sağlayıcıya hiç istek gitmez (GELISTIRME.md 15.3).
+    deneme_saglayici: Literal["gercek", "sahte"] = "gercek"
 
 
 @lru_cache
