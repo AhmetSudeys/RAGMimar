@@ -79,6 +79,7 @@ Backend içi:
     routers/           health, admin, projects, schema, catalog, presets, codegen
       deps.py          Proje belirteci bağımlılığı (FR-04, NFR-12)
       yanitlar.py      Proje, şema, bulgu ve katalog yanıtlarının JSON biçimi
+      deneme.py        CR-01 Deneme Alanı uç noktaları (v1.1)
     services/
       tokens.py        Proje belirteci (NFR-12)
       kunye.py         Künye doğrulaması (FR-05)
@@ -90,6 +91,7 @@ Backend içi:
       json_io.py       JSON dışa ve içe aktarma (FR-21, FR-22, BR-13)
       auth.py          JWT, bcrypt, kilitleme, parola kuralı (FR-01-FR-04, BR-09, BR-11)
       slug.py          Dosya adı slug'ı (FR-16)
+      deneme/          CR-01 Deneme Alanı (v1.1): oturumlar, uygunluk, saglayicilar, hat
     codegen/
       generator.py     Şemadan 8 dosyalık paket üretimi (FR-14)
       templates/       Jinja2 şablonları
@@ -201,6 +203,10 @@ Bütün 4xx ve 5xx yanıtları şu gövdeyi döndürür: `{"error_code": "...", 
 | 423 | ACCOUNT_LOCKED | Yönetici hesabı kilitli |
 | 500 | INTERNAL_ERROR | Beklenmeyen hata |
 | 503 | DB_UNAVAILABLE | Veritabanına erişilemiyor |
+| 409 | TRIAL_NOT_ALLOWED | CR-01: Deneme Alanı yalnızca GEÇERLİ veya KOD_ÜRETİLDİ projede açılır |
+| 409 | TRIAL_NOT_READY | CR-01: deneme oturumu HAZIR değil veya sağlayıcı anahtarı reddetti |
+| 502 | TRIAL_PROVIDER_ERROR | CR-01: sağlayıcıdan cevap alınamadı |
+| 503 | TRIAL_FULL | CR-01: aynı anda açık deneme oturumu sınırı (3) doldu |
 
 `details` her hata için `field` veya `node`, `rule` ve gerekiyorsa `allowed` alanlarını taşır.
 
@@ -342,6 +348,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 | Y-25 | Kritik bulgusu olmayan düğümün alternatifleri | FR-12 listesi yalnızca Kritik bulgusu olan düğüm için hesaplanır. Kritik yoksa uç nokta 200 döner, `has_critical` false ve liste boştur; "Uyumlu bileşen bulunamadı" mesajı yalnızca Kritik varken ve aday yokken verilir. Bilinmeyen düğüm 404 olur. |
 | Y-26 | Aynı içerikli şema kaydı | Gönderilen seçimler ve parametreler güncel sürümle birebir aynıysa yeni sürüm oluşturulmaz, durum ve son değişiklik zamanı değişmez. Böylece kod üretildikten sonra değişiklik yapılmadıkça durum KOD_ÜRETİLDİ kalır. |
 | Y-27 | Kodu üretilmemiş projede önizleme ve indirme | `GET files` 200 döner, `generated` false ve dosya listesi boştur. `GET files/{path}` ve `GET download` 409 GENERATION_BLOCKED döner. 404 seçilmedi, çünkü proje vardır ve arayüz her 404'ü "Proje bulunamadı" sayfasına çevirir. Üretilmiş projede olmayan bir dosya yolu 404 olur. |
+| Y-28 | Deneme Alanı'nda istenen anahtarlar | FR-26 "seçili bileşenlerin env_vars listelerinin birleşimi" diyor. Yerel N4 denemede bellek içi FAISS'e döndüğü ve N1, N2, N5 yerel olduğu için yalnızca N3, N6 ve N7'nin env_vars değişkenleri istenir. |
 
 ## 10. Test kuralları
 
@@ -452,6 +459,13 @@ Bu metinler Change_Request belgesine "SRS'e önerilen ek" olarak yazılır ve i�
   - `GET /api/p/{belirteç}/deneme/{oturum}`: durum ve ilerleme.
   - `POST /api/p/{belirteç}/deneme/{oturum}/soru`: soru; cevap ve kaynaklar.
   - `DELETE /api/p/{belirteç}/deneme/{oturum}`: oturumu kapatır ve her şeyi siler.
+- Sözleşme ayrıntıları (P20a'da uygulandı, arayüz bunlara uyar):
+  - `GET /api/p/{belirteç}/deneme/uygunluk` yanıtı: `{"uygun": bool, "nedenler": [metin], "bilgiler": [metin], "gerekli_anahtarlar": ["OPENAI_API_KEY", ...]}`. Yerel N4'te `bilgiler` içinde "Deneme sırasında bellek içi FAISS kullanılacak." bulunur; yerel model içeren şemada ilk neden aşağıdaki "Bu şema yerel model içerdiği için..." metnidir.
+  - `POST /api/p/{belirteç}/deneme`: multipart; `dosyalar` alanı 1-5 dosya, `anahtarlar` alanı JSON metni olarak ad -> değer nesnesi, örneğin `{"OPENAI_API_KEY": "..."}`. Yanıt 202: `{"oturum", "durum", "adim", "hata", "bilgiler", "parca_sayisi"}`.
+  - `GET /api/p/{belirteç}/deneme/{oturum}`: aynı alanlar. `durum`: HAZIRLANIYOR, HAZIR, HATA. `adim`: "dosyalar okunuyor", "parçalanıyor", "vektöre çevriliyor", "hazır". HATA'da `hata` gösterilecek mesajdır.
+  - `POST /api/p/{belirteç}/deneme/{oturum}/soru`: gövde `{"soru": "..."}`; yanıt `{"cevap": metin, "kaynaklar": [{"dosya": ad, "alinti": en fazla 300 karakter}]}`.
+  - `DELETE /api/p/{belirteç}/deneme/{oturum}`: 204. Bilinmeyen, kapanmış veya süresi dolmuş oturum her uç noktada 404 ve "Oturum sona erdi, yeniden kurun".
+  - Hata kodları bölüm 6.4'te: 409 TRIAL_NOT_ALLOWED, 409 TRIAL_NOT_READY, 422 VALIDATION_ERROR (BR-14, FR-25, FR-26 ayrıntılarıyla), 502 TRIAL_PROVIDER_ERROR, 503 TRIAL_FULL.
 - Oturum kimliği proje belirtecinden ayrı, `secrets.token_urlsafe(32)` ile üretilir.
 - Oturumlar api sürecinin belleğinde tutulur. Bu yüzden api tek Uvicorn işçisiyle çalışır. Dosyalar diske yazılmaz, bellekte işlenir. Geçici dosya şartsa tmpfs üzerinde açılır ve hemen silinir.
 - Anahtarlar hiçbir log satırına girmez. İstek gövdesi loglanmaz. Hata mesajları anahtarı içermez.
