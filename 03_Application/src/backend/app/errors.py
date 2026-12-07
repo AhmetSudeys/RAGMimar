@@ -14,6 +14,8 @@ from sqlalchemy.exc import InterfaceError, OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 log = logging.getLogger("ragmimar.errors")
+# Sunucu kapanıyor veya bağlantı kabul etmiyor: bunlar da "veritabanına ulaşılamıyor" sayılır.
+BAGLANTI_KODLARI = frozenset({"57P01", "57P02", "57P03"})
 
 # GELISTIRME.md bölüm 6.4'teki hata kodları.
 UNAUTHORIZED = "UNAUTHORIZED"
@@ -95,7 +97,19 @@ async def _http_hatasi(_: Request, hata: StarletteHTTPException) -> JSONResponse
     return hata_yaniti(hata.status_code, kod, mesaj, headers=getattr(hata, "headers", None))
 
 
-async def _veritabani_hatasi(_: Request, hata: Exception) -> JSONResponse:
+def _baglanti_hatasi_mi(hata: Exception) -> bool:
+    """Yalnızca veritabanına ulaşılamadığında True. psycopg sunucudan gelen işlem hatalarını (kilitlenme, sorgu
+    zaman aşımı gibi) OperationalError'ın alt sınıflarıyla bildirir; bunlar 503 değil, beklenmeyen hatadır (N-11)."""
+    if isinstance(hata, InterfaceError) or getattr(hata, "connection_invalidated", False):
+        return True
+    # İstemci tarafındaki bağlantı hatalarının SQLSTATE kodu yoktur; 08 sınıfı bağlantı, 57P0x sunucu kapanması.
+    sqlstate = getattr(getattr(hata, "orig", None), "sqlstate", None)
+    return sqlstate is None or sqlstate.startswith("08") or sqlstate in BAGLANTI_KODLARI
+
+
+async def _veritabani_hatasi(istek: Request, hata: Exception) -> JSONResponse:
+    if not _baglanti_hatasi_mi(hata):
+        return await _beklenmeyen_hata(istek, hata)
     # Ayrıntı (bağlantı adresi, SQL) yalnızca loga yazılır, gövdeye konmaz.
     log.error("Veritabanına erişilemiyor: %s", type(hata).__name__)
     return hata_yaniti(503, DB_UNAVAILABLE, "Veritabanına şu anda erişilemiyor. Lütfen daha sonra tekrar deneyin.")
