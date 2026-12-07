@@ -146,6 +146,17 @@ def test_bozuk_json_reddi(istemci):
     assert "N3" in {d.get("node") for d in bilinmeyen.json()["details"]}
 
 
+@pytest.mark.tc("TC-ST-09")
+def test_nginx_siniri_ustu_standart_govde(istemci):
+    # BUG-07: 12 MiB üstünü nginx keser; yanıt yine NFR-08'deki standart JSON gövdesi olmalı.
+    yanit = istemci.post("/api/projects/import",
+                         files={"file": ("buyuk.json", b" " * 13_631_488, "application/json")})
+    assert yanit.status_code == 413
+    assert yanit.headers["content-type"].startswith("application/json")
+    govde = yanit.json()
+    assert govde["error_code"] == "FILE_TOO_LARGE" and govde["message"] and isinstance(govde["details"], list)
+
+
 @pytest.mark.tc("TC-ST-10")
 def test_yonetici_bilesen_ekleme(istemci):
     giris = istemci.post("/api/admin/login", json={"email": ortam("RAGMIMAR_YONETICI_EPOSTA"),
