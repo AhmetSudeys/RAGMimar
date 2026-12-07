@@ -94,6 +94,10 @@ def _pip_secenegi(requirements: str) -> str:
     return _TORCH_CPU_KAYNAGI if adlar & set(_TORCH_PAKETLERI) else ""
 
 
+# İlk çalıştırmada HuggingFace'ten indirilen yerel modeller; README'de kurulum notu verilir.
+_HF_SINIFLARI = ("HuggingFaceEmbeddings", "HuggingFaceCrossEncoder")
+
+
 def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Mapping[str, int]) -> dict[str, Any]:
     """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
@@ -107,6 +111,8 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
         "indeksleme": [ad for ad in dolu if ad in ("N1", "N2", "N3", "N4")],
         "sorgu": ["Soru"] + [ad for ad in dolu if ad in ("N3", "N4", "N5", "N6", "N7")],
         "requirements": requirements, "pip_secenegi": _pip_secenegi(requirements),
+        "ollama_modeli": dugumler["N7"]["model"] if dugumler["N7"]["sinif"] == "ChatOllama" else None,
+        "hf_modelleri": [(ad, dugumler[ad]["model"]) for ad in dolu if dugumler[ad]["sinif"] in _HF_SINIFLARI],
     }
 
 
