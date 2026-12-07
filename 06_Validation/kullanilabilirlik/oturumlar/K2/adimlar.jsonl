@@ -1,0 +1,27 @@
+{"zaman": "2026-12-07T22:05:29", "gorev": "G1", "eylem": "Ana sayfayi acti", "gordum": "Baslik, Yeni Proje / JSON Ice Aktar / Proje Baglantisiyla Devam Et dugmeleri, 7 asamali sema"}
+{"zaman": "2026-12-07T22:05:29", "gorev": "G1", "eylem": "Hero alanindaki Yeni Proje dugmesine tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:05:51", "gorev": "G1", "eylem": "Yeni Proje formunu gordu", "gordum": "Proje adi, Aciklama (en az 50), Icerik dili Turkce varsayilan, format kutulari, dokuman/sayfa sayisi, gizlilik dusuk varsayilan; sagda 'Kunye neyi etkiler?' paneli"}
+{"zaman": "2026-12-07T22:05:51", "gorev": "G1", "eylem": "Proje adi ve aciklamayi yazdi", "gordum": "Sayac guncellendi"}
+{"zaman": "2026-12-07T22:05:57", "gorev": "G1", "eylem": "pdf ve docx isaretledi, 5000 ve 20 girdi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:02", "gorev": "G1", "eylem": "Gizlilik seviyesini yuksek secti", "gordum": "Turkce zaten varsayilan"}
+{"zaman": "2026-12-07T22:06:03", "gorev": "G1", "eylem": "Projeyi Olustur'a tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:09", "gorev": "G1", "eylem": "Proje baglantisi penceresini gordu", "gordum": "Baglanti alani, Kopyala, 'Son degisiklikten 30 gun sonra silinir', Sema editorune gec"}
+{"zaman": "2026-12-07T22:06:10", "gorev": "G1", "eylem": "Kopyala'ya tikladi", "gordum": "Pano: http://localhost:8080/p/cH3f0S..."}
+{"zaman": "2026-12-07T22:06:15", "gorev": "G1", "eylem": "Sema editorune gec'e tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:24", "gorev": "G1", "eylem": "Sema editorunu gordu", "gordum": "Durum TASLAK, sagda Hazir sablonlar: Turkce-Tamamen Yerel, Ingilizce-Bulut API, Minimum"}
+{"zaman": "2026-12-07T22:06:25", "gorev": "G1", "eylem": "Turkce - Tamamen Yerel icin Uygula'ya tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:31", "gorev": "G1", "eylem": "Gorev bitti", "gordum": "Durum GECERLI, sema surumu 2, bildirim: sablon uygulandi; pano dolu"}
+{"zaman": "2026-12-07T22:06:38", "gorev": "G2", "eylem": "N3 Embedding Modeli dugumune tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:43", "gorev": "G2", "eylem": "Sag panelde N3 katalog listesini gordu", "gordum": "Secili multilingual-e5-large; Cohere embed-english-v3.0 api, 1024 boyut, en"}
+{"zaman": "2026-12-07T22:06:44", "gorev": "G2", "eylem": "Cohere embed-english-v3.0 satirina tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:06:51", "gorev": "G2", "eylem": "Tiklama secim yapmadi, ayrinti acildi", "gordum": "Model, boyut, diller, pip paketi gorundu; secim icin dugme aramak uzere asagi kaydirdi"}
+{"zaman": "2026-12-07T22:06:57", "gorev": "G2", "eylem": "'Bu bileseni sec' dugmesine tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:07:03", "gorev": "G2", "eylem": "Kritik bulguyu gordu", "gordum": "Durum GECERSIZ; uyari kutusunda BR-01 dil ve BR-03 gizlilik; N3 rozeti Kritik; panelde 'Uyumlu alternatifler' dugmesi"}
+{"zaman": "2026-12-07T22:07:04", "gorev": "G2", "eylem": "Uyumlu alternatifler'e tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:07:10", "gorev": "G2", "eylem": "Alternatif listesini gordu", "gordum": "BGE-M3 ve multilingual-e5-large, her birinde 'Hemen uygula'"}
+{"zaman": "2026-12-07T22:07:11", "gorev": "G2", "eylem": "BGE-M3 icin Hemen uygula'ya tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:07:17", "gorev": "G2", "eylem": "Gorev bitti", "gordum": "Durum GECERLI, surum 4, N3 BGE-M3 Uygun"}
+{"zaman": "2026-12-07T22:07:23", "gorev": "G3", "eylem": "Ust sagdaki Kod Uret dugmesine tikladi", "gordum": ""}
+{"zaman": "2026-12-07T22:07:30", "gorev": "G3", "eylem": "Kod onizleme sayfasini gordu", "gordum": "8 dosya listesi, README onizlemesi, mermaid diyagram, ZIP Indir dugmesi"}
+{"zaman": "2026-12-07T22:07:30", "gorev": "G3", "eylem": "ZIP Indir'e tikladi", "gordum": "Indirilen dosya: hukuk-asistani_v4.zip"}
+{"zaman": "2026-12-07T22:07:38", "gorev": "G3", "eylem": "Gorev bitti", "gordum": "Bildirim: ZIP dosyasi indirildi; hukuk-asistani_v4.zip kaydedildi"}

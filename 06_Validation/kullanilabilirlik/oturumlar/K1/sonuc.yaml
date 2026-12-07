@@ -1,0 +1,25 @@
+katilimci: K1
+tarih: "2026-12-07"
+deneyim: az
+gorevler:
+  - gorev: G1
+    sure_sn: 145
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: true
+    yorum: "Form ve şablon seçimi rahat geçti. Bağlantı açılır pencerede kopyalandı; görev sonunda editörde bağlantıyı tekrar kopyalayacak bir düğme bulunamadı. Sürenin yaklaşık 45 saniyesi otomasyon aksaklığından (alan bulunamadı, Türkçe karakter bozulması) kaynaklandı."
+  - gorev: G2
+    sure_sn: 53
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: "Kritik uyarısı ve Uyumlu alternatifler düğmesi açıktı. İki alternatif arasındaki fark anlaşılmadı, şablonun ilk seçtiği model geri seçildi. BR-01, api, yerel gibi ifadeler yabancı geldi."
+  - gorev: G3
+    sure_sn: 13
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: "Kod Üret ve ZIP İndir düğmeleri doğrudan bulundu. İndirilen dosyayla ne yapılacağı ve Docker, LangChain gibi terimler anlaşılmadı."

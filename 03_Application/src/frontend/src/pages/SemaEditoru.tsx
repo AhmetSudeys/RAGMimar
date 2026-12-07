@@ -125,6 +125,16 @@ export function SemaEditoru() {
     void semaGuncelle(() => istek<SemaDurumu>(`${yol}/schema`, { method: 'PUT', body: { nodes, params } }), basariMesaji)
   }
 
+  /** Proje bağlantısı editörün adresidir; oluşturma penceresi kapandıktan sonra da kopyalanabilir. */
+  async function baglantiyiKopyala() {
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/p/${token}`)
+      bildir('Proje bağlantısı panoya kopyalandı.')
+    } catch {
+      bildir('Bağlantı kopyalanamadı; adres çubuğundaki adresi kullanabilirsiniz.')
+    }
+  }
+
   /** Düğüm seçilince bileşen paneli sağ sütunun en üstünde açılır ve sütun başa kaydırılır. */
   function dugumSec(id: DugumId) {
     setSecili(id)
@@ -233,6 +243,9 @@ export function SemaEditoru() {
             <span>
               Kalan saklama süresi: <span className="mono">{sema.remaining_days}</span> gün
             </span>
+            <button type="button" className="dugme-metin" onClick={() => void baglantiyiKopyala()}>
+              Proje bağlantısını kopyala
+            </button>
             {mesgul && (
               <span className="durum-satiri" role="status">
                 İşlem sürüyor...

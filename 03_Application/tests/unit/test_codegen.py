@@ -120,6 +120,17 @@ def test_readme_karma_yukleyici_gercek_siniflari_gosterir():
     assert "langchain_community.document_loaders.PyPDFLoader" in tek
 
 
+@pytest.mark.tc("TC-UT-68")
+def test_readme_yerel_model_kurulumunu_anlatir():
+    # Kullanılabilirlik oturumu K3: Ollama seçiliyken README modelin nasıl kurulacağını anlatmalı.
+    readme = uret(YEREL)["README.md"]
+    assert "## Yerel modeller" in readme
+    assert "ollama pull qwen2.5:7b-instruct" in readme
+    assert "host.docker.internal" in readme
+    assert "multilingual-e5-large" in readme.split("## Yerel modeller")[1]
+    assert "## Yerel modeller" not in uret(MINIMUM)["README.md"]
+
+
 @pytest.mark.tc("TC-UT-99")
 def test_torch_cpu_kaynagindan_kurulur():
     # BUG-05: sentence-transformers torch'u çeker; CUDA paketleri yerine CPU tekerlekleri kurulmalı.

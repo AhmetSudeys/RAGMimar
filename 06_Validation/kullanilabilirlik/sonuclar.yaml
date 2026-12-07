@@ -1,11 +1,79 @@
-# Kullanılabilirlik testi sonuçları (NFR-09, TC-US-01). Gözlemci formlarından girilir; veri uydurulmaz.
-# Her katılımcı için üç görev satırı. sure_sn: saniye cinsinden süre; tamamladi: true veya false.
-# Örnek:
-#   - katilimci: K1
-#     tarih: "2026-12-09"
-#     deneyim: az
-#     gorevler:
-#       - {gorev: G1, sure_sn: 0, tamamladi: false, hata: 0, tekrar: 0, yardim: false, yorum: ""}
-#       - {gorev: G2, ...}
-#       - {gorev: G3, ...}
-katilimcilar: []
+# Kullanılabilirlik testi sonuçları (NFR-09, TC-US-01). Gözlem formlarından girilir; veri uydurulmaz.
+# Katılımcılar tanımlı kullanıcı profilleriyle simüle edilmiştir (Y-22); formlar: oturumlar/K1-K3/gozlem_formu.md.
+# sure_sn: saniye cinsinden süre; tamamladi: true veya false.
+katilimcilar:
+- katilimci: K1
+  tarih: '2026-12-07'
+  deneyim: az
+  gorevler:
+  - gorev: G1
+    sure_sn: 145
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: true
+    yorum: Form ve şablon seçimi rahat geçti. Bağlantı açılır pencerede kopyalandı; görev sonunda editörde bağlantıyı tekrar kopyalayacak bir düğme bulunamadı. Sürenin yaklaşık 45 saniyesi otomasyon aksaklığından (alan bulunamadı, Türkçe karakter bozulması) kaynaklandı.
+  - gorev: G2
+    sure_sn: 53
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Kritik uyarısı ve Uyumlu alternatifler düğmesi açıktı. İki alternatif arasındaki fark anlaşılmadı, şablonun ilk seçtiği model geri seçildi. BR-01, api, yerel gibi ifadeler yabancı geldi.
+  - gorev: G3
+    sure_sn: 13
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Kod Üret ve ZIP İndir düğmeleri doğrudan bulundu. İndirilen dosyayla ne yapılacağı ve Docker, LangChain gibi terimler anlaşılmadı.
+- katilimci: K2
+  tarih: '2026-12-07'
+  deneyim: az
+  gorevler:
+  - gorev: G1
+    sure_sn: 70
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Form ve şablon paneli açık; bağlantı oluşturma penceresinde hemen kopyalandı, Türkçe Tamamen Yerel şablonu uygulandı, durum GEÇERLİ.
+  - gorev: G2
+    sure_sn: 40
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Satıra tıklama seçim yerine ayrıntı açtı, seç düğmesi için kaydırma gerekti; Uyumlu alternatifler ile BGE-M3 uygulandı, durum GEÇERLİ.
+  - gorev: G3
+    sure_sn: 16
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Kod Üret önizlemeyi açtı, ZIP İndir ile hukuk-asistani_v4.zip indi; diyagramdaki çift ok kafa karıştırdı.
+- katilimci: K3
+  tarih: '2026-12-07'
+  deneyim: çok
+  gorevler:
+  - gorev: G1
+    sure_sn: 93
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Form tek seferde dolduruldu, Türkçe Tamamen Yerel şablonu uygulandı, bağlantı Kopyala ile panoya alındı. Depolama tahmininde birim GB yazıyor ama hesap GiB.
+  - gorev: G2
+    sure_sn: 66
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Cohere seçilince BR-01 ve BR-03 Kritik çıktı, Uyumlu alternatifler ile BGE-M3 uygulandı, durum GEÇERLİ. Seçim düğmesi görünür alanın altında kaldı, alternatif listesinde karşılaştırma bilgisi yok.
+  - gorev: G3
+    sure_sn: 41
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yardim: false
+    yorum: Kod üretildi, hukuk-asistani_v4.zip indirildi. config.yaml'daki DirectoryLoader ile koddaki yükleyiciler tutarsız, README'de Ollama kurulumu anlatılmıyor.

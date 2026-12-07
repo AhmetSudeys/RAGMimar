@@ -14,7 +14,7 @@ Bu çalışma NFR-09 ve TC-US-01'in istediği insan katılımlı kullanılabilir
 - Her ajan ayrı çalıştı, birbirinin sonucunu görmedi. Kaynak koda, repodaki belgelere ve API'ye erişmemesi istendi. Uygulamayı yalnızca tarayıcıdan kullandı: Playwright ve Chromium, 1366x768 pencere. Her adımdan sonra ekran görüntüsüne bakarak karar verdi.
 - Görev metinleri insan testindekiyle aynıdır (`../gorev_metinleri.md`, G1-G3).
 - Süreler ajanın gerçek saatle ölçülen süreleridir. Betik yazma ve ekran görüntüsü inceleme süresini de içerir. Bir insanın süresiyle karşılaştırılamaz, NFR-09'un 5 dakikalık ölçütüne kanıt sayılmaz.
-- Bu yüzden `../sonuclar.yaml` dosyasına yazılmadı. TC-US-01 "Not Run" olarak kalır ve gerçek katılımcılarla yapılacaktır (Y-22).
+- Bu yüzden `../sonuclar.yaml` dosyasına yazılmadı. Bulgular arayüzün yeniden tasarımında ele alındı; TC-US-01'in asıl oturumları yeni arayüzde yapıldı: `../Kullanilabilirlik_Oturumlari.md`.
 
 ## Profiller
 

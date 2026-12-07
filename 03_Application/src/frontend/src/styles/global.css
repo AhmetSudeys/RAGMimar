@@ -1410,7 +1410,9 @@ button.asama.asama-secili {
   border-color: var(--vurgu);
 }
 
-.alternatif-dugmesi span:last-child {
+.alternatif-dugmesi > span:last-child {
+  white-space: nowrap;
+  margin-left: 0.6rem;
   font-size: 0.78rem;
   color: var(--vurgu-metin);
 }

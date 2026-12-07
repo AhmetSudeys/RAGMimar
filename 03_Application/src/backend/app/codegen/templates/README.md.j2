@@ -50,6 +50,28 @@ docker run --rm --env-file .env -v "$(pwd)/data:/app/data" -v "$(pwd)/belgeler:/
 docker run --rm --env-file .env -v "$(pwd)/data:/app/data" rag-projesi python -m rag.query "Sorunuz burada"
 ```
 
+{% if ollama_modeli or hf_modelleri %}
+## Yerel modeller
+
+{% if ollama_modeli %}
+Üretici model Ollama ile bilgisayarınızda çalışır. Ollama'yı kurun (https://ollama.com) ve modeli indirin:
+
+```bash
+ollama pull {{ ollama_modeli }}
+```
+
+`.env` dosyasındaki `OLLAMA_BASE_URL` Ollama'nın adresidir, varsayılanı `http://localhost:11434`. Docker ile çalıştırırken kapsayıcının içinden bilgisayarınızdaki Ollama'ya `http://host.docker.internal:11434` adresiyle ulaşılır; Linux'ta `docker run` komutlarına `--add-host=host.docker.internal:host-gateway` ekleyin.
+
+{% endif %}
+{% if hf_modelleri %}
+Şu modeller ilk çalıştırmada HuggingFace'ten indirilip önbelleğe alınır; bu adım için internet bağlantısı gerekir:
+
+{% for ad, model in hf_modelleri %}
+- {{ ad }}: `{{ model }}`
+{% endfor %}
+
+{% endif %}
+{% endif %}
 ## Ortam değişkenleri
 
 {% for v in env_vars %}

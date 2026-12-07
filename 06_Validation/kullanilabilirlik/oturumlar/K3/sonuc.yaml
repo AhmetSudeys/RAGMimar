@@ -1,0 +1,7 @@
+katilimci: K3
+tarih: "2026-12-07"
+deneyim: çok
+gorevler:
+  - {gorev: G1, sure_sn: 93, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Form tek seferde dolduruldu, Türkçe Tamamen Yerel şablonu uygulandı, bağlantı Kopyala ile panoya alındı. Depolama tahmininde birim GB yazıyor ama hesap GiB."}
+  - {gorev: G2, sure_sn: 66, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Cohere seçilince BR-01 ve BR-03 Kritik çıktı, Uyumlu alternatifler ile BGE-M3 uygulandı, durum GEÇERLİ. Seçim düğmesi görünür alanın altında kaldı, alternatif listesinde karşılaştırma bilgisi yok."}
+  - {gorev: G3, sure_sn: 41, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Kod üretildi, hukuk-asistani_v4.zip indirildi. config.yaml'daki DirectoryLoader ile koddaki yükleyiciler tutarsız, README'de Ollama kurulumu anlatılmıyor."}

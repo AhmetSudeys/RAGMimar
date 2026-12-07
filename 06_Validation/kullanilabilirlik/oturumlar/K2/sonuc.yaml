@@ -1,0 +1,7 @@
+katilimci: K2
+tarih: "2026-12-07"
+deneyim: az
+gorevler:
+  - {gorev: G1, sure_sn: 70, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Form ve şablon paneli açık; bağlantı oluşturma penceresinde hemen kopyalandı, Türkçe Tamamen Yerel şablonu uygulandı, durum GEÇERLİ."}
+  - {gorev: G2, sure_sn: 40, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Satıra tıklama seçim yerine ayrıntı açtı, seç düğmesi için kaydırma gerekti; Uyumlu alternatifler ile BGE-M3 uygulandı, durum GEÇERLİ."}
+  - {gorev: G3, sure_sn: 16, tamamladi: true, hata: 0, tekrar: 0, yardim: false, yorum: "Kod Üret önizlemeyi açtı, ZIP İndir ile hukuk-asistani_v4.zip indi; diyagramdaki çift ok kafa karıştırdı."}

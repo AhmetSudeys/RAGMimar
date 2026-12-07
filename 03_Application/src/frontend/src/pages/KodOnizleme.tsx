@@ -140,6 +140,13 @@ export function KodOnizleme() {
         </p>
       )}
       {kod && !kod.generated && !mesgul && !hata && <p className="soluk">Bu proje için henüz kod üretilmedi.</p>}
+      {kod?.generated && kod.current && (
+        <p className="bilgi-kutusu" style={{ marginTop: '1rem' }}>
+          Sonraki adım: ZIP'i bir klasöre açın ve README'deki adımları izleyin. Kısaca: <code>.env.example</code>
+          dosyasını <code>.env</code> olarak kopyalayıp anahtarları girin, <code>docker build</code> ile imajı oluşturun,
+          önce dokümanları indeksleyin, sonra soru sorun.
+        </p>
+      )}
       {kod?.generated && (
         <div className="kod-govde">
           <nav className="panel dosya-agaci" aria-label="Dosyalar">
