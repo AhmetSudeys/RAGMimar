@@ -1,0 +1,9 @@
+Tarih: 2026-12-07T09:40:44Z
+Commit: 8235452
+Kullanıcı: 20, süre: 5m, düşünme süresi: 1 sn
+aarch64
+2
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       3.2Gi       616Mi       112Mi       7.2Gi       7.5Gi
+Swap:          4.0Gi       689Mi       3.3Gi
+uptime:  09:40:44 up 47 days, 20:41,  0 users,  load average: 0.88, 0.61, 0.34

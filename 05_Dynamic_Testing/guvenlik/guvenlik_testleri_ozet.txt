@@ -1,0 +1,4 @@
+Tarih: 2026-12-07, dal test/performans-guvenlik, commit 75bf128, yerel test veritabanı (PostgreSQL 16)
+Komut: pytest -m security
+8 passed, 334 deselected, 1 warning in 34.86s
+TC-SEC-05: BASE_URL=sunucu tünel adresi ile tests/system/ui/test_ui.py::test_xss_calismaz, 1 passed (yönetici bilgisi tanımlı olmadığı için katalog bölümü çalışmadı)
