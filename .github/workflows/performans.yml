@@ -1,0 +1,66 @@
+name: performans
+
+# NFR-01 ve NFR-02 yük testi (TC-PT-01, TC-PT-02), elle tetiklenir.
+# Kodu deploy ile aynı yoldan sunucuya gönderir, tools/perf_calistir.sh'i sunucuda çalıştırır (ayrı ragmimar_perf
+# yığını, canlı veritabanına dokunmaz) ve 05_Dynamic_Testing/performans/ altındaki sonuçları artifact olarak yükler.
+# Secret'lar deploy ile aynıdır: SUNUCU_SSH_ANAHTARI, SUNUCU_ADRESI.
+on:
+  workflow_dispatch:
+    inputs:
+      sure:
+        description: "Ölçüm süresi (örnek 1m deneme, 5m asıl ölçüm)"
+        required: true
+        default: "5m"
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  olcum:
+    name: Sunucuda yük testi
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: SSH anahtarını hazırla
+        env:
+          ANAHTAR: ${{ secrets.SUNUCU_SSH_ANAHTARI }}
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$ANAHTAR" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${ADRES#*@}" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Ölçüm betiklerini gönder
+        env:
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+        run: |
+          tar czf - --exclude=node_modules --exclude=.env --exclude=test-results \
+              03_Application tools/perf_calistir.sh tools/perf_hazirla.py \
+            | ssh -i ~/.ssh/id_deploy "$ADRES" 'mkdir -p ~/ragmimar_perf_kaynak && cd ~/ragmimar_perf_kaynak \
+                && rm -rf 03_Application tools 05_Dynamic_Testing && tar xzf -'
+      - name: Yük testini çalıştır
+        env:
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+          SURE: ${{ inputs.sure }}
+        run: |
+          ssh -i ~/.ssh/id_deploy "$ADRES" \
+            "cd ~/ragmimar_perf_kaynak && COMMIT=${GITHUB_SHA::7} sh tools/perf_calistir.sh '$SURE'"
+      - name: Sonuçları al
+        if: always()
+        env:
+          ADRES: ${{ secrets.SUNUCU_ADRESI }}
+        run: |
+          mkdir -p sonuclar
+          ssh -i ~/.ssh/id_deploy "$ADRES" 'cd ~/ragmimar_perf_kaynak && tar czf - 05_Dynamic_Testing 2>/dev/null' \
+            | tar xzf - -C sonuclar || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performans-sonuclari
+          path: sonuclar/
+          if-no-files-found: warn

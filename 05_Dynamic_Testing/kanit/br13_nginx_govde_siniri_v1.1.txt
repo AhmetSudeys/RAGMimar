@@ -1,6 +1,6 @@
-BR-13 ve nginx client_max_body_size 12m regresyon kontrolü
-Tarih: 2026-12-07T18:01Z, commit d767802 (BUG-07 ve BUG-08 düzeltmeleri dahil), adres http://localhost:8080 (nginx üzerinden)
-Beklenen: 1 MiB (1048576 bayt) uygulamaya ulaşır (geçersiz şema: 422); 1 MiB üstü uygulamanın 413 FILE_TOO_LARGE gövdesi; 12m üstü nginx yine 413 ve standart JSON gövde (BUG-07).
+BR-13 ve nginx client_max_body_size 12m kontrolü
+Tarih: 2026-12-07T19:41Z, commit bbd6d34 (v1.1), adres http://localhost:8080 (nginx üzerinden)
+Beklenen: 1 MiB (1048576 bayt) uygulamaya ulaşır (geçersiz şema: 422); 1 MiB üstü uygulamanın 413 FILE_TOO_LARGE gövdesi; 12m üstü nginx 413 ve standart JSON gövde (BUG-07).
 İlk çalıştırmada (commit 7e4374b) 13631488 baytlık istek text/html gövdeli 413 döndü ve BUG-07 açıldı.
 
 1048576 bayt -> HTTP 422, application/json, {"error_code":"VALIDATION_ERROR","message":"Dosya geçerli bir RAGMimar şeması değil","details":[{"field":"file","rule":"BR-13","message":"Dosya geçerl
