@@ -1,0 +1,24 @@
+katilimci: A2
+tur: yapay_zeka_ajan
+profil: "Bilgisayar mühendisliği 3. sınıf öğrencisi; web ve Python biliyor, RAG terimlerini tam bilmiyor, hızlı ilerliyor"
+tarih: "2026-12-07"
+uygulama: "http://localhost:8080, yerel, main eccc4ee"
+gorevler:
+  - gorev: G1
+    sure_sn: 108
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Proje oluşturuldu, Türkçe - Tamamen Yerel şablonu uygulandı, durum GEÇERLİ. Bağlantı proje bağlantısı penceresinde Kopyala ile panoya alındı, pano doğrulandı. Editörde bağlantıyı yeniden kopyalayacak düğme yok."
+  - gorev: G2
+    sure_sn: 81
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Liste satırına tıklamak seçmedi, Bu bileşeni seç düğmesi ekranın altındaydı. Cohere iki Kritik (BR-01, BR-03) üretti. Uyumlu alternatiflerden BGE-M3 tek tıkla uygulandı, Kritik kalmadı, durum GEÇERLİ. Alternatif listesi ilk anda görünür değildi."
+  - gorev: G3
+    sure_sn: 25
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Kod Üret önizleme sayfasını açtı, 8 dosya listelendi. ZIP İndir ile hukuk-asistani_v4.zip (5136 bayt) indirildi ve A2 klasörüne kaydedildi."
