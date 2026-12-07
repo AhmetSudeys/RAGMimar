@@ -131,6 +131,18 @@ def test_readme_yerel_model_kurulumunu_anlatir():
     assert "## Yerel modeller" not in uret(MINIMUM)["README.md"]
 
 
+@pytest.mark.tc("TC-UT-68")
+def test_readme_kurulumu_adim_adim_anlatir():
+    # Kurulum Docker ile 7 numaralı adımda anlatılır; şemanın istediği anahtarlar 3. adımda listelenir.
+    readme = uret(MINIMUM)["README.md"]
+    for no in range(1, 8):
+        assert f"**{no}. " in readme
+    adim3 = readme.split("**3. ")[1].split("**4. ")[0]
+    assert "- `OPENAI_API_KEY`" in adim3
+    assert '"${PWD}/data:/app/data"' in readme and '"$(pwd)/data:/app/data"' in readme
+    assert "OLLAMA_BASE_URL=http://host.docker.internal:11434" in uret(YEREL)["README.md"].split("**4. ")[0]
+
+
 @pytest.mark.tc("TC-UT-99")
 def test_torch_cpu_kaynagindan_kurulur():
     # BUG-05: sentence-transformers torch'u çeker; CUDA paketleri yerine CPU tekerlekleri kurulmalı.
