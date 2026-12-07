@@ -1059,16 +1059,16 @@ kayitlar:
 - id: TC-ST-10
   surum: v1.0
   commit: 4cd4133
-  durum: Not Run
-  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_bilesen_ekleme: Not Run RAGMIMAR_YONETICI_EPOSTA ortam değişkeni tanımlı değil'
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
   tarih: '2026-12-07'
   bug_id: ''
 - id: TC-ST-11
   surum: v1.0
   commit: 4cd4133
-  durum: Not Run
-  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_kilitleme: Not Run RAGMIMAR_KILIT_EPOSTA ortam değişkeni tanımlı değil'
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
   tarih: '2026-12-07'
   bug_id: ''
@@ -1131,8 +1131,8 @@ kayitlar:
 - id: TC-ST-19
   surum: v1.0
   commit: 4cd4133
-  durum: Not Run
-  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_ekranlari: Not Run RAGMIMAR_YONETICI_EPOSTA ortam değişkeni tanımlı değil'
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
   tarih: '2026-12-07'
   bug_id: ''
