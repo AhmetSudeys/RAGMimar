@@ -1,0 +1,54 @@
+# v1.1 adayı (etiket v1.1-aday) için pytest JUnit XML'inde olmayan veya ayrıca açıklanması gereken sonuçlar.
+# tools/xlsx/sonuc_isle.py v1.1-aday bu dosyayı JUnit sonuçlarıyla birleştirir. Sonuç uydurulmaz: yürütülmeyen test
+# Not Run kalır. Retest satırları "Retest:" ile başlar; regresyon seçimi 07_Defect_Management/kaynak/regresyon_kaydi.md'de.
+surum: v1.1-aday
+sonuclar:
+  - id: TC-ST-20
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Retest (BUG-05): üç şablonun imajı derlendi, çıkış kodu 0, 659 sn. Yerel şablonda torch 2.15.0+cpu kuruldu, nvidia paketi 0; imajlar yerel 2,73 GB, bulut 744 MB, minimum 663 MB. Çalıştırma commit 7e4374b çalışma ağacında yapıldı; kod üretici o commit ile v1.1-aday arasında değişmedi."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.1-aday/retest_tc_st_20.xml, 05_Dynamic_Testing/kanit/docker_build_yerel_v1.1.txt, docker_build_bulut_v1.1.txt, docker_build_minimum_v1.1.txt"
+    bug_id: BUG-05
+  - id: TC-SEC-05
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Retest (BUG-06): 9 XSS yükü editörde, kod önizlemede ve katalogda düz metin; diyalog açılmadı. Test BUG-06 sonrası güçlendirildi: 9 yükün hepsinde önizlemede tek mermaid diyagramı çizildi (XSS-09 dahil)."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.1-aday/retest_tc_sec_05.xml, sistem.xml"
+    bug_id: BUG-06
+  - id: TC-IT-30
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Retest (BUG-08): 10 proje ve 30 şema sürümü yazıldı, api ve db yeniden başlatıldı; künye, sürümler, şema, katalog ve şablonlar önce ve sonra aynı, nginx üzerinden yönetici girişi 200. Aynı test ilk aday çalıştırmasında (7311826) api ile db'nin IP'leri yer değiştirince nginx 502 nedeniyle Fail olmuştu."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.1-aday/retest_tc_it_30.xml, birim_entegrasyon.xml, 05_Dynamic_Testing/kanit/bug08_yeniden_uretim.txt, bug08_duzeltme_sonrasi.txt"
+    bug_id: BUG-08
+  - id: TC-ST-09
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Retest (BUG-07) ve regresyon (BR-13, nginx 12m): bozuk ve bilinmeyen bileşenli JSON 422; 1048577, 1572864 ve 11534336 bayt uygulamanın 413 FILE_TOO_LARGE gövdesi; 13631488 bayt nginx 413 ve standart JSON gövde."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.1-aday/sistem.xml, 05_Dynamic_Testing/kanit/br13_nginx_govde_siniri_v1.1.txt"
+    bug_id: BUG-07
+  - id: TC-SEC-06
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "CI guvenlik.yml 'Üretilen kodda gizli değer (gitleaks)' işi v1.1-aday'a giren son düzeltme dalında geçti."
+    kanit: "https://github.com/AhmetSudeys/RAGMimar/actions/runs/47884397847"
+  - id: TC-ST-22
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Ruff 0 bulgu; radon: 281 bloğun 281'i CC 10 veya altında (%100, en yüksek 10); kapsam statement %97,0 (2113/2178), branch %91,1 (421/462)."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.1-aday/kapsam.txt, radon_cc.json"
+  - id: TC-PT-01
+    tarih: "2026-12-07"
+    durum: Not Run
+    gercek_sonuc: "v1.1 adayında yürütülmedi. Yük testi sunucu ortamında yapılır; v1.0 sonucu Pass (p95 33 ms). CR-01 PUT schema yolunu değiştirmedi."
+    kanit: ""
+  - id: TC-PT-02
+    tarih: "2026-12-07"
+    durum: Not Run
+    gercek_sonuc: "v1.1 adayında yürütülmedi. Yük testi sunucu ortamında yapılır; v1.0 sonucu Pass. BUG-05 düzeltmesi üretilen Dockerfile ve README'deki pip satırını değiştirdi, üretim süresini etkilemez."
+    kanit: ""
+  - id: TC-US-01
+    tarih: "2026-12-07"
+    durum: Not Run
+    gercek_sonuc: "Ekip dışından 3 gerçek katılımcıyla yapılmadı (Y-22). Yapay zeka destekli ön değerlendirme yapıldı (insan testi yerine geçmez): 06_Validation/kullanilabilirlik/yz_on_degerlendirme/ozet.md."
+    kanit: "06_Validation/kullanilabilirlik/yz_on_degerlendirme/ozet.md"
