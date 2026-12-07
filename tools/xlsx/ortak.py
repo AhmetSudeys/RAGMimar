@@ -47,3 +47,18 @@ def sonuc_boya(hucre):
     renk = SONUC_RENK.get(str(hucre.value or "").strip())
     if renk:
         hucre.fill = PatternFill("solid", fgColor=renk)
+
+
+def yurutme_kaydi():
+    """02_Test_Planning/kaynak/yurutme_kaydi.yaml satırları; dosya yoksa boş liste (sonuc_isle.py üretir)."""
+    from pathlib import Path
+
+    import yaml
+
+    yol = Path(__file__).resolve().parents[2] / "02_Test_Planning" / "kaynak" / "yurutme_kaydi.yaml"
+    return yaml.safe_load(yol.read_text("utf-8"))["kayitlar"] if yol.exists() else []
+
+
+def son_sonuclar():
+    """Test ID -> en son sürümdeki yürütme satırı."""
+    return {k["id"]: k for k in yurutme_kaydi()}

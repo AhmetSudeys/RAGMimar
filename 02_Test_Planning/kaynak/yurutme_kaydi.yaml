@@ -1,0 +1,1258 @@
+# tools/xlsx/sonuc_isle.py ile üretilir, elle değiştirilmez.
+kayitlar:
+- id: TC-UT-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-02
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-03
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-04
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-05
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 4 testten 4 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-06
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-07
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-08
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-09
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 5 testten 5 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-10
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-11
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 3 testten 3 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-12
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-13
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-14
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-15
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-16
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-17
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-18
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-19
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-20
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-21
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-22
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-23
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-24
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-25
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-26
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-27
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-28
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-29
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-30
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-31
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-32
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-33
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-34
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 3 testten 3 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-35
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-36
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-37
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-38
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-39
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-40
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-41
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-42
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-43
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-44
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 3 testten 3 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-45
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-46
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 4 testten 4 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-47
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-48
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-49
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-50
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 4 testten 4 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-51
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 4 testten 4 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-52
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-53
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-54
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-55
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-56
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 4 testten 4 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-57
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-58
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 6 testten 6 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-59
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-60
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-61
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-62
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-63
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-64
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-65
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-66
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-67
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-68
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-69
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-70
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 30 testten 30 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-71
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 30 testten 30 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-72
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-73
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 7 testten 7 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-74
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 3 testten 3 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-75
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-76
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-77
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-78
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-79
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-80
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-81
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-82
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 6 testten 6 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-83
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-84
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-85
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-86
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-87
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-88
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-89
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-90
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-91
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-92
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-UT-93
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-02
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-03
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-04
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-05
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-06
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 3 testten 3 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-07
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-08
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-09
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-10
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-11
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-12
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-13
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-14
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-15
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-16
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-17
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-18
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-19
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-20
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-21
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-22
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-23
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-24
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-25
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-26
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-27
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-28
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-29
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/birim_entegrasyon.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-IT-30
+  surum: v1.0
+  commit: 4cd4133
+  durum: Not Run
+  gercek_sonuc: 'v1.0''da yürütülmedi: Docker ve yönetici hesabı gerektiriyor. En son 48d645f commit''inde geçti (kanit/nfr11_kalicilik_tc_it_30.txt).'
+  kanit: ''
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-02
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-03
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-04
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-05
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-06
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-07
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-08
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-09
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-10
+  surum: v1.0
+  commit: 4cd4133
+  durum: Not Run
+  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_bilesen_ekleme: Not Run RAGMIMAR_YONETICI_EPOSTA ortam değişkeni tanımlı değil'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-11
+  surum: v1.0
+  commit: 4cd4133
+  durum: Not Run
+  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_kilitleme: Not Run RAGMIMAR_KILIT_EPOSTA ortam değişkeni tanımlı değil'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-12
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-13
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-14
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-15
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-16
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-17
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-18
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-19
+  surum: v1.0
+  commit: 4cd4133
+  durum: Not Run
+  gercek_sonuc: 'pytest: 1 testten 0 geçti; test_yonetici_ekranlari: Not Run RAGMIMAR_YONETICI_EPOSTA ortam değişkeni tanımlı değil'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-20
+  surum: v1.0
+  commit: 4cd4133
+  durum: Fail
+  gercek_sonuc: Bulut ve Minimum şablonlarının imajı derlendi (çıkış kodu 0). Türkçe – Tamamen Yerel şablonunda torch CUDA paketleriyle indirildi, 21 dakika sonra disk doldu ve derleme Errno 5 ile başarısız oldu.
+  kanit: 05_Dynamic_Testing/kanit/docker_build_yerel.txt, docker_build_bulut.txt, docker_build_minimum.txt
+  tarih: '2026-12-06'
+  bug_id: BUG-05
+- id: TC-ST-21
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-ST-22
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'Ruff 0 bulgu; radon: 191 fonksiyonun 190''ı CC 10 veya altında (%99,5, en yüksek 18); kapsam statement %97,7 (1649/1688), branch %92,2 (330/358).'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/kapsam.txt, radon_cc.json
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-PT-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'Sunucuda 20 kullanıcı, 5 dk: PUT schema 5885 istek, p95 33 ms, hata oranı %0.'
+  kanit: 05_Dynamic_Testing/performans/nfr01_2026-12-07_0940/
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-PT-02
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'Sunucuda 20 kullanıcı, 5 dk: generate 5752 istek p95 52 ms, download 5752 istek p95 30 ms, hata oranı %0.'
+  kanit: 05_Dynamic_Testing/performans/nfr02_2026-12-07_0940/
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-02
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 2 testten 2 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-03
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-04
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-05
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/sistem.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-06
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: '30 üretilen paket gitleaks detect --no-git ile tarandı: 0 bulgu. CI guvenlik.yml işi de geçti.'
+  kanit: 05_Dynamic_Testing/guvenlik/gitleaks_uretilen_kod.txt
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-07
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-08
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-SEC-09
+  surum: v1.0
+  commit: 4cd4133
+  durum: Pass
+  gercek_sonuc: 'pytest: 1 testten 1 geçti'
+  kanit: 05_Dynamic_Testing/sonuclar/v1.0/guvenlik.xml
+  tarih: '2026-12-07'
+  bug_id: ''
+- id: TC-US-01
+  surum: v1.0
+  commit: 4cd4133
+  durum: Not Run
+  gercek_sonuc: Kullanılabilirlik testi gerçek katılımcılarla henüz yapılmadı (06_Validation/kullanilabilirlik/).
+  kanit: ''
+  tarih: '2026-12-07'
+  bug_id: ''

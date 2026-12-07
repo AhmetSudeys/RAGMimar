@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 from openpyxl import Workbook
 
-from ortak import sonuc_boya, tablo_yaz
+from ortak import sonuc_boya, tablo_yaz, yurutme_kaydi
 
 KOK = Path(__file__).resolve().parents[2]
 KAYNAK = KOK / "02_Test_Planning" / "kaynak" / "test_cases.yaml"
@@ -78,8 +78,12 @@ def test_sayfasi(sayfa, testler):
 
 def yurutme_sayfasi(sayfa):
     basliklar = ["Test ID", "Sürüm", "Commit", "Tarih", "Gerçek sonuç", "Durum", "Kanıt", "Bug ID"]
-    # Şimdilik boş; yürütme kayıtları P17'de JUnit XML'den eklenir.
-    tablo_yaz(sayfa, basliklar, [], [11, 9, 12, 12, 50, 10, 30, 10])
+    # tools/xlsx/sonuc_isle.py'nin yazdığı yürütme kaydından; her sürümün sonucu ayrı satırdır.
+    satirlar = [[k["id"], k["surum"], k["commit"], k["tarih"], k["gercek_sonuc"], k["durum"], k["kanit"],
+                 k["bug_id"]] for k in yurutme_kaydi()]
+    tablo_yaz(sayfa, basliklar, satirlar, [11, 9, 12, 12, 50, 10, 30, 10])
+    for satir in sayfa.iter_rows(min_row=2, min_col=6, max_col=6):
+        sonuc_boya(satir[0])
 
 
 def uat_sayfasi(sayfa, uat):

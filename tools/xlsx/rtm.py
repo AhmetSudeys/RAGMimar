@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 from openpyxl import Workbook
 
-from ortak import sonuc_boya, tablo_yaz
+from ortak import son_sonuclar, sonuc_boya, tablo_yaz
 from test_cases import oku as testleri_oku
 
 KOK = Path(__file__).resolve().parents[2]
@@ -18,7 +18,6 @@ KAYNAK = KOK / "02_Test_Planning" / "kaynak" / "gereksinimler.yaml"
 CIKTI = KOK / "02_Test_Planning" / "Traceability_Matrix.xlsx"
 
 ALANLAR = ("id", "tur", "baslik", "oncelik", "dogrulama", "us", "ac", "uc")
-SONUC = "Not Run"
 SEVIYE_SIRASI = ("Birim", "Entegrasyon", "Sistem", "Performans", "Güvenlik", "Kullanılabilirlik")
 
 
@@ -59,13 +58,27 @@ def seviyeler(testler):
     return ", ".join(s for s in SEVIYE_SIRASI if s in var)
 
 
+def gereksinim_sonucu(tclar, sonuclar):
+    """Biri Fail ise Fail; en az biri Pass ve Fail yoksa Pass; hiçbiri yürütülmediyse Not Run."""
+    satirlar = [sonuclar[tc["id"]] for tc in tclar if tc["id"] in sonuclar]
+    durumlar = {s["durum"] for s in satirlar}
+    durum = "Fail" if "Fail" in durumlar else "Pass" if "Pass" in durumlar else "Not Run"
+    gecen = sum(s["durum"] == "Pass" for s in satirlar)
+    bug = ", ".join(sorted({s["bug_id"] for s in satirlar if s["bug_id"]}))
+    surum = ", ".join(sorted({s["surum"] for s in satirlar})) or "v1.0"
+    kanit = f"{gecen}/{len(tclar)} test Pass" if tclar else ""
+    return surum, durum, bug, kanit
+
+
 def ileri_satirlar(gereksinimler, eslesme):
+    sonuclar = son_sonuclar()
     satirlar = []
     for g in gereksinimler:
         tclar = eslesme.get(g["id"], [])
+        surum, durum, bug, kanit = gereksinim_sonucu(tclar, sonuclar)
         satirlar.append([g["id"], g["baslik"], g["oncelik"], story_ac(g),
                          ", ".join(tc["id"] for tc in tclar) or "TEST YOK", seviyeler(tclar),
-                         "v1.0", SONUC, "", "", ""])
+                         surum, durum, bug, "", kanit])
     return satirlar
 
 
@@ -79,10 +92,11 @@ def ileri_sayfa(sayfa, satirlar):
 
 def geri_sayfa(sayfa, testler, gereksinimler):
     us_ac = {g["id"]: g for g in gereksinimler}
+    sonuclar = son_sonuclar()
     satirlar = [[tc["id"], tc["amac"], tc["seviye"], ", ".join(tc["gereksinimler"]),
                  ", ".join(tc["kabul_kriterleri"]) or "",
                  ", ".join(sorted({u for gid in tc["gereksinimler"] for u in us_ac[gid]["us"]})) or "N/A",
-                 SONUC] for tc in testler]
+                 sonuclar.get(tc["id"], {}).get("durum", "Not Run")] for tc in testler]
     tablo_yaz(sayfa, ["Test ID", "Amaç", "Seviye", "Gereksinimler", "Kabul kriterleri", "User Story", "Sonuç"],
               satirlar, [11, 50, 13, 24, 22, 18, 10])
     for satir in sayfa.iter_rows(min_row=2, min_col=7, max_col=7):

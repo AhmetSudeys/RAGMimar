@@ -1,0 +1,42 @@
+# v1.0 için pytest JUnit XML'inde olmayan sonuçlar: elle yürütülen, CI'da veya ayrı betikle yürütülen testler.
+# tools/xlsx/sonuc_isle.py v1.0 bu dosyayı JUnit sonuçlarıyla birleştirir. Buradaki kayıt aynı ID'li otomatik sonucun
+# yerine geçer. Sonuç uydurulmaz: yürütülmeyen test Not Run kalır.
+# Durum: Pass, Fail, Blocked veya Not Run.
+surum: v1.0
+sonuclar:
+  - id: TC-ST-20
+    tarih: "2026-12-06"
+    durum: Fail
+    gercek_sonuc: "Bulut ve Minimum şablonlarının imajı derlendi (çıkış kodu 0). Türkçe – Tamamen Yerel şablonunda torch CUDA paketleriyle indirildi, 21 dakika sonra disk doldu ve derleme Errno 5 ile başarısız oldu."
+    kanit: "05_Dynamic_Testing/kanit/docker_build_yerel.txt, docker_build_bulut.txt, docker_build_minimum.txt"
+    bug_id: BUG-05
+  - id: TC-PT-01
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Sunucuda 20 kullanıcı, 5 dk: PUT schema 5885 istek, p95 33 ms, hata oranı %0."
+    kanit: "05_Dynamic_Testing/performans/nfr01_2026-12-07_0940/"
+  - id: TC-PT-02
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Sunucuda 20 kullanıcı, 5 dk: generate 5752 istek p95 52 ms, download 5752 istek p95 30 ms, hata oranı %0."
+    kanit: "05_Dynamic_Testing/performans/nfr02_2026-12-07_0940/"
+  - id: TC-SEC-06
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "30 üretilen paket gitleaks detect --no-git ile tarandı: 0 bulgu. CI guvenlik.yml işi de geçti."
+    kanit: "05_Dynamic_Testing/guvenlik/gitleaks_uretilen_kod.txt"
+  - id: TC-ST-22
+    tarih: "2026-12-07"
+    durum: Pass
+    gercek_sonuc: "Ruff 0 bulgu; radon: 191 fonksiyonun 190'ı CC 10 veya altında (%99,5, en yüksek 18); kapsam statement %97,7 (1649/1688), branch %92,2 (330/358)."
+    kanit: "05_Dynamic_Testing/sonuclar/v1.0/kapsam.txt, radon_cc.json"
+  - id: TC-IT-30
+    tarih: "2026-12-07"
+    durum: Not Run
+    gercek_sonuc: "v1.0'da yürütülmedi: Docker ve yönetici hesabı gerektiriyor. En son 48d645f commit'inde geçti (kanit/nfr11_kalicilik_tc_it_30.txt)."
+    kanit: ""
+  - id: TC-US-01
+    tarih: "2026-12-07"
+    durum: Not Run
+    gercek_sonuc: "Kullanılabilirlik testi gerçek katılımcılarla henüz yapılmadı (06_Validation/kullanilabilirlik/)."
+    kanit: ""
