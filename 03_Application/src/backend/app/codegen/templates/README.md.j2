@@ -24,31 +24,79 @@ flowchart LR
 
 Parametreler: chunk_size {{ params.chunk_size }} token, chunk_overlap {{ params.chunk_overlap }} token, top_k {{ params.top_k }}.
 
-## Kurulum
+## Kurulum ve çalıştırma
+
+En kolay yol Docker'dır: bilgisayarınızda Python kurmanız gerekmez, yalnızca Docker Desktop yeter. Adımları sırayla yapın.
+
+**1. Docker Desktop'ı kurun ve açın.** İndirme adresi: https://www.docker.com/products/docker-desktop
+
+**2. ZIP'i bir klasöre açın** ve o klasörde bir terminal açın. Windows'ta klasörde boş bir yere sağ tıklayıp "Terminalde aç" seçeneğini kullanabilirsiniz.
+
+**3. Ayar dosyasını hazırlayın.** `.env.example` dosyasının bir kopyasını oluşturup adını `.env` yapın.
+{% if env_vars %}
+Sonra `.env` dosyasını bir metin düzenleyiciyle açıp şu değerleri doldurun:
+
+{% for v in env_vars %}
+- `{{ v }}`
+{% endfor %}
+{% else %}
+Bu şema API anahtarı istemez, dosyayı olduğu gibi bırakabilirsiniz.
+{% endif %}
+{% if ollama_modeli %}
+
+Üretici model Ollama ile çalıştığı için önce aşağıdaki "Yerel modeller" bölümündeki adımları yapın ve `.env` dosyasında `OLLAMA_BASE_URL=http://host.docker.internal:11434` yazın.
+{% endif %}
+
+**4. Dokümanlarınızı koyun.** Klasörün içinde `belgeler` adında bir klasör oluşturup dokümanlarınızı içine kopyalayın.
+
+**5. Sistemi hazırlayın.** Yalnızca ilk sefer yapılır, birkaç dakika sürebilir:
+
+```bash
+docker build -t rag-projesi .
+```
+
+**6. Dokümanları indeksleyin.** İlk sefer ve `belgeler` klasörüne yeni doküman eklediğinizde yapılır.
+
+Windows (PowerShell):
+
+```powershell
+docker run --rm --env-file .env -v "${PWD}/data:/app/data" -v "${PWD}/belgeler:/app/belgeler" rag-projesi python -m rag.ingest belgeler
+```
+
+macOS ve Linux:
+
+```bash
+docker run --rm --env-file .env -v "$(pwd)/data:/app/data" -v "$(pwd)/belgeler:/app/belgeler" rag-projesi python -m rag.ingest belgeler
+```
+
+**7. Soru sorun.** Her soru için bu komutu çalıştırın; tırnak içine kendi sorunuzu yazın.
+
+Windows (PowerShell):
+
+```powershell
+docker run --rm --env-file .env -v "${PWD}/data:/app/data" rag-projesi python -m rag.query "Sorunuz burada"
+```
+
+macOS ve Linux:
+
+```bash
+docker run --rm --env-file .env -v "$(pwd)/data:/app/data" rag-projesi python -m rag.query "Sorunuz burada"
+```
+
+İndeks `data` klasöründe saklanır. Bilgisayarı kapatıp açtıktan sonra yalnızca 7. adımı çalıştırmanız yeterlidir.
+
+### Docker olmadan (Python 3.11 ile)
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install {{ pip_secenegi }}-r requirements.txt
 cp .env.example .env
-```
-
-Windows için etkinleştirme komutu `.venv\Scripts\activate` olur.
-
-## Çalıştırma
-
-```bash
 python -m rag.ingest ./belgeler
 python -m rag.query "Sorunuz burada"
 ```
 
-## Docker ile çalıştırma
-
-```bash
-docker build -t rag-projesi .
-docker run --rm --env-file .env -v "$(pwd)/data:/app/data" -v "$(pwd)/belgeler:/app/belgeler" rag-projesi python -m rag.ingest belgeler
-docker run --rm --env-file .env -v "$(pwd)/data:/app/data" rag-projesi python -m rag.query "Sorunuz burada"
-```
+Windows'ta etkinleştirme komutu `.venv\Scripts\activate`, kopyalama komutu `copy .env.example .env` olur.
 
 {% if ollama_modeli or hf_modelleri %}
 ## Yerel modeller
