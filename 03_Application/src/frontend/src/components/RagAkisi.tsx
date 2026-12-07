@@ -5,7 +5,14 @@ import type { DugumId } from '../types'
 import { KENARLAR, KONUMLAR } from './akisDuzeni'
 import { RAG_ASAMALARI } from './ragAsamalari'
 
-type AsamaVerisi = { etiket: string; altEtiket?: string; secili: boolean; tiklanabilir: boolean; onSec?: () => void }
+type AsamaVerisi = {
+  kod?: string
+  etiket: string
+  altEtiket?: string
+  secili: boolean
+  tiklanabilir: boolean
+  onSec?: () => void
+}
 type AsamaDugumu = Node<AsamaVerisi, 'asama'>
 
 /** Düğüm bir düğmedir; böylece fareyle de klavyeyle de seçilebilir. */
@@ -18,6 +25,7 @@ function AsamaKutusu({ data }: NodeProps<AsamaDugumu>) {
       <Handle type="target" position={Position.Top} id="ust-giris" />
       {data.tiklanabilir ? (
         <button type="button" className={sinif} onClick={data.onSec} aria-pressed={data.secili}>
+          {data.kod && <span className="asama-kod">{data.kod}</span>}
           <span className="asama-ad">{data.etiket}</span>
           {data.altEtiket && <span className="asama-alt">{data.altEtiket}</span>}
         </button>
@@ -48,7 +56,8 @@ export function RagAkisi({ secili, onSec }: Props) {
         type: 'asama' as const,
         position: KONUMLAR[a.id],
         data: {
-          etiket: `${a.id} ${a.ad}`,
+          kod: a.id,
+          etiket: a.ad,
           altEtiket: a.opsiyonel ? 'opsiyonel' : undefined,
           secili: secili === a.id,
           tiklanabilir: true,
@@ -67,6 +76,10 @@ export function RagAkisi({ secili, onSec }: Props) {
 
   return (
     <div className="akis" aria-label="RAG aşamalarının akış diyagramı">
+      <div className="cerceve-baslik">
+        <span>Bir RAG sisteminin aşamaları</span>
+        <span className="mono">7 aşama</span>
+      </div>
       <ReactFlow
         nodes={dugumler}
         edges={KENARLAR}
@@ -82,7 +95,7 @@ export function RagAkisi({ secili, onSec }: Props) {
         zoomOnDoubleClick={false}
         preventScrolling={false}
       >
-        <Background gap={24} color="#e3e7ee" />
+        <Background gap={22} size={1} color="#3a362f" />
       </ReactFlow>
       <div className="akis-aciklama">
         <span className="cizgi cizgi-indeksleme" /> İndeksleme: dokümanlar bir kez işlenip depoya yazılır

@@ -62,32 +62,89 @@ export function GirisSayfasi() {
   }
 
   return (
-    <main className="sayfa giris">
-      <section className="giris-ust">
-        <div>
-          <h1>RAG mimarinizi tasarlayın, kodunu indirin</h1>
+    <main className="giris">
+      <section className="kahraman koyu">
+        <div className="kap">
+          <p className="ust-etiket">RAG mimari tasarım ve kod üretimi</p>
+          <h1>
+            RAG mimarinizi tasarlayın, <em>kodunu indirin</em>
+          </h1>
           <p className="giris-metin">
             RAG, bir dil modelinin sorulara kendi dokümanlarınıza dayanarak cevap vermesini sağlayan yöntemdir. Aşağıdaki
             şema bir RAG sisteminin 7 aşamasını gösterir. Bir aşamaya tıklayarak ne yaptığını görebilirsiniz.
           </p>
+          <nav className="secenekler" aria-label="Başlangıç seçenekleri">
+            <Link to="/yeni" className="dugme dugme-ana">
+              Yeni Proje
+            </Link>
+            <button type="button" className="dugme" onClick={() => setDiyalog('ice-aktar')}>
+              JSON İçe Aktar
+            </button>
+            <button type="button" className="dugme" onClick={() => setDiyalog('baglanti')}>
+              Proje Bağlantısıyla Devam Et
+            </button>
+          </nav>
+          <ul className="olgular">
+            <li>
+              <strong>7 aşama</strong>
+              yükleyiciden üretici modele
+            </li>
+            <li>
+              <strong>Anında kontrol</strong>
+              dil, gizlilik ve ölçek uyumu
+            </li>
+            <li>
+              <strong>8 dosya</strong>
+              Docker ile çalışan kod paketi
+            </li>
+          </ul>
+
+          <div className="giris-govde">
+            <RagAkisi secili={secili} onSec={sec} />
+            <AsamaPaneli secili={secili} onKapat={() => setSecili(null)} />
+          </div>
         </div>
-        <nav className="secenekler" aria-label="Başlangıç seçenekleri">
-          <Link to="/yeni" className="dugme dugme-ana">
-            Yeni Proje
-          </Link>
-          <button type="button" className="dugme" onClick={() => setDiyalog('ice-aktar')}>
-            JSON İçe Aktar
-          </button>
-          <button type="button" className="dugme" onClick={() => setDiyalog('baglanti')}>
-            Proje Bağlantısıyla Devam Et
-          </button>
-        </nav>
       </section>
 
-      <section className="giris-govde">
-        <RagAkisi secili={secili} onSec={sec} />
-        <AsamaPaneli secili={secili} onKapat={() => setSecili(null)} />
+      <section className="adim-bolumu">
+        <div className="kap">
+          <p className="ust-etiket">Nasıl çalışır</p>
+          <h2>Üç adımda çalışan bir RAG projesi</h2>
+          <p>Hesap açmanız gerekmez. Projeniz size verilen bağlantıyla açılır, son değişiklikten 30 gün sonra silinir.</p>
+          <div className="adim-izgara">
+            <article className="adim-karti">
+              <span className="adim-no">01</span>
+              <h3>Projeyi tanımlayın</h3>
+              <p>
+                Dokümanlarınızın dilini, biçimlerini, sayısını ve gizlilik seviyesini girin. Uyumluluk kuralları bu bilgilere
+                göre çalışır.
+              </p>
+            </article>
+            <article className="adim-karti">
+              <span className="adim-no">02</span>
+              <h3>Bileşenleri seçin</h3>
+              <p>
+                Her aşama için katalogdan bir bileşen seçin ya da hazır bir şablonla başlayın. Uyumsuzluklar düğümün üzerinde
+                hemen görünür.
+              </p>
+            </article>
+            <article className="adim-karti">
+              <span className="adim-no">03</span>
+              <h3>Kodu indirin</h3>
+              <p>
+                Geçerli şemadan LangChain tabanlı, Docker ile çalışan bir proje üretin, dosyaları inceleyin ve ZIP olarak
+                indirin.
+              </p>
+            </article>
+          </div>
+        </div>
       </section>
+      <footer className="alt-bilgi">
+        <div className="kap">
+          <span>RAGMimar</span>
+          <span>Yazılım Doğrulama ve Geçerleme dersi projesi</span>
+        </div>
+      </footer>
 
       <Diyalog acik={diyalog === 'ice-aktar'} baslik="JSON İçe Aktar" onKapat={diyaloguKapat}>
         <form onSubmit={iceAktar}>
