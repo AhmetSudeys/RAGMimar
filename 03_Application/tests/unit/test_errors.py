@@ -107,3 +107,20 @@ def test_veritabani_yokken_health_503(uygulama, istemci):
     assert govde["error_code"] == "DB_UNAVAILABLE"
     for sizinti in ("127.0.0.1", "parola", "psycopg", "SELECT"):
         assert sizinti not in yanit.text
+
+
+def test_kilitlenme_503_degil_500(uygulama, istemci):
+    # N-11: işlem kilitlenmeyle geri alındığında veritabanı ulaşılamaz değildir; 503 yerine 500 dönmeli.
+    from psycopg.errors import DeadlockDetected
+    from sqlalchemy.exc import OperationalError
+
+    @uygulama.get("/api/_test/kilitlenme")
+    def kilitlenme() -> dict:
+        raise OperationalError("UPDATE projects SET ...", {}, DeadlockDetected("deadlock detected"))
+
+    yanit = istemci.get("/api/_test/kilitlenme")
+    assert yanit.status_code == 500
+    govde = yanit.json()
+    assert standart_govde_mi(govde)
+    assert govde["error_code"] == "INTERNAL_ERROR"
+    assert "UPDATE" not in yanit.text and "deadlock" not in yanit.text
