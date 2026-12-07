@@ -32,7 +32,8 @@ def guncelle() -> None:
         h["assignees"] = [a["login"] for a in h["assignees"]]
         h["comments"] = [y["body"] for y in h["comments"]]
     KAYNAK.parent.mkdir(parents=True, exist_ok=True)
-    KAYNAK.write_text(json.dumps(hatalar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    KAYNAK.write_text(json.dumps(hatalar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+                      newline="\n")
 
 
 def bolumler(govde: str) -> dict[str, str]:
