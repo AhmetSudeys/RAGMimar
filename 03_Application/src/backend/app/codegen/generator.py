@@ -84,10 +84,21 @@ def _dugumleri_kur(bilesenler: Mapping[str, Mapping[str, Any] | None]) -> dict[s
     return dugumler
 
 
+# BUG-05: torch'u çeken paketler; varsayılan PyPI torch'u CUDA paketleriyle birkaç GB indirir, CPU kaynağı yeter.
+_TORCH_PAKETLERI = ("sentence-transformers", "torch")
+_TORCH_CPU_KAYNAGI = "--extra-index-url https://download.pytorch.org/whl/cpu "
+
+
+def _pip_secenegi(requirements: str) -> str:
+    adlar = {satir.split("==")[0].lower() for satir in requirements.splitlines()}
+    return _TORCH_CPU_KAYNAGI if adlar & set(_TORCH_PAKETLERI) else ""
+
+
 def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Mapping[str, int]) -> dict[str, Any]:
     """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
     arama = _arama(dugumler["N5"])
+    requirements = _requirements(dugumler)
     return {
         "proje_adi": proje_adi, "surum": surum, "params": dict(params), "n": dugumler,
         "dolu": dolu, "env_vars": sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]}), "arama": arama,
@@ -95,7 +106,7 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
         "yukleyiciler": _yukleyiciler(dugumler["N1"]),
         "indeksleme": [ad for ad in dolu if ad in ("N1", "N2", "N3", "N4")],
         "sorgu": ["Soru"] + [ad for ad in dolu if ad in ("N3", "N4", "N5", "N6", "N7")],
-        "requirements": _requirements(dugumler),
+        "requirements": requirements, "pip_secenegi": _pip_secenegi(requirements),
     }
 
 
