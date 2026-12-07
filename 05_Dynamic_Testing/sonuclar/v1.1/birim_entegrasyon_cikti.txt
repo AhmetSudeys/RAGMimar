@@ -4,7 +4,7 @@ rootdir: E:\TumProjeler_Sudeys\RAGMimar\03_Application
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0, langsmith-0.16.9, locust-2.48.0, cov-7.1.0
-collected 380 items / 34 deselected / 346 selected
+collected 381 items / 34 deselected / 347 selected
 
 tests\integration\test_admin.py ....                                     [  1%]
 tests\integration\test_catalog.py ...                                    [  2%]
@@ -26,7 +26,7 @@ tests\unit\test_alternatives.py ........                                 [ 25%]
 tests\unit\test_auth.py ..........                                       [ 28%]
 tests\unit\test_cli.py .                                                 [ 28%]
 tests\unit\test_clock.py ..                                              [ 29%]
-tests\unit\test_codegen.py ................                              [ 33%]
+tests\unit\test_codegen.py .................                             [ 34%]
 tests\unit\test_codegen_nfr03.py ....................................... [ 45%]
 .....................                                                    [ 51%]
 tests\unit\test_codegen_sema_seti.py ..                                  [ 51%]
@@ -102,4 +102,4 @@ src\backend\app\services\tokens.py                         13      0      0     
 src\backend\app\services\versions.py                      133      1     36      2    98%   182->184, 195
 ---------------------------------------------------------------------------------------------------
 TOTAL                                                    2190     66    466     36    96%
-========== 346 passed, 34 deselected, 1 warning in 119.27s (0:01:59) ==========
+========== 347 passed, 34 deselected, 1 warning in 117.53s (0:01:57) ==========

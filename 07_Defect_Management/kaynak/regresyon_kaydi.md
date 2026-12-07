@@ -157,3 +157,15 @@ TC-PT-01 ve TC-PT-02 sunucuda `performans` iş akışıyla ölçüldü (https://
 - TC-PT-02: generate p95 68 ms, download p95 39 ms, hata %0. v1.0'da 52 ms ve 30 ms idi.
 
 Her iki ölçüm de eşiklerin çok altında. GitHub Actions ölçümden önce bir süre iş başlatmadı (`startup_failure`), sonra kendiliğinden düzeldi.
+
+## 10. Son değişiklik (commit 6a12b53)
+
+PR #46 ile üretilen README'nin kurulum bölümü Docker ile yedi kısa adıma indirildi. Yalnızca README şablonu değişti. Bütün paket yeniden çalıştırıldı:
+
+- Birim ve entegrasyon: 347 geçti.
+- Güvenlik: 9 geçti.
+- Sistem: 24 geçti.
+- TC-SEC-06: 30 paket, gitleaks 0 bulgu.
+- Kapsam ve karmaşıklık değerleri aynı.
+
+v1.1 kaydı bu commit'e göre işlendi: 172/172 Pass.
