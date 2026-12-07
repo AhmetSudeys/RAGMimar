@@ -97,6 +97,17 @@ def test_config_yaml_sema_ile_ayni():
     assert (cfg["chunk_size"], cfg["chunk_overlap"], cfg["top_k"]) == (700, 100, 8)
 
 
+@pytest.mark.tc("TC-UT-99")
+def test_torch_cpu_kaynagindan_kurulur():
+    # BUG-05: sentence-transformers torch'u çeker; CUDA paketleri yerine CPU tekerlekleri kurulmalı.
+    cpu = "--extra-index-url https://download.pytorch.org/whl/cpu"
+    yerel = uret(YEREL)
+    assert f"pip install --no-cache-dir {cpu} -r requirements.txt" in yerel["Dockerfile"]
+    assert f"pip install {cpu} -r requirements.txt" in yerel["README.md"]
+    bulut = uret(BULUT)
+    assert cpu not in bulut["Dockerfile"] and cpu not in bulut["README.md"]
+
+
 @pytest.mark.tc("TC-UT-72")
 def test_belirlenimcilik_20_uretim():
     bilesenler, params = sema(YEREL)
