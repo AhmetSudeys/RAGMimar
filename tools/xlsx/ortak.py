@@ -2,6 +2,8 @@
 
 Bütün xlsx betikleri bu modülü kullanır, böylece teslim edilen tabloların görünümü aynı olur.
 """
+import sys
+
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
@@ -20,26 +22,37 @@ SONUC_RENK = {
 }
 
 
-def tablo_yaz(sayfa, basliklar, satirlar, genislikler=None):
-    """Başlık satırı ve veri satırlarını kenarlıklı ve sarmalı biçimde yazar."""
-    sayfa.append(basliklar)
-    for hucre in sayfa[1]:
+# Windows konsolunda Türkçe karakterler bozulmasın; dosyalar zaten UTF-8 yazılır.
+for _akis in (sys.stdout, sys.stderr):
+    if hasattr(_akis, "reconfigure"):
+        _akis.reconfigure(encoding="utf-8")
+
+
+def tablo_yaz(sayfa, basliklar, satirlar, genislikler=None, baslangic_satiri=1):
+    """Başlık satırı ve veri satırlarını kenarlıklı ve sarmalı biçimde yazar.
+
+    baslangic_satiri ile tablo sayfanın ortasından başlayabilir (örneğin bir özet başlığının altından).
+    """
+    satirlar = [list(s) for s in satirlar]
+    for sutun, deger in enumerate(basliklar, start=1):
+        hucre = sayfa.cell(row=baslangic_satiri, column=sutun, value=deger)
         hucre.font = BASLIK_YAZI
         hucre.fill = BASLIK_DOLGU
         hucre.border = KENAR
         hucre.alignment = SARMALA
-    for satir in satirlar:
-        sayfa.append(list(satir))
-    for satir in sayfa.iter_rows(min_row=2):
-        for hucre in satir:
+    for i, satir in enumerate(satirlar, start=baslangic_satiri + 1):
+        for sutun, deger in enumerate(satir, start=1):
+            hucre = sayfa.cell(row=i, column=sutun, value=deger)
             hucre.font = NORMAL_YAZI
             hucre.border = KENAR
             hucre.alignment = SARMALA
     if genislikler:
         for i, genislik in enumerate(genislikler, start=1):
             sayfa.column_dimensions[get_column_letter(i)].width = genislik
-    sayfa.freeze_panes = "A2"
-    sayfa.auto_filter.ref = sayfa.dimensions
+    son_sutun = get_column_letter(max(len(basliklar), 1))
+    son_satir = baslangic_satiri + len(satirlar)
+    sayfa.freeze_panes = f"A{baslangic_satiri + 1}"
+    sayfa.auto_filter.ref = f"A{baslangic_satiri}:{son_sutun}{son_satir}"
 
 
 def sonuc_boya(hucre):

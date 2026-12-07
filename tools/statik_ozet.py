@@ -32,7 +32,8 @@ def jscpd(klasor: Path) -> str:
     if not rapor:
         return "ölçülemedi"
     toplam = rapor["statistics"]["total"]
-    return f"%{toplam['percentage']:.2f} ({toplam['clones']} tekrar, {toplam['duplicatedLines']}/{toplam['lines']} satır)"
+    satirlar = f"{toplam['duplicatedLines']}/{toplam['lines']}"
+    return f"%{toplam['percentage']:.2f} ({toplam['clones']} tekrar, {satirlar} satır)"
 
 
 def ozet(etiket: str) -> str:
@@ -61,11 +62,13 @@ def ozet(etiket: str) -> str:
          "Kapsam: Ruff `03_Application/src/backend` ve `tests`; Radon ve jscpd backend `app`; ESLint ve jscpd "
          "frontend `src`. Ham çıktılar `04_Static_Verification/ham/" + etiket + "/` altındadır.", "",
          "| Ölçüt | Değer |", "|---|---|",
-         f"| LOC, LLOC, SLOC, yorum satırı (backend app) | {loc['loc']}, {loc['lloc']}, {loc['sloc']}, {loc['comments']} |",
+         "| LOC, LLOC, SLOC, yorum satırı (backend app) | "
+         f"{loc['loc']}, {loc['lloc']}, {loc['sloc']}, {loc['comments']} |",
          f"| Fonksiyon ve metot sayısı | {len(fn)} |",
          f"| Ortalama karmaşıklık (radon cc) | {ortalama:.2f} |",
          f"| En yüksek karmaşıklık | {en_yuksek['complexity']} ({en_yuksek['dosya']}::{en_yuksek['name']}) |",
-         f"| Karmaşıklığı {ESIK}'u aşan fonksiyon | {len(karmasik)} (%{100 * (len(fn) - len(karmasik)) / len(fn):.1f}'i "
+         f"| Karmaşıklığı {ESIK}'u aşan fonksiyon | {len(karmasik)} "
+         f"(%{100 * (len(fn) - len(karmasik)) / len(fn):.1f}'i "
          f"{ESIK} veya altında) |",
          f"| Bakım yapılabilirlik endeksi dağılımı (radon mi, dosya) | A {mi['A']}, B {mi['B']}, C {mi['C']} |",
          f"| Ruff bulgu sayısı (repo ayarları) | {len(ruff)} |",
@@ -76,7 +79,8 @@ def ozet(etiket: str) -> str:
          f"| Kod tekrarı, frontend (jscpd) | {jscpd(ham / 'jscpd_frontend')} |",
          f"| Bağımlılık açığı, Python (pip-audit) | {pip_acik} |",
          f"| Bağımlılık açığı, npm (npm audit) | toplam {npm_acik.get('total', 'ölçülemedi')} "
-         f"(kritik {npm_acik.get('critical', '-')}, yüksek {npm_acik.get('high', '-')}, orta {npm_acik.get('moderate', '-')}, "
+         f"(kritik {npm_acik.get('critical', '-')}, yüksek {npm_acik.get('high', '-')}, "
+         f"orta {npm_acik.get('moderate', '-')}, "
          f"düşük {npm_acik.get('low', '-')}) |", ""]
     if karmasik:
         s += [f"## Karmaşıklığı {ESIK}'u aşan fonksiyonlar", "", "| Dosya | Fonksiyon | Satır | Karmaşıklık |",

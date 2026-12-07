@@ -19,15 +19,18 @@ VAL = KOK / "06_Validation"
 SURUM = "v1.0"
 # Senaryonun amacı: ne yapılmak istendiği; hangi düğmeye basılacağı yazılmaz.
 AMAC = {
-    "UAT-01": "Türkçe ve gizliliği yüksek bir proje için yeni bir proje açın, size verilen proje bağlantısını saklayın, "
+    "UAT-01": "Türkçe ve gizliliği yüksek bir proje için yeni bir proje açın, "
+              "size verilen proje bağlantısını saklayın, "
               "projeye hazır bir mimari şablon uygulayın ve bağlantıyla projeye geri dönün.",
     "UAT-02": "Türkçe bir projede yalnızca İngilizce destekleyen bir embedding modeli seçin, sistemin bunu nasıl "
               "bildirdiğini inceleyin ve sistemin önerdiği uyumlu bir bileşenle sorunu giderin.",
     "UAT-03": "Geçerli bir mimari için kod üretin, üretilen dosyaları inceleyin ve paketi indirin. İsterseniz paketi "
               "kendi bilgisayarınızda Docker ile derleyin.",
-    "UAT-04": "Bir projenin şemasını dosya olarak dışarı aktarın, ardından bu dosyadan yeni bir proje oluşturun; geçersiz "
+    "UAT-04": "Bir projenin şemasını dosya olarak dışarı aktarın, "
+              "ardından bu dosyadan yeni bir proje oluşturun; geçersiz "
               "bir dosyayla da deneyin.",
-    "UAT-05": "Şemada birkaç değişiklik yapın, eski bir sürüme geri dönün; başkasının bağlantısını tahmin etmeyi deneyin "
+    "UAT-05": "Şemada birkaç değişiklik yapın, eski bir sürüme geri dönün; "
+              "başkasının bağlantısını tahmin etmeyi deneyin "
               "ve sonunda projeyi silin.",
     "UAT-06": "Yönetici olarak giriş yapın, kataloğa yeni bir bileşen ekleyin, parolayla ilgili kuralları deneyin. "
               "Yönetici hesabı bilgisini geliştirici ekipten isteyin.",
@@ -69,7 +72,7 @@ def paket_yaz(uat, ac, adres) -> None:
         s += [f"| {a} | {ac[a]['tur']} | {ac[a]['given']} | {ac[a]['when']} | {ac[a]['then']} |"
               for a in sen["kabul_kriterleri"]]
         s.append("")
-    (VAL / "UAT_Paketi.md").write_text("\n".join(s), encoding="utf-8")
+    (VAL / "UAT_Paketi.md").write_text("\n".join(s), encoding="utf-8", newline="\n")
 
 
 def form_yaz(uat, ac) -> None:

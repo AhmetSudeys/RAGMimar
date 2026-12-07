@@ -19,7 +19,7 @@ flowchart LR
 | Düğüm | Bileşen | Sınıf | Dağıtım |
 |---|---|---|---|
 {% for ad in dolu %}
-| {{ ad }} | {{ n[ad].ad }} | {{ n[ad].yol }} | {{ n[ad].dagitim }} |
+| {{ ad }} | {{ n[ad].ad }} | {% if ad == "N1" and yukleyiciler | length > 1 %}uzantıya göre: {{ yukleyiciler | map(attribute="sinif") | join(", ") }}{% else %}{{ n[ad].yol }}{% endif %} | {{ n[ad].dagitim }} |
 {% endfor %}
 
 Parametreler: chunk_size {{ params.chunk_size }} token, chunk_overlap {{ params.chunk_overlap }} token, top_k {{ params.top_k }}.

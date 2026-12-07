@@ -3,6 +3,7 @@ name: frontend
 
 on:
   push:
+    branches: [main, "ci/**"]
     paths:
       - "03_Application/src/frontend/**"
       - ".github/workflows/frontend.yml"

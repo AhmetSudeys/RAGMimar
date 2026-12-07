@@ -58,6 +58,7 @@ table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 1
 th, td { border: .5pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
 thead th { background: #e7e6e6; font-weight: bold; }
 tr { break-inside: avoid; page-break-inside: avoid; }
+td.id { white-space: nowrap; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
 pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; border: .5pt solid #999; padding: 5pt 7pt; white-space: pre-wrap; break-inside: avoid; }
 img { max-width: 100%; }

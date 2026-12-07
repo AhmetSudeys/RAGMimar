@@ -126,7 +126,8 @@ def kapsam_sayfa(sayfa, gereksinimler, eslesme, testler):
     tablo_yaz(sayfa, ["Grup", "Toplam", "En az bir testi olan", "Testi olmayan", "Kapsam"], satirlar,
               [16, 10, 20, 15, 10])
     sayfa.append([])
-    sayfa.append(["Not: Test edilmiş olmak başarılı olmak demek değildir. Sonuç sütunları yürütmeden sonra doldurulur."])
+    sayfa.append(["Not: Test edilmiş olmak başarılı olmak demek değildir. "
+                  "Sonuç sütunları yürütmeden sonra doldurulur."])
 
 
 def main():

@@ -44,7 +44,10 @@ function tirnak(html) {
 
 const md = fs.readFileSync(girdi, 'utf8');
 let govde = marked.parse(md, { gfm: true, breaks: true });
-govde = govde.replace(/(<pre[\s\S]*?<\/pre>)|([^<]+|<[^>]+>)/g, (m, pre) => pre ? pre : tirnak(m));
+// Kod blokları ve satır içi kod olduğu gibi kalır; tırnak dönüşümü yalnızca düz metne uygulanır.
+govde = govde.replace(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)|([^<]+|<[^>]+>)/g, (m, kod) => kod ? kod : tirnak(m));
+// Y-01, TC-UT-05, BUG-07 gibi kimlik hücreleri tireden bölünmez.
+govde = govde.replace(/<td>([A-Z]{1,5}(?:-[A-Z]{1,4})?-\d+[a-z]?)<\/td>/g, '<td class="id">$1</td>');
 const css = fs.readFileSync(path.join(KLASOR, 'stil.css'), 'utf8');
 const sayfa = yatay ? '@page { size: A4 landscape; margin: 18mm 18mm 20mm 18mm; }' : '';
 const baslik = (md.match(/^#\s+(.+)$/m) || [, path.basename(girdi, '.md')])[1];

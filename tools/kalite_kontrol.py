@@ -38,7 +38,7 @@ def karmasiklik() -> bool:
 
 
 def kapsam(dosya: str = "coverage.xml") -> bool:
-    kok = ET.parse(Path(dosya)).getroot()
+    kok = ET.parse(Path(dosya)).getroot()  # noqa: S314  # kendi coverage.py çıktımız
     satir, dal = 100 * float(kok.get("line-rate")), 100 * float(kok.get("branch-rate"))
     print(f"Kapsam: statement %{satir:.1f} (hedef {STATEMENT_HEDEFI}), branch %{dal:.1f} (hedef {BRANCH_HEDEFI})")
     return satir >= STATEMENT_HEDEFI and dal >= BRANCH_HEDEFI

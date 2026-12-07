@@ -109,6 +109,17 @@ def test_config_yaml_sema_ile_ayni():
     assert (cfg["chunk_size"], cfg["chunk_overlap"], cfg["top_k"]) == (700, 100, 8)
 
 
+@pytest.mark.tc("TC-UT-68")
+def test_readme_karma_yukleyici_gercek_siniflari_gosterir():
+    # N-30: Karma Yükleyici katalogda DirectoryLoader olarak kayıtlı ama kod uzantıya göre yükleyici seçer;
+    # README tablosu kodda kullanılan sınıfları göstermeli.
+    satir = next(s for s in uret(YEREL)["README.md"].splitlines() if s.startswith("| N1 |"))
+    assert satir == ("| N1 | Karma Yükleyici | uzantıya göre: BSHTMLLoader, Docx2txtLoader, PyPDFLoader, TextLoader "
+                     "| yerel |")
+    tek = next(s for s in uret(BULUT)["README.md"].splitlines() if s.startswith("| N1 |"))
+    assert "langchain_community.document_loaders.PyPDFLoader" in tek
+
+
 @pytest.mark.tc("TC-UT-99")
 def test_torch_cpu_kaynagindan_kurulur():
     # BUG-05: sentence-transformers torch'u çeker; CUDA paketleri yerine CPU tekerlekleri kurulmalı.

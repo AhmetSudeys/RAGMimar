@@ -32,11 +32,13 @@ def junit_oku(klasor: Path) -> dict[str, list[tuple[str, str, str]]]:
     """Test ID -> [(durum, pytest test adı, ayrıntı)]."""
     sonuclar = defaultdict(list)
     for dosya in sorted(klasor.glob("*.xml")):
-        for tc in ET.parse(dosya).iter("testcase"):
+        # Kendi pytest çalıştırmalarımızın JUnit çıktısı; dışarıdan gelen veri değil.
+        for tc in ET.parse(dosya).iter("testcase"):  # noqa: S314
             ad = f"{tc.get('classname')}::{tc.get('name')}"
             hata = tc.find("failure") if tc.find("failure") is not None else tc.find("error")
             if hata is not None:
-                durum, ayrinti = "Fail", (hata.get("message") or "").splitlines()[0][:200] if hata.get("message") else ""
+                mesaj = hata.get("message") or ""
+                durum, ayrinti = "Fail", mesaj.splitlines()[0][:200] if mesaj else ""
             elif tc.find("skipped") is not None:
                 durum, ayrinti = "Not Run", (tc.find("skipped").get("message") or "atlandı")[:200]
             else:
@@ -69,7 +71,9 @@ def main() -> None:
     testler, _ = testleri_oku()
     junit = junit_oku(KOK / "05_Dynamic_Testing" / "sonuclar" / surum)
     elle_dosya = KOK / "02_Test_Planning" / "kaynak" / f"elle_sonuclar_{surum}.yaml"
-    elle = {e["id"]: e for e in yaml.safe_load(elle_dosya.read_text("utf-8"))["sonuclar"]} if elle_dosya.exists() else {}
+    elle = {}
+    if elle_dosya.exists():
+        elle = {e["id"]: e for e in yaml.safe_load(elle_dosya.read_text("utf-8"))["sonuclar"]}
     bugun = date.today().isoformat()
 
     yeni = []
@@ -94,7 +98,7 @@ def main() -> None:
     kayitlar = [k for k in eski if k["surum"] != surum] + yeni
     KAYIT.write_text("# tools/xlsx/sonuc_isle.py ile üretilir, elle değiştirilmez.\n"
                      + yaml.safe_dump({"kayitlar": kayitlar}, allow_unicode=True, sort_keys=False, width=1000),
-                     encoding="utf-8")
+                     encoding="utf-8", newline="\n")
 
     sayilar = {d: sum(k["durum"] == d for k in yeni) for d in DURUMLAR}
     print(f"{KAYIT.relative_to(KOK)}: {surum} ({commit}) için {len(yeni)} kayıt. " +

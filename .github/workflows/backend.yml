@@ -2,13 +2,16 @@
 name: backend
 
 on:
+  # Dallarda iş yalnızca PR'da çalışır, main'e birleşince bir kez daha çalışır (N-14).
+  # ci/** dalları kontrollü başarısızlık denemeleri içindir, push'ta da çalışır.
   push:
+    branches: [main, "ci/**"]
     paths:
       - "03_Application/src/backend/**"
       - "03_Application/tests/**"
       - "03_Application/pytest.ini"
       - "03_Application/.coveragerc"
-      - "tools/kalite_kontrol.py"
+      - "tools/**"
       - ".github/workflows/backend.yml"
   pull_request:
     paths:
@@ -16,8 +19,9 @@ on:
       - "03_Application/tests/**"
       - "03_Application/pytest.ini"
       - "03_Application/.coveragerc"
-      - "tools/kalite_kontrol.py"
+      - "tools/**"
       - ".github/workflows/backend.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -41,6 +45,8 @@ jobs:
         run: pip install -r src/backend/requirements-dev.txt
       - name: Ruff
         run: ruff check --output-format=github src/backend tests
+      - name: Ruff (tools/ betikleri)
+        run: ruff check --output-format=github ../tools
       - name: Radon cyclomatic complexity raporu
         run: radon cc -s -a src/backend/app
       - name: NFR-10 eşikleri (fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu)
