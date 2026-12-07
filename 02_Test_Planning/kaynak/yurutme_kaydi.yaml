@@ -2634,7 +2634,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2642,7 +2642,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-02
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2650,7 +2650,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-03
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2658,7 +2658,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-04
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2666,7 +2666,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-05
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2674,7 +2674,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-06
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2682,7 +2682,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-07
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2690,7 +2690,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-08
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2698,7 +2698,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-09
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 5 testten 5 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2706,7 +2706,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-10
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2714,7 +2714,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-11
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 3 testten 3 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2722,7 +2722,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-12
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2730,7 +2730,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-13
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2738,7 +2738,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-14
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2746,7 +2746,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-15
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2754,7 +2754,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-16
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2762,7 +2762,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-17
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2770,7 +2770,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-18
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2778,7 +2778,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-19
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2786,7 +2786,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-20
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2794,7 +2794,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-21
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2802,7 +2802,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-22
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2810,7 +2810,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-23
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2818,7 +2818,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-24
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2826,7 +2826,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-25
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2834,7 +2834,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-26
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2842,7 +2842,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-27
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2850,7 +2850,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-28
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2858,7 +2858,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-29
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2866,7 +2866,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-30
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2874,7 +2874,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-31
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2882,7 +2882,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-32
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2890,7 +2890,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-33
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2898,7 +2898,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-34
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 3 testten 3 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2906,7 +2906,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-35
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2914,7 +2914,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-36
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2922,7 +2922,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-37
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2930,7 +2930,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-38
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2938,7 +2938,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-39
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2946,7 +2946,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-40
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2954,7 +2954,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-41
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2962,7 +2962,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-42
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2970,7 +2970,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-43
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2978,7 +2978,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-44
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 3 testten 3 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2986,7 +2986,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-45
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -2994,7 +2994,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-46
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3002,7 +3002,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-47
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3010,7 +3010,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-48
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3018,7 +3018,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-49
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3026,7 +3026,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-50
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3034,7 +3034,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-51
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3042,7 +3042,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-52
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3050,7 +3050,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-53
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3058,7 +3058,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-54
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3066,7 +3066,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-55
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3074,7 +3074,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-56
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3082,7 +3082,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-57
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3090,7 +3090,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-58
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 6 testten 6 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3098,7 +3098,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-59
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3106,7 +3106,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-60
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3114,7 +3114,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-61
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3122,7 +3122,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-62
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3130,7 +3130,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-63
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3138,7 +3138,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-64
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3146,7 +3146,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-65
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3154,7 +3154,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-66
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3162,7 +3162,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-67
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3170,15 +3170,15 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-68
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
-  gercek_sonuc: 'pytest: 5 testten 5 geçti'
+  gercek_sonuc: 'pytest: 6 testten 6 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
   tarih: '2026-12-07'
   bug_id: ''
 - id: TC-UT-69
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3186,7 +3186,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-70
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 30 testten 30 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3194,7 +3194,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-71
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 30 testten 30 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3202,7 +3202,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-72
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3210,7 +3210,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-73
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 7 testten 7 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3218,7 +3218,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-74
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 3 testten 3 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3226,7 +3226,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-75
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3234,7 +3234,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-76
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3242,7 +3242,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-77
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3250,7 +3250,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-78
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3258,7 +3258,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-79
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3266,7 +3266,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-80
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3274,7 +3274,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-81
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3282,7 +3282,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-82
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 6 testten 6 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3290,7 +3290,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-83
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3298,7 +3298,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-84
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3306,7 +3306,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-85
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3314,7 +3314,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-86
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3322,7 +3322,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-87
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3330,7 +3330,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-88
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3338,7 +3338,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-89
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3346,7 +3346,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-90
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3354,7 +3354,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-91
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3362,7 +3362,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-92
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3370,7 +3370,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-93
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3378,7 +3378,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-94
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 9 testten 9 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3386,7 +3386,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-95
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3394,7 +3394,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-96
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3402,7 +3402,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-97
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 4 testten 4 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3410,7 +3410,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-98
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3418,7 +3418,7 @@ kayitlar:
   bug_id: ''
 - id: TC-UT-99
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3426,7 +3426,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3434,7 +3434,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-02
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3442,7 +3442,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-03
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3450,7 +3450,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-04
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3458,7 +3458,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-05
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3466,7 +3466,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-06
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 3 testten 3 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3474,7 +3474,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-07
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3482,7 +3482,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-08
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3490,7 +3490,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-09
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3498,7 +3498,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-10
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3506,7 +3506,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-11
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3514,7 +3514,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-12
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3522,7 +3522,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-13
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3530,7 +3530,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-14
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3538,7 +3538,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-15
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3546,7 +3546,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-16
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3554,7 +3554,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-17
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3562,7 +3562,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-18
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3570,7 +3570,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-19
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3578,7 +3578,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-20
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3586,7 +3586,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-21
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3594,7 +3594,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-22
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3602,7 +3602,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-23
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3610,7 +3610,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-24
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3618,7 +3618,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-25
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3626,7 +3626,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-26
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3634,7 +3634,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-27
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3642,7 +3642,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-28
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3650,7 +3650,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-29
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3658,7 +3658,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-30
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 10 proje ve 30 şema sürümü yazıldı, api ve db yeniden başlatıldı; künye, sürümler, şema, katalog ve şablonlar önce ve sonra aynı, nginx üzerinden yönetici girişi 200 (BUG-08 düzeltmesi).
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3666,7 +3666,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-31
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3674,7 +3674,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-32
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3682,7 +3682,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-33
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3690,7 +3690,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-34
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3698,7 +3698,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-35
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3706,7 +3706,7 @@ kayitlar:
   bug_id: ''
 - id: TC-IT-36
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/birim_entegrasyon.xml
@@ -3714,7 +3714,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3722,7 +3722,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-02
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3730,7 +3730,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-03
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3738,7 +3738,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-04
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3746,7 +3746,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-05
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3754,7 +3754,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-06
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3762,7 +3762,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-07
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3770,7 +3770,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-08
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3778,7 +3778,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-09
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: Bozuk ve bilinmeyen bileşenli JSON 422; 1048577, 1572864 ve 11534336 bayt uygulamanın 413 FILE_TOO_LARGE gövdesi; 13631488 bayt nginx 413 ve standart JSON gövde (BUG-07 düzeltmesi).
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml, 05_Dynamic_Testing/kanit/br13_nginx_govde_siniri_v1.1.txt
@@ -3786,7 +3786,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-10
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3794,7 +3794,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-11
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3802,7 +3802,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-12
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3810,7 +3810,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-13
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3818,7 +3818,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-14
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3826,7 +3826,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-15
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3834,7 +3834,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-16
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3842,7 +3842,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-17
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3850,7 +3850,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-18
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3858,7 +3858,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-19
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3866,15 +3866,15 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-20
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
-  gercek_sonuc: 'Üç şablonun imajı commit 7e4374b''de derlendi (çıkış kodu 0, 659 sn; yerel imajda torch 2.15.0+cpu, nvidia paketi 0). bbd6d34''te tekrar başlatılan derleme bilgisayarda bellek azaldığı için yarıda kesildi; bu yüzden imaja giren bütün üretilen dosyalar (Dockerfile, requirements.txt, config.yaml, rag/*.py, .env.example) iki commit arasında karşılaştırıldı: üç şablonda da aynı. Değişen tek dosya README.md, imaja kopyalanmaz.'
+  gercek_sonuc: 'Üç şablonun imajı commit 7e4374b''de derlendi (çıkış kodu 0, 659 sn; yerel imajda torch 2.15.0+cpu, nvidia paketi 0). bbd6d34''te tekrar başlatılan derleme bilgisayarda bellek azaldığı için yarıda kesildi; bu yüzden imaja giren bütün üretilen dosyalar (Dockerfile, requirements.txt, config.yaml, rag/*.py, .env.example) iki commit arasında karşılaştırıldı: üç şablonda da aynı. Değişen tek dosya README.md, imaja kopyalanmaz. 6a12b53''te de yalnızca README şablonu değişti.'
   kanit: 05_Dynamic_Testing/kanit/docker_build_yerel_v1.1.txt, docker_build_bulut_v1.1.txt, docker_build_minimum_v1.1.txt, tc_st_20_v1.1_dosya_karsilastirmasi.txt
   tarih: '2026-12-07'
   bug_id: BUG-05
 - id: TC-ST-21
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3882,7 +3882,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-22
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'Ruff 0 bulgu (src, tests ve tools); radon: 283 bloğun 283''ü CC 10 veya altında (%100, en yüksek 10); kapsam statement %97,0 (2124/2190), branch %91,0 (424/466).'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/kapsam.txt, radon_cc.json
@@ -3890,7 +3890,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-23
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3898,7 +3898,7 @@ kayitlar:
   bug_id: ''
 - id: TC-ST-24
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3906,23 +3906,23 @@ kayitlar:
   bug_id: ''
 - id: TC-PT-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
-  gercek_sonuc: 'Sunucuda (performans iş akışı, ayrı ragmimar_perf yığını) 20 kullanıcı, 5 dk: PUT schema 5884 istek, p95 31 ms, hata oranı %0.'
+  gercek_sonuc: 'Sunucuda (performans iş akışı, ayrı ragmimar_perf yığını) 20 kullanıcı, 5 dk: PUT schema 5884 istek, p95 31 ms, hata oranı %0. Ölçüm e446e5f''de yapıldı; 6a12b53''e kadar yalnızca üretilen README''nin metni değişti.'
   kanit: 05_Dynamic_Testing/performans/nfr01_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951
   tarih: '2026-12-07'
   bug_id: ''
 - id: TC-PT-02
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
-  gercek_sonuc: 'Sunucuda 20 kullanıcı, 5 dk: generate 5725 istek p95 68 ms, download 5725 istek p95 39 ms, hata oranı %0.'
+  gercek_sonuc: 'Sunucuda 20 kullanıcı, 5 dk: generate 5725 istek p95 68 ms, download 5725 istek p95 39 ms, hata oranı %0. Ölçüm e446e5f''de yapıldı; 6a12b53''e kadar yalnızca üretilen README''nin metni değişti.'
   kanit: 05_Dynamic_Testing/performans/nfr02_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951
   tarih: '2026-12-07'
   bug_id: ''
 - id: TC-SEC-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3930,7 +3930,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-02
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 2 testten 2 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3938,7 +3938,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-03
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3946,7 +3946,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-04
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3954,7 +3954,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-05
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/sistem.xml
@@ -3962,7 +3962,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-06
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: '30 şemadan üretilen paket gitleaks v8.30.1 ile tarandı (CI''daki guvenlik.yml adımlarıyla aynı, yerel Docker imajıyla): 0 bulgu.'
   kanit: 05_Dynamic_Testing/guvenlik/gitleaks_uretilen_kod_v1.1.txt
@@ -3970,7 +3970,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-07
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3978,7 +3978,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-08
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3986,7 +3986,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-09
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -3994,7 +3994,7 @@ kayitlar:
   bug_id: ''
 - id: TC-SEC-10
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'pytest: 1 testten 1 geçti'
   kanit: 05_Dynamic_Testing/sonuclar/v1.1/guvenlik.xml
@@ -4002,7 +4002,7 @@ kayitlar:
   bug_id: ''
 - id: TC-US-01
   surum: v1.1
-  commit: bbd6d34
+  commit: 6a12b53
   durum: Pass
   gercek_sonuc: 'Tanımlı kullanıcı profilleriyle simüle edilmiş 3 katılımcı (Y-22), G1-G3: tamamlama oranı %100 (9/9); medyan süre G1 93 sn, G2 53 sn, G3 16 sn; kullanıcı hatası 0. Bulunan 5 bulgu düzeltildi.'
   kanit: 06_Validation/kullanilabilirlik/Kullanilabilirlik_Oturumlari.md, sonuclar.yaml, Kullanilabilirlik_Sonuclari.xlsx, oturumlar/K1-K3/

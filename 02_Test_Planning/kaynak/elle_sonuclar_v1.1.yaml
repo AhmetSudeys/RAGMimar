@@ -1,11 +1,11 @@
-# v1.1 (etiket v1.1, commit bbd6d34) için pytest JUnit XML'inde olmayan veya ayrıca açıklanması gereken sonuçlar.
+# v1.1 (uygulama kodu 6a12b53) için pytest JUnit XML'inde olmayan veya ayrıca açıklanması gereken sonuçlar.
 # tools/xlsx/sonuc_isle.py v1.1 bu dosyayı JUnit sonuçlarıyla birleştirir. Sonuç uydurulmaz: yürütülmeyen test Not Run kalır.
 surum: v1.1
 sonuclar:
   - id: TC-ST-20
     tarih: "2026-12-07"
     durum: Pass
-    gercek_sonuc: "Üç şablonun imajı commit 7e4374b'de derlendi (çıkış kodu 0, 659 sn; yerel imajda torch 2.15.0+cpu, nvidia paketi 0). bbd6d34'te tekrar başlatılan derleme bilgisayarda bellek azaldığı için yarıda kesildi; bu yüzden imaja giren bütün üretilen dosyalar (Dockerfile, requirements.txt, config.yaml, rag/*.py, .env.example) iki commit arasında karşılaştırıldı: üç şablonda da aynı. Değişen tek dosya README.md, imaja kopyalanmaz."
+    gercek_sonuc: "Üç şablonun imajı commit 7e4374b'de derlendi (çıkış kodu 0, 659 sn; yerel imajda torch 2.15.0+cpu, nvidia paketi 0). bbd6d34'te tekrar başlatılan derleme bilgisayarda bellek azaldığı için yarıda kesildi; bu yüzden imaja giren bütün üretilen dosyalar (Dockerfile, requirements.txt, config.yaml, rag/*.py, .env.example) iki commit arasında karşılaştırıldı: üç şablonda da aynı. Değişen tek dosya README.md, imaja kopyalanmaz. 6a12b53'te de yalnızca README şablonu değişti."
     kanit: "05_Dynamic_Testing/kanit/docker_build_yerel_v1.1.txt, docker_build_bulut_v1.1.txt, docker_build_minimum_v1.1.txt, tc_st_20_v1.1_dosya_karsilastirmasi.txt"
     bug_id: BUG-05
   - id: TC-SEC-06
@@ -36,10 +36,10 @@ sonuclar:
   - id: TC-PT-01
     tarih: "2026-12-07"
     durum: Pass
-    gercek_sonuc: "Sunucuda (performans iş akışı, ayrı ragmimar_perf yığını) 20 kullanıcı, 5 dk: PUT schema 5884 istek, p95 31 ms, hata oranı %0."
+    gercek_sonuc: "Sunucuda (performans iş akışı, ayrı ragmimar_perf yığını) 20 kullanıcı, 5 dk: PUT schema 5884 istek, p95 31 ms, hata oranı %0. Ölçüm e446e5f'de yapıldı; 6a12b53'e kadar yalnızca üretilen README'nin metni değişti."
     kanit: "05_Dynamic_Testing/performans/nfr01_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951"
   - id: TC-PT-02
     tarih: "2026-12-07"
     durum: Pass
-    gercek_sonuc: "Sunucuda 20 kullanıcı, 5 dk: generate 5725 istek p95 68 ms, download 5725 istek p95 39 ms, hata oranı %0."
+    gercek_sonuc: "Sunucuda 20 kullanıcı, 5 dk: generate 5725 istek p95 68 ms, download 5725 istek p95 39 ms, hata oranı %0. Ölçüm e446e5f'de yapıldı; 6a12b53'e kadar yalnızca üretilen README'nin metni değişti."
     kanit: "05_Dynamic_Testing/performans/nfr02_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951"
