@@ -1,0 +1,452 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-07T10:13:10.339Z",
+    "formats": {
+      "python": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/versions.py": {
+            "lines": 250,
+            "tokens": 2970,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/tokens.py": {
+            "lines": 34,
+            "tokens": 186,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/slug.py": {
+            "lines": 26,
+            "tokens": 220,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/rules.py": {
+            "lines": 495,
+            "tokens": 4491,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/retention.py": {
+            "lines": 48,
+            "tokens": 379,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/kunye.py": {
+            "lines": 87,
+            "tokens": 1130,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/katalog.py": {
+            "lines": 145,
+            "tokens": 2015,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/json_io.py": {
+            "lines": 135,
+            "tokens": 1835,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/estimate.py": {
+            "lines": 78,
+            "tokens": 650,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/auth.py": {
+            "lines": 105,
+            "tokens": 1115,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/services/alternatives.py": {
+            "lines": 46,
+            "tokens": 491,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/seed/yukle.py": {
+            "lines": 126,
+            "tokens": 1499,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/yanitlar.py": {
+            "lines": 76,
+            "tokens": 882,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/schema.py": {
+            "lines": 112,
+            "tokens": 1513,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/projects.py": {
+            "lines": 110,
+            "tokens": 1398,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/presets.py": {
+            "lines": 67,
+            "tokens": 930,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/health.py": {
+            "lines": 15,
+            "tokens": 140,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/deps.py": {
+            "lines": 55,
+            "tokens": 485,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/codegen.py": {
+            "lines": 111,
+            "tokens": 1386,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/catalog.py": {
+            "lines": 95,
+            "tokens": 1151,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/routers/admin.py": {
+            "lines": 81,
+            "tokens": 894,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/codegen/generator.py": {
+            "lines": 93,
+            "tokens": 1461,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/models.py": {
+            "lines": 189,
+            "tokens": 2268,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/main.py": {
+            "lines": 101,
+            "tokens": 989,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/errors.py": {
+            "lines": 109,
+            "tokens": 1198,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/db.py": {
+            "lines": 40,
+            "tokens": 287,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/config.py": {
+            "lines": 23,
+            "tokens": 193,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/clock.py": {
+            "lines": 11,
+            "tokens": 44,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/cli.py": {
+            "lines": 108,
+            "tokens": 1056,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 2971,
+          "tokens": 33256,
+          "sources": 29,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "json": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/seed/presets.json": {
+            "lines": 57,
+            "tokens": 391,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/seed/catalog.json": {
+            "lines": 452,
+            "tokens": 2963,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 509,
+          "tokens": 3354,
+          "sources": 2,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "markdown": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-v1.0/03_Application/src/backend/app/codegen/core_packages.txt": {
+            "lines": 9,
+            "tokens": 27,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 9,
+          "tokens": 27,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 3489,
+      "tokens": 36637,
+      "sources": 32,
+      "clones": 0,
+      "duplicatedLines": 0,
+      "duplicatedTokens": 0,
+      "percentage": 0,
+      "percentageTokens": 0,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": []
+}
