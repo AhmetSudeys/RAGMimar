@@ -147,8 +147,13 @@ v1.1 adayından sonra main'e şu değişiklikler girdi; bunların ardından büt
 | Kapsam | statement %97,0 (2124/2190), branch %91,0 (424/466) |
 | Ruff ve radon | 0 bulgu; 283 bloğun hepsi CC 10 veya altında |
 
-Test case bazında: v1.0 155 Pass, 1 Fail, 1 Not Run (157). v1.1 170 Pass, 0 Fail, 0 Blocked, 2 Not Run (172).
+Test case bazında: v1.0 155 Pass, 1 Fail, 1 Not Run (157). v1.1 172 Pass, 0 Fail, 0 Blocked, 0 Not Run (172).
 
 Regresyon için seçilen 22 test v1.1'de de Pass. Yeni hata çıkmadı.
 
-TC-PT-01 ve TC-PT-02 Not Run kaldı. Ölçüm sunucuda `performans` iş akışıyla yapılır; GitHub Actions bu tarihte iş başlatmadı (iş akışları `startup_failure` veriyor ya da kuyrukta kalıyor). Actions yeniden çalışınca ölçüm yapılıp kayda eklenecek.
+TC-PT-01 ve TC-PT-02 sunucuda `performans` iş akışıyla ölçüldü (https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951). Ölçüm e446e5f'de yapıldı; bu commit'in uygulama kodu bbd6d34 ile aynıdır.
+
+- TC-PT-01: PUT schema 5884 istek, p95 31 ms, hata %0. v1.0'da p95 33 ms idi.
+- TC-PT-02: generate p95 68 ms, download p95 39 ms, hata %0. v1.0'da 52 ms ve 30 ms idi.
+
+Her iki ölçüm de eşiklerin çok altında. GitHub Actions ölçümden önce bir süre iş başlatmadı (`startup_failure`), sonra kendiliğinden düzeldi.

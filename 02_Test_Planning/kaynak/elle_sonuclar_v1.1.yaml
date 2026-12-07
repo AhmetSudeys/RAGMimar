@@ -35,11 +35,11 @@ sonuclar:
     kanit: "06_Validation/kullanilabilirlik/Kullanilabilirlik_Oturumlari.md, sonuclar.yaml, Kullanilabilirlik_Sonuclari.xlsx, oturumlar/K1-K3/"
   - id: TC-PT-01
     tarih: "2026-12-07"
-    durum: Not Run
-    gercek_sonuc: "v1.1'de yürütülmedi. Ölçüm sunucuda GitHub Actions iş akışıyla (performans.yml) yapılır; Actions bu tarihte iş başlatmadı. v1.0 sonucu Pass (p95 33 ms, hata %0)."
-    kanit: ""
+    durum: Pass
+    gercek_sonuc: "Sunucuda (performans iş akışı, ayrı ragmimar_perf yığını) 20 kullanıcı, 5 dk: PUT schema 5884 istek, p95 31 ms, hata oranı %0."
+    kanit: "05_Dynamic_Testing/performans/nfr01_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951"
   - id: TC-PT-02
     tarih: "2026-12-07"
-    durum: Not Run
-    gercek_sonuc: "v1.1'de yürütülmedi, nedeni TC-PT-01 ile aynı. v1.0 sonucu Pass (generate p95 52 ms, download p95 30 ms)."
-    kanit: ""
+    durum: Pass
+    gercek_sonuc: "Sunucuda 20 kullanıcı, 5 dk: generate 5725 istek p95 68 ms, download 5725 istek p95 39 ms, hata oranı %0."
+    kanit: "05_Dynamic_Testing/performans/nfr02_2026-12-07_1952/, https://github.com/AhmetSudeys/RAGMimar/actions/runs/47904614951"
