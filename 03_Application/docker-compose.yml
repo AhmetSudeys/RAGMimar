@@ -30,6 +30,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET .env dosyasında tanımlı olmalı}
       CLEANUP_HOUR: ${CLEANUP_HOUR:-3}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # CR-01: yerel sistem testlerinde "sahte" verilir; varsayılan gerçek sağlayıcıdır (GELISTIRME.md 15.3).
+      DENEME_SAGLAYICI: ${DENEME_SAGLAYICI:-gercek}
     depends_on:
       db:
         condition: service_healthy
