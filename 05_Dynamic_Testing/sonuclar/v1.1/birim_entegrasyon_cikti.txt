@@ -1,0 +1,105 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\TumProjeler_Sudeys\RAGMimar\03_Application
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, langsmith-0.16.9, locust-2.48.0, cov-7.1.0
+collected 380 items / 34 deselected / 346 selected
+
+tests\integration\test_admin.py ....                                     [  1%]
+tests\integration\test_catalog.py ...                                    [  2%]
+tests\integration\test_codegen_api.py ....                               [  3%]
+tests\integration\test_deneme_api.py .......                             [  5%]
+tests\integration\test_errors.py ...                                     [  6%]
+tests\integration\test_health.py .                                       [  6%]
+tests\integration\test_json_io.py ....                                   [  7%]
+tests\integration\test_kalicilik.py .                                    [  7%]
+tests\integration\test_models.py ...........                             [ 10%]
+tests\integration\test_presets.py ..                                     [ 11%]
+tests\integration\test_projects.py ......                                [ 13%]
+tests\integration\test_retention.py ...                                  [ 14%]
+tests\integration\test_schema.py ..................                      [ 19%]
+tests\integration\test_seed.py .......                                   [ 21%]
+tests\integration\test_versions.py ....                                  [ 22%]
+tests\unit\test_access_log.py ..                                         [ 23%]
+tests\unit\test_alternatives.py ........                                 [ 25%]
+tests\unit\test_auth.py ..........                                       [ 28%]
+tests\unit\test_cli.py .                                                 [ 28%]
+tests\unit\test_clock.py ..                                              [ 29%]
+tests\unit\test_codegen.py ................                              [ 33%]
+tests\unit\test_codegen_nfr03.py ....................................... [ 45%]
+.....................                                                    [ 51%]
+tests\unit\test_codegen_sema_seti.py ..                                  [ 51%]
+tests\unit\test_deneme.py .....................                          [ 57%]
+tests\unit\test_errors.py ........                                       [ 60%]
+tests\unit\test_estimate.py ................                             [ 64%]
+tests\unit\test_json_io.py ..                                            [ 65%]
+tests\unit\test_katalog.py .                                             [ 65%]
+tests\unit\test_kunye.py ......                                          [ 67%]
+tests\unit\test_params.py .............                                  [ 71%]
+tests\unit\test_presets.py .                                             [ 71%]
+tests\unit\test_retention.py ......                                      [ 73%]
+tests\unit\test_rules.py .......................................         [ 84%]
+tests\unit\test_seed_dosyalari.py .............                          [ 88%]
+tests\unit\test_slug.py ...........                                      [ 91%]
+tests\unit\test_status.py ...................                            [ 96%]
+tests\unit\test_tokens.py .......                                        [ 98%]
+tests\unit\test_zamanlayici.py ....                                      [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_deneme_api.py::test_uctan_uca_oturum
+  E:\TumProjeler_Sudeys\RAGMimar\03_Application\src\backend\app\services\deneme\hat.py:120: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+    from langchain_community.vectorstores import FAISS
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: E:\TumProjeler_Sudeys\RAGMimar\05_Dynamic_Testing\sonuclar\v1.1\birim_entegrasyon.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                                                    Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------
+src\backend\app\__init__.py                                 0      0      0      0   100%
+src\backend\app\cli.py                                     73      7     16      4    88%   61-62, 70-71, 74-75, 109
+src\backend\app\clock.py                                    3      0      0      0   100%
+src\backend\app\codegen\__init__.py                         0      0      0      0   100%
+src\backend\app\codegen\generator.py                       65      0     12      0   100%
+src\backend\app\codegen\templates\query.py.j2              15      7      2      0    47%   12, 15-23
+src\backend\app\codegen\templates\requirements.txt.j2       1      0      0      0   100%
+src\backend\app\config.py                                  14      0      0      0   100%
+src\backend\app\db.py                                      22      0      0      0   100%
+src\backend\app\errors.py                                  68      1      8      2    96%   71->73, 104
+src\backend\app\main.py                                    70      3     10      0    96%   64, 71-73
+src\backend\app\models.py                                  95      0      0      0   100%
+src\backend\app\routers\__init__.py                         0      0      0      0   100%
+src\backend\app\routers\admin.py                           56      1     14      1    97%   72
+src\backend\app\routers\catalog.py                         63      1     18      1    98%   52
+src\backend\app\routers\codegen.py                         75      1     16      2    97%   32, 108->107
+src\backend\app\routers\deneme.py                         103      5     22      0    96%   158-162
+src\backend\app\routers\deps.py                            32      0      6      0   100%
+src\backend\app\routers\health.py                          10      0      0      0   100%
+src\backend\app\routers\presets.py                         42      0      6      0   100%
+src\backend\app\routers\projects.py                        72      0     10      0   100%
+src\backend\app\routers\schema.py                          70      0     10      0   100%
+src\backend\app\routers\yanitlar.py                        23      0      2      0   100%
+src\backend\app\seed\__init__.py                            0      0      0      0   100%
+src\backend\app\seed\yukle.py                              83      0     26      0   100%
+src\backend\app\services\__init__.py                        0      0      0      0   100%
+src\backend\app\services\alternatives.py                   18      0      2      0   100%
+src\backend\app\services\auth.py                           61      0     12      0   100%
+src\backend\app\services\deneme\__init__.py                 0      0      0      0   100%
+src\backend\app\services\deneme\hat.py                    111      3     30      3    96%   41->43, 68-70, 130
+src\backend\app\services\deneme\oturumlar.py              109      4     16      1    96%   94-97, 99->exit
+src\backend\app\services\deneme\saglayicilar.py           103     12     20      3    86%   130, 141-152, 162-165
+src\backend\app\services\deneme\uygunluk.py                43      0     18      0   100%
+src\backend\app\services\estimate.py                       38      0      2      0   100%
+src\backend\app\services\json_io.py                        88      9     32      8    86%   67, 76-77, 80, 88, 93, 101, 124, 133
+src\backend\app\services\katalog.py                        92     11     40      9    83%   46, 65-67, 73, 78, 93, 95, 109, 115, 145
+src\backend\app\services\kunye.py                          47      0     16      0   100%
+src\backend\app\services\retention.py                      23      0      0      0   100%
+src\backend\app\services\rules.py                         242      0     64      0   100%
+src\backend\app\services\slug.py                           14      0      0      0   100%
+src\backend\app\services\tokens.py                         13      0      0      0   100%
+src\backend\app\services\versions.py                      133      1     36      2    98%   182->184, 195
+---------------------------------------------------------------------------------------------------
+TOTAL                                                    2190     66    466     36    96%
+========== 346 passed, 34 deselected, 1 warning in 119.27s (0:01:59) ==========

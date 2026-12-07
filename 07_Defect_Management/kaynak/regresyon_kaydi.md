@@ -124,3 +124,31 @@ Test case bazında (172 test case):
 - UAT işveren ekip tarafından yapılacak.
 - Deneme Alanı yalnızca sahte sağlayıcıyla test edildi. Gerçek OpenAI, Cohere ve Anthropic çağrıları kullanıcının kendi anahtarıyla çalışır, otomatik testlerde denenmedi.
 - nginx'teki resolver değişikliği sunucuya dağıtımla gitti; sunucuda api yeniden başlatma denemesi ayrıca yapılmadı.
+
+## 9. v1.1 son çalıştırma (commit bbd6d34)
+
+v1.1 adayından sonra main'e şu değişiklikler girdi; bunların ardından bütün paket yeniden çalıştırıldı:
+
+| PR | Değişiklik |
+|---|---|
+| #40 | İyileştirme notları: araçlar, hata yönetimi (N-11, Y-31), belgeler |
+| #41 | Arayüzün yeniden tasarımı (N-29, N-30) |
+| #42 | Kullanılabilirlik oturumları ve bulguların düzeltmeleri (B-01-B-05) |
+| #43 | Kod üreticide karmaşıklık düzeltmesi (NFR-10) |
+
+| Paket | Sonuç |
+|---|---|
+| Birim ve entegrasyon (TC-IT-30 dahil) | 346 geçti, 0 başarısız |
+| Güvenlik | 9 geçti |
+| Sistem (Playwright dahil) | 24 geçti; ekran görüntüleri `05_Dynamic_Testing/kanit/ui_v1.1/` |
+| TC-SEC-06 | 30 paket, gitleaks 0 bulgu |
+| TC-ST-20 | Pass; derlemeye giren dosyalar 7e4374b ile aynı (`tc_st_20_v1.1_dosya_karsilastirmasi.txt`) |
+| TC-US-01 | Pass; 3 katılımcı, %100 tamamlama |
+| Kapsam | statement %97,0 (2124/2190), branch %91,0 (424/466) |
+| Ruff ve radon | 0 bulgu; 283 bloğun hepsi CC 10 veya altında |
+
+Test case bazında: v1.0 155 Pass, 1 Fail, 1 Not Run (157). v1.1 170 Pass, 0 Fail, 0 Blocked, 2 Not Run (172).
+
+Regresyon için seçilen 22 test v1.1'de de Pass. Yeni hata çıkmadı.
+
+TC-PT-01 ve TC-PT-02 Not Run kaldı. Ölçüm sunucuda `performans` iş akışıyla yapılır; GitHub Actions bu tarihte iş başlatmadı (iş akışları `startup_failure` veriyor ya da kuyrukta kalıyor). Actions yeniden çalışınca ölçüm yapılıp kayda eklenecek.
