@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { istek } from '../api/client'
 import { HataListesi } from '../components/HataListesi'
 import { DUGUMLER, type DugumId, type KatalogBileseni } from '../types'
+import { RAG_ASAMALARI } from '../components/ragAsamalari'
 import { useYoneticiHatasi, type Hata } from '../components/yoneticiHatasi'
 import { YoneticiCercevesi } from './Yonetici'
 
@@ -93,7 +94,7 @@ function BilesenFormu({ ilk, kimlik, onBitti }: { ilk: Form; kimlik: number | nu
   }
 
   return (
-    <form className="form panel" onSubmit={gonder} noValidate>
+    <form className="form kart" style={{ marginTop: '1rem', maxWidth: 760 }} onSubmit={gonder} noValidate>
       <h2>{kimlik === null ? 'Yeni Bileşen' : 'Bileşeni düzenle'}</h2>
       <label htmlFor="b-ad">Ad</label>
       <input id="b-ad" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -207,10 +208,17 @@ export function KatalogYonetimi() {
 
   return (
     <YoneticiCercevesi baslik="Katalog yönetimi">
-      <button type="button" className="dugme dugme-ana" onClick={() => setForm({ ilk: BOS_FORM, kimlik: null })}>
-        Yeni Bileşen
-      </button>
-      {bilgi && <p role="status">{bilgi}</p>}
+      <div className="yonetici-arac">
+        <button type="button" className="dugme dugme-ana" onClick={() => setForm({ ilk: BOS_FORM, kimlik: null })}>
+          Yeni Bileşen
+        </button>
+        <span className="soluk kucuk">{liste.length} bileşen, {liste.filter((b) => b.status === 'pasif').length} pasif</span>
+      </div>
+      {bilgi && (
+        <p className="bilgi-kutusu" role="status" style={{ marginTop: '1rem' }}>
+          {bilgi}
+        </p>
+      )}
       {hata && <HataListesi mesaj={hata.mesaj} detaylar={hata.detaylar} />}
       {form && (
         <BilesenFormu
@@ -224,9 +232,11 @@ export function KatalogYonetimi() {
         />
       )}
       {DUGUMLER.map((d) => (
-        <section key={d}>
-          <h2>{d}</h2>
-          <table className="tablo">
+        <section key={d} className="kart katalog-bolumu">
+          <h2>
+            <span className="mono">{d}</span> {RAG_ASAMALARI.find((a) => a.id === d)?.ad}
+          </h2>
+          <table className="tablo katalog-tablo">
             <thead>
               <tr>
                 <th>Ad</th>
@@ -242,8 +252,10 @@ export function KatalogYonetimi() {
                 .map((b) => (
                   <tr key={b.id}>
                     <td>{b.name}</td>
-                    <td>{b.deployment}</td>
-                    <td>{b.pip_package}</td>
+                    <td>
+                      <span className={`etiket${b.deployment === 'api' ? ' etiket-api' : ''}`}>{b.deployment}</span>
+                    </td>
+                    <td className="mono">{b.pip_package}</td>
                     <td>{b.status === 'pasif' ? <span className="rozet rozet-gri">Pasif</span> : 'Aktif'}</td>
                     <td>
                       <button type="button" className="dugme-metin" onClick={() => setForm({ ilk: formdan(b), kimlik: b.id })}>
