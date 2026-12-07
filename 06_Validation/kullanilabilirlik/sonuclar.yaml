@@ -1,0 +1,11 @@
+# Kullanılabilirlik testi sonuçları (NFR-09, TC-US-01). Gözlemci formlarından girilir; veri uydurulmaz.
+# Her katılımcı için üç görev satırı. sure_sn: saniye cinsinden süre; tamamladi: true veya false.
+# Örnek:
+#   - katilimci: K1
+#     tarih: "2026-12-09"
+#     deneyim: az
+#     gorevler:
+#       - {gorev: G1, sure_sn: 0, tamamladi: false, hata: 0, tekrar: 0, yardim: false, yorum: ""}
+#       - {gorev: G2, ...}
+#       - {gorev: G3, ...}
+katilimcilar: []
