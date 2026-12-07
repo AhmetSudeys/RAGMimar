@@ -19,6 +19,8 @@ COPY --chown=ragmimar:ragmimar app ./app
 USER ragmimar
 EXPOSE 8000
 
+# Uvicorn tek işçiyle çalışır: CR-01 deneme oturumları (anahtarlar ve indeks) sürecin belleğinde tutulur,
+# birden fazla işçide istekler farklı süreçlere düşer ve oturum bulunamaz (GELISTIRME.md 15.3).
 # Göçler her başlangıçta uygulanır, sonra API açılır. Uvicorn'un erişim logu kapalıdır;
 # yerine belirteci maskeleyen uygulama logu kullanılır (NFR-12).
 CMD ["sh", "-c", "python -m app.cli migrate && python -m app.cli seed --bos-ise && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --proxy-headers --forwarded-allow-ips='*'"]
