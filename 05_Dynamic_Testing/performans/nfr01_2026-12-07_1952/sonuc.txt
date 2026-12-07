@@ -1,0 +1,3 @@
+PUT /api/p/[belirtec]/schema: istek 5884, p95 31 ms (eşik 500 ms)
+Hata oranı: %0.00 (eşik %1)
+Sonuç: GEÇTİ

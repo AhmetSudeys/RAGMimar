@@ -1,0 +1,4 @@
+POST /api/p/[belirtec]/generate: istek 5725, p95 68 ms (eşik 2000 ms)
+GET /api/p/[belirtec]/download: istek 5725, p95 39 ms (eşik 2000 ms)
+Hata oranı: %0.00 (eşik %1)
+Sonuç: GEÇTİ
