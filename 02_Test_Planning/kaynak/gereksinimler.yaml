@@ -63,3 +63,13 @@ gereksinimler:
   - {id: BR-11, tur: BR, baslik: Yönetici parola politikası, oncelik: Orta, dogrulama: Test, us: [US-12], ac: [AC-12.3], uc: [UC-06]}
   - {id: BR-12, tur: BR, baslik: Tahmini indeks boyutu, oncelik: Orta, dogrulama: Test, us: [US-05, US-06], ac: [AC-06.1, AC-06.2, AC-06.3], uc: [UC-02]}
   - {id: BR-13, tur: BR, baslik: JSON içe aktarma kuralları, oncelik: Orta, dogrulama: Test, us: [US-10], ac: [AC-10.2, AC-10.3, AC-10.4], uc: [UC-04]}
+
+  # CR-01 ile eklendi (Deneme Alanı, v1.1). Metinler GELISTIRME.md 15.2 ve 07_Defect_Management/kaynak/Change_Request.md.
+  - {id: FR-24, tur: FR, baslik: "Deneme Alanı erişimi (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: FR-25, tur: FR, baslik: "Doküman yükleme (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: FR-26, tur: FR, baslik: "API anahtarı girişi (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: FR-27, tur: FR, baslik: "Sistemi kurma (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: FR-28, tur: FR, baslik: "Sohbet (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: BR-14, tur: BR, baslik: "Deneme uygunluğu (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: BR-15, tur: BR, baslik: "Oturum ömrü ve sınırlar (CR-01 ile eklendi)", oncelik: Orta, dogrulama: Test, us: [], ac: [], uc: []}
+  - {id: NFR-13, tur: NFR, baslik: "Anahtar gizliliği (CR-01 ile eklendi)", oncelik: Yüksek, dogrulama: Test, us: [], ac: [], uc: []}

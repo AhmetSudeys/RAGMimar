@@ -114,3 +114,57 @@ def yetki(api, yonetici) -> dict[str, str]:
     """Geçerli yönetici JWT'si ile Authorization başlığı."""
     yanit = api.post("/api/admin/login", json={"email": YONETICI_EPOSTA, "password": YONETICI_PAROLA})
     return {"Authorization": f"Bearer {yanit.json()['access_token']}"}
+
+
+# --- CR-01 Deneme Alanı ---
+# Uygun şema (BR-14): embedding ve LLM api, N6 boş, N4 yerel (bellek içi FAISS'e döner). Künye yalnızca txt.
+DENEME_SEMASI = {"N1": "Metin ve Markdown Yükleyici (TextLoader)", "N3": "OpenAI text-embedding-3-small",
+                 "N4": "FAISS", "N5": "Benzerlik araması", "N6": None, "N7": "OpenAI GPT-4o mini"}
+DENEME_KUNYESI = {"formats": ["txt", "md"], "privacy": "düşük", "language": "tr"}
+DENEME_METNI = ("RAGMimar deneme dokümanı. Kedi mama saatleri sabah yedi ve akşam altıdır. "
+                "Köpek yürüyüşü öğleden sonra yapılır. Akvaryum suyu haftada bir değişir.\n") * 3
+
+
+@pytest.fixture(autouse=True)
+def _deneme_oturumlarini_temizle():
+    """Her test boş bir oturum yöneticisiyle başlar ve biter."""
+    from app.services.deneme.oturumlar import yonetici
+
+    yonetici.hepsini_kapat()
+    yield
+    yonetici.hepsini_kapat()
+
+
+@pytest.fixture
+def deneme_projesi(proje_olustur, sema_kaydet) -> Callable[..., str]:
+    """Deneme alanına uygun, GEÇERLİ bir proje kurar ve belirteci döndürür."""
+
+    def kur(**kunye: Any) -> str:
+        belirtec = proje_olustur(**{**DENEME_KUNYESI, **kunye})
+        yanit = sema_kaydet(belirtec, **DENEME_SEMASI)
+        assert yanit.json()["status"] == "GEÇERLİ", yanit.text
+        return belirtec
+
+    return kur
+
+
+def deneme_ac(api, belirtec: str, anahtar: str = "sk-deneme", dosyalar: list | None = None):
+    """POST /deneme: varsayılan bir txt dosyası ve OPENAI_API_KEY ile."""
+    import json
+
+    dosyalar = dosyalar if dosyalar is not None else [("dosyalar", ("notlar.txt", DENEME_METNI.encode(), "text/plain"))]
+    return api.post(f"/api/p/{belirtec}/deneme", files=dosyalar,
+                    data={"anahtarlar": json.dumps({"OPENAI_API_KEY": anahtar})})
+
+
+def durum_bekle(api, belirtec: str, oturum: str, sure: float = 60) -> dict:
+    """Kurulum HAZIRLANIYOR durumundan çıkana kadar bekler."""
+    import time
+
+    son = time.monotonic() + sure
+    while time.monotonic() < son:
+        durum = api.get(f"/api/p/{belirtec}/deneme/{oturum}").json()
+        if durum.get("durum") != "HAZIRLANIYOR":
+            return durum
+        time.sleep(0.2)
+    raise AssertionError("Deneme kurulumu zamanında bitmedi")

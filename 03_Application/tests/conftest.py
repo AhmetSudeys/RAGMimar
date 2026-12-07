@@ -23,6 +23,8 @@ os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
 # İmza anahtarı her test oturumunda rastgele üretilir; repoda sabit bir gizli değer bulunmaz.
 os.environ.setdefault("JWT_SECRET", secrets.token_urlsafe(48))
 os.environ.setdefault("LOG_LEVEL", "INFO")
+# CR-01: testler hiçbir zaman gerçek deneme sağlayıcısına istek atmaz (GELISTIRME.md 15.3).
+os.environ["DENEME_SAGLAYICI"] = "sahte"
 
 
 @pytest.fixture(autouse=True)

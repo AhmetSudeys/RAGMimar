@@ -1459,6 +1459,86 @@ test_cases:
     oncelik: Orta
     otomasyon: tests/unit/test_alternatives.py::test_turkce_alfabetik_siralama
 
+  - id: TC-UT-94
+    gereksinimler: [BR-14, FR-24]
+    kabul_kriterleri: []
+    amac: BR-14 deneme uygunluğu karar tablosu ve FR-24 proje durumu koşulu.
+    seviye: Birim
+    teknik: Karar tablosu
+    tur: Negatif
+    on_kosul: Katalogdan api ve yerel bileşen örnekleri.
+    test_verisi: N3 ve N7 api, N6 boş veya api, N4 yerel; N3, N6 veya N7 yerel; N4 api (Qdrant); desteklenmeyen api sınıfı; durum TASLAK ve GEÇERSİZ
+    adimlar:
+      - Her kombinasyonu uygunluk değerlendirmesine ver.
+    beklenen_sonuc: Yalnızca N3 ve N7 api, N6 boş veya api, N4 yerel ve durum GEÇERLİ veya KOD_ÜRETİLDİ iken uygun; yerel N4 için bellek içi FAISS bilgisi. Yerel modelde ilk neden GELISTIRME 15.3'teki mesaj; her ihlal ayrı neden.
+    oncelik: Orta
+    otomasyon: tests/unit/test_deneme.py::test_br14_uygunluk_karar_tablosu
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-UT-95
+    gereksinimler: [FR-25]
+    kabul_kriterleri: []
+    amac: FR-25 doküman sınırları.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Yükleyici biçimleri txt ve md.
+    test_verisi: 5 ve 6 dosya; toplam 10.485.760 ve 10.485.761 bayt; xlsx, pdf ve uzantısız dosya; 0 dosya
+    adimlar:
+      - Dosya listesini doğrula.
+    beklenen_sonuc: 5 dosya ve 10.485.760 bayt kabul; 6 dosya, 10.485.761 bayt, yükleyicinin okumadığı biçim ve 0 dosya için FR-25 hatası, dosya adı mesajda.
+    oncelik: Orta
+    otomasyon: tests/unit/test_deneme.py::test_fr25_dosya_sinirlari
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-UT-96
+    gereksinimler: [BR-15]
+    kabul_kriterleri: []
+    amac: BR-15 oturum ömrü, eşzamanlı oturum ve proje başına oturum sınırı.
+    seviye: Birim
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Sabit saat.
+    test_verisi: Son işlemden 29 dk 59 sn ve 30 dk 00 sn sonra; 3 ve 4. oturum; aynı projede ikinci oturum
+    adimlar:
+      - Oturumları aç, saati ilerlet, temizliği çalıştır.
+    beklenen_sonuc: 29:59'da oturum durur, 30:00'da kapanır ve anahtarlar ile hat bellekten silinir. 4. oturum 'Deneme alanı şu anda dolu...' ile reddedilir. Aynı projede yeni oturum eskisini kapatır.
+    oncelik: Orta
+    otomasyon: tests/unit/test_deneme.py::test_br15_oturum_omru_ve_sinirlari
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-UT-97
+    gereksinimler: [FR-27, FR-28, BR-14]
+    kabul_kriterleri: []
+    amac: Parçalama ve retriever türleri (benzerlik, MMR, BM25, hybrid) ile kurulum adımları.
+    seviye: Birim
+    teknik: EP
+    tur: Pozitif
+    on_kosul: Sahte sağlayıcı.
+    test_verisi: chunk_size 100, chunk_overlap 10, top_k 3; dört retriever türü; Cohere reranker
+    adimlar:
+      - Hattı kur, soru sor.
+    beklenen_sonuc: Adımlar sırasıyla dosyalar okunuyor, parçalanıyor, vektöre çevriliyor, hazır. En fazla top_k kaynak döner. Token parçalayıcı en fazla 100 token üretir.
+    oncelik: Orta
+    otomasyon: tests/unit/test_deneme.py::test_parcalama_ve_retriever_turleri
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-UT-98
+    gereksinimler: [FR-28, FR-25]
+    kabul_kriterleri: []
+    amac: Kaynak alıntısının 300 karakter sınırı ve dosya biçimlerinin bellekten okunması.
+    seviye: Birim
+    teknik: BVA
+    tur: Pozitif
+    on_kosul: Sahte sağlayıcı.
+    test_verisi: 600 karakterlik parçalar; html, docx ve txt dosyaları
+    adimlar:
+      - Hattı kur, soru sor; biçimleri oku.
+    beklenen_sonuc: Alıntılar en fazla 300 karakter; html etiketsiz, docx ve txt metni okunur.
+    oncelik: Orta
+    otomasyon: tests/unit/test_deneme.py::test_kaynak_alintisi_300_karakter_ve_dosya_bicimleri
+    not: CR-01 ile eklendi (v1.1).
+
   # ===================================================================
   # ENTEGRASYON TESTLERİ (API ve test veritabanı, her test temiz veritabanıyla)
   # ===================================================================
@@ -1956,6 +2036,102 @@ test_cases:
     oncelik: Orta
     otomasyon: tests/integration/test_kalicilik.py::test_yeniden_baslatma
     not: Docker gerektirdiği için slow işaretli ve CI'da değil yerelde çalışır.
+
+  - id: TC-IT-31
+    gereksinimler: [FR-24, FR-25, FR-26, FR-27, FR-28]
+    kabul_kriterleri: []
+    amac: Deneme oturumunun uçtan uca akışı.
+    seviye: Entegrasyon
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Uygun şemalı GEÇERLİ proje; sahte sağlayıcı.
+    test_verisi: notlar.txt, OPENAI_API_KEY
+    adimlar:
+      - Uygunluğu sorgula, oturum aç, HAZIR olmasını bekle, soru sor, kapat.
+    beklenen_sonuc: Uygunlukta gerekli anahtar OPENAI_API_KEY ve FAISS bilgisi; 202 ve 43 karakterlik oturum kimliği; HAZIR; cevap ve kaynaklar (dosya adı, en fazla 300 karakter); 1001 karakterlik soru 422; kapatma 204, sonra 404 'Oturum sona erdi, yeniden kurun'.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_uctan_uca_oturum
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-IT-32
+    gereksinimler: [FR-24]
+    kabul_kriterleri: []
+    amac: GEÇERLİ veya KOD_ÜRETİLDİ olmayan projede deneme açılmaması.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: TASLAK proje.
+    test_verisi: Boş şemalı proje
+    adimlar:
+      - Oturum açmayı dene, uygunluğu sorgula.
+    beklenen_sonuc: 409 TRIAL_NOT_ALLOWED; uygunluk false ve ilk neden durumu belirtir.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_gecerli_olmayan_projede_409
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-IT-33
+    gereksinimler: [BR-14, FR-24]
+    kabul_kriterleri: []
+    amac: Yerel model içeren şemada deneme reddi.
+    seviye: Entegrasyon
+    teknik: EP
+    tur: Negatif
+    on_kosul: Türkçe – Tamamen Yerel seçimleriyle GEÇERLİ proje.
+    test_verisi: Yerel N3, N6, N7
+    adimlar:
+      - Uygunluğu sorgula, oturum açmayı dene.
+    beklenen_sonuc: Uygunluk false, ilk neden 'Bu şema yerel model içerdiği için...'; oturum açma 422, kurallar BR-14.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_uygunsuz_semada_422
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-IT-34
+    gereksinimler: [FR-25, FR-26]
+    kabul_kriterleri: []
+    amac: Eksik anahtar ve dosya sınırı hatalarının 422 ile dönmesi.
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: Uygun şemalı GEÇERLİ proje.
+    test_verisi: Boş anahtar; 7 dosya (biri pdf); 10.485.761 baytlık dosya; JSON olmayan anahtar alanı
+    adimlar:
+      - Oturum açmayı dene.
+    beklenen_sonuc: Her durumda 422; eksik anahtarda alan anahtarlar.OPENAI_API_KEY; dosya hatalarında 5 dosya sınırı, pdf dosya adı ve 10.485.760 bayt mesajda.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_eksik_anahtar_ve_dosya_hatalari_422
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-IT-35
+    gereksinimler: [FR-27, NFR-13]
+    kabul_kriterleri: []
+    amac: Sağlayıcı anahtarı reddettiğinde oturumun HATA durumuna geçmesi.
+    seviye: Entegrasyon
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Sahte sağlayıcı 'gecersiz' önekli anahtarı 401 gibi reddeder.
+    test_verisi: gecersiz-sk-ozel-deger
+    adimlar:
+      - Oturum aç, durumu bekle, soru sormayı dene.
+    beklenen_sonuc: Durum HATA ve mesaj 'API anahtarı geçersiz veya yetkisiz'; soru 409 TRIAL_NOT_READY; anahtar hiçbir yanıtta geçmez.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_saglayici_401_hata_durumu
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-IT-36
+    gereksinimler: [BR-15]
+    kabul_kriterleri: []
+    amac: Aynı anda 4. oturumun 503 ile reddedilmesi.
+    seviye: Entegrasyon
+    teknik: BVA
+    tur: Negatif
+    on_kosul: 4 uygun proje.
+    test_verisi: 3 açık oturum
+    adimlar:
+      - 3 projede oturum aç, 4. projede dene, sonra ilk projede yeniden aç.
+    beklenen_sonuc: 4. oturum 503 TRIAL_FULL ve 'Deneme alanı şu anda dolu, birkaç dakika sonra tekrar deneyin'; aynı projede yeni oturum 202.
+    oncelik: Orta
+    otomasyon: tests/integration/test_deneme_api.py::test_dorduncu_oturum_503
+    not: CR-01 ile eklendi (v1.1).
 
   # ===================================================================
   # SİSTEM TESTLERİ (çalışan sisteme dışarıdan, BASE_URL; ui testleri Playwright)
@@ -2509,6 +2685,23 @@ test_cases:
     beklenen_sonuc: 500 INTERNAL_ERROR ve 503 DB_UNAVAILABLE gövdelerinde Traceback, SELECT, INSERT, dosya yolu yok. Aşırı büyük sayı 422 alır, 500 değil.
     oncelik: Orta
     otomasyon: tests/security/test_hata_sizintisi.py::test_hata_govdesinde_sizinti_yok
+
+  - id: TC-SEC-10
+    gereksinimler: [NFR-13]
+    kabul_kriterleri: []
+    amac: Deneme anahtarının log, veritabanı, disk ve yanıtlarda bulunmaması.
+    seviye: Güvenlik
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Sahte sağlayıcı; test süresince loglar yakalanır.
+    test_verisi: Bilinen anahtar değeri ve reddedilen anahtar değeri
+    adimlar:
+      - Oturum aç, soru sor, kapat; reddedilen anahtarla oturum aç.
+      - Logları, bütün tabloları, geçici klasörde oluşan dosyaları ve yanıtları tara.
+    beklenen_sonuc: İki değer için de 0 eşleşme; kapanan oturumda anahtar kalmaz.
+    oncelik: Yüksek
+    otomasyon: tests/security/test_anahtar_gizliligi.py::test_anahtar_hicbir_yerde_bulunmaz
+    not: CR-01 ile eklendi (v1.1).
 
   # ===================================================================
   # KULLANILABİLİRLİK TESTİ
