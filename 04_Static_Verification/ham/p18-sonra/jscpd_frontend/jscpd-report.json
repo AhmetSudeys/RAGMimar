@@ -1,0 +1,673 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-07T10:18:40.267Z",
+    "formats": {
+      "javascript": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/SemaAkisi.tsx": {
+            "lines": 76,
+            "tokens": 936,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/Paneller.tsx": {
+            "lines": 193,
+            "tokens": 2109,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/BilesenPaneli.tsx": {
+            "lines": 140,
+            "tokens": 1595,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/Yonetici.tsx": {
+            "lines": 108,
+            "tokens": 1251,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/YeniProje.tsx": {
+            "lines": 1,
+            "tokens": 62,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/SemaEditoru.tsx": {
+            "lines": 186,
+            "tokens": 2062,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/KodOnizleme.tsx": {
+            "lines": 128,
+            "tokens": 1833,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/KatalogYonetimi.tsx": {
+            "lines": 181,
+            "tokens": 2505,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/GirisSayfasi.tsx": {
+            "lines": 69,
+            "tokens": 768,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/RagAkisi.tsx": {
+            "lines": 69,
+            "tokens": 774,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/Markdown.tsx": {
+            "lines": 67,
+            "tokens": 797,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/KunyeFormu.tsx": {
+            "lines": 93,
+            "tokens": 1146,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/HataListesi.tsx": {
+            "lines": 0,
+            "tokens": 3,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/Diyalog.tsx": {
+            "lines": 0,
+            "tokens": 21,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/BaglantiPenceresi.tsx": {
+            "lines": 15,
+            "tokens": 268,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/AsamaPaneli.tsx": {
+            "lines": 0,
+            "tokens": 3,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/App.tsx": {
+            "lines": 7,
+            "tokens": 160,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 1333,
+          "tokens": 16293,
+          "sources": 17,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "tsx": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/SemaAkisi.tsx": {
+            "lines": 111,
+            "tokens": 1360,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 216,
+            "percentage": 13.51,
+            "percentageTokens": 15.88,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/Paneller.tsx": {
+            "lines": 241,
+            "tokens": 2705,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/editor/BilesenPaneli.tsx": {
+            "lines": 180,
+            "tokens": 1999,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/Yonetici.tsx": {
+            "lines": 138,
+            "tokens": 1585,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/YeniProje.tsx": {
+            "lines": 34,
+            "tokens": 389,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/SemaEditoru.tsx": {
+            "lines": 315,
+            "tokens": 3660,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/ProjeBulunamadi.tsx": {
+            "lines": 13,
+            "tokens": 142,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/KodOnizleme.tsx": {
+            "lines": 153,
+            "tokens": 2155,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/KatalogYonetimi.tsx": {
+            "lines": 263,
+            "tokens": 3663,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/pages/GirisSayfasi.tsx": {
+            "lines": 149,
+            "tokens": 1731,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/RagAkisi.tsx": {
+            "lines": 92,
+            "tokens": 1109,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 216,
+            "percentage": 16.3,
+            "percentageTokens": 19.48,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/Markdown.tsx": {
+            "lines": 96,
+            "tokens": 1200,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/KunyeFormu.tsx": {
+            "lines": 179,
+            "tokens": 2304,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/HataListesi.tsx": {
+            "lines": 19,
+            "tokens": 230,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/Diyalog.tsx": {
+            "lines": 26,
+            "tokens": 275,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/BaglantiPenceresi.tsx": {
+            "lines": 47,
+            "tokens": 543,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/AsamaPaneli.tsx": {
+            "lines": 37,
+            "tokens": 427,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/main.tsx": {
+            "lines": 12,
+            "tokens": 106,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/App.tsx": {
+            "lines": 30,
+            "tokens": 384,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 2135,
+          "tokens": 25967,
+          "sources": 19,
+          "clones": 2,
+          "duplicatedLines": 15,
+          "duplicatedTokens": 216,
+          "percentage": 0.7,
+          "percentageTokens": 0.83,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "typescript": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/types/index.ts": {
+            "lines": 155,
+            "tokens": 1224,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/yoneticiHatasi.ts": {
+            "lines": 19,
+            "tokens": 273,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/ragAsamalari.ts": {
+            "lines": 69,
+            "tokens": 491,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/components/akisDuzeni.ts": {
+            "lines": 38,
+            "tokens": 575,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/api/client.ts": {
+            "lines": 106,
+            "tokens": 1310,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/api/belirtec.ts": {
+            "lines": 7,
+            "tokens": 116,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 394,
+          "tokens": 3989,
+          "sources": 6,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "css": {
+        "sources": {
+          "D:/Users/Hakan/Desktop/Proje/Rog_Proje/RAGMimar/../RAGMimar-statik-p18-sonra/03_Application/src/frontend/src/styles/global.css": {
+            "lines": 593,
+            "tokens": 3986,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 593,
+          "tokens": 3986,
+          "sources": 1,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 4455,
+      "tokens": 50235,
+      "sources": 43,
+      "clones": 2,
+      "duplicatedLines": 15,
+      "duplicatedTokens": 216,
+      "percentage": 0.34,
+      "percentageTokens": 0.43,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "tsx",
+      "lines": 6,
+      "fragment": "return (\r\n    <>\r\n      <Handle type=\"target\" position={Position.Left} id=\"sol\" />\r\n      <Handle type=\"target\" position={Position.Bottom} id=\"alt-giris\" />\r\n      <Handle type=\"target\" position={Position.Top} id=\"ust-giris\" />\r\n      {data.tiklanabilir",
+      "tokens": 0,
+      "firstFile": {
+        "name": "..\\RAGMimar-statik-p18-sonra\\03_Application\\src\\frontend\\src\\components\\RagAkisi.tsx",
+        "start": 14,
+        "end": 19,
+        "startLoc": {
+          "line": 14,
+          "column": 3,
+          "position": 219
+        },
+        "endLoc": {
+          "line": 19,
+          "column": 13,
+          "position": 314
+        }
+      },
+      "secondFile": {
+        "name": "..\\RAGMimar-statik-p18-sonra\\03_Application\\src\\frontend\\src\\components\\editor\\SemaAkisi.tsx",
+        "start": 30,
+        "end": 35,
+        "startLoc": {
+          "line": 30,
+          "column": 3,
+          "position": 376
+        },
+        "endLoc": {
+          "line": 35,
+          "column": 6,
+          "position": 471
+        }
+      }
+    },
+    {
+      "format": "tsx",
+      "lines": 11,
+      "fragment": "}</span>\r\n        </div>\r\n      )}\r\n      <Handle type=\"source\" position={Position.Right} id=\"sag\" />\r\n      <Handle type=\"source\" position={Position.Bottom} id=\"alt\" />\r\n      <Handle type=\"source\" position={Position.Top} id=\"ust\" />\r\n    </>\r\n  )\r\n}\r\n\r\nconst DUGUM_TURLERI = { asama",
+      "tokens": 0,
+      "firstFile": {
+        "name": "..\\RAGMimar-statik-p18-sonra\\03_Application\\src\\frontend\\src\\components\\RagAkisi.tsx",
+        "start": 26,
+        "end": 36,
+        "startLoc": {
+          "line": 26,
+          "column": 7,
+          "position": 443
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 6,
+          "position": 564
+        }
+      },
+      "secondFile": {
+        "name": "..\\RAGMimar-statik-p18-sonra\\03_Application\\src\\frontend\\src\\components\\editor\\SemaAkisi.tsx",
+        "start": 46,
+        "end": 56,
+        "startLoc": {
+          "line": 46,
+          "column": 7,
+          "position": 694
+        },
+        "endLoc": {
+          "line": 56,
+          "column": 7,
+          "position": 815
+        }
+      }
+    }
+  ]
+}

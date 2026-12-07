@@ -68,27 +68,37 @@ def _requirements(dugumler: Mapping[str, Any]) -> str:
     return "\n".join(adlar[ad] for ad in sorted(adlar))
 
 
-def generate(proje_adi: str, surum: int, bilesenler: Mapping[str, Mapping[str, Any] | None],
-             params: Mapping[str, int]) -> dict[str, str]:
-    """Şemadan 8 dosyalık paketi üretir. DOSYALAR sırasıyla yol -> içerik döner."""
-    for ad in _ZORUNLU:
-        if bilesenler.get(ad) is None:
-            raise ValueError(f"{ad} düğümü boş, kod üretilemez")
-    dugumler: dict[str, Any] = {ad: _dugum(bilesenler.get(ad)) for ad in _DUGUMLER}
-    paketler = {ad: (bilesenler[ad] or {}).get("pip_package") for ad in _DUGUMLER}
-    for ad, d in dugumler.items():
-        if d:
-            d["paket"] = paketler[ad]
+def _dugumleri_kur(bilesenler: Mapping[str, Mapping[str, Any] | None]) -> dict[str, Any]:
+    """Zorunlu düğümleri denetler, her kaydı şablonların kullandığı sözlüğe çevirir ve pip paketini ekler."""
+    eksik = next((ad for ad in _ZORUNLU if bilesenler.get(ad) is None), None)
+    if eksik:
+        raise ValueError(f"{eksik} düğümü boş, kod üretilemez")
+    dugumler: dict[str, Any] = {}
+    for ad in _DUGUMLER:
+        kayit = bilesenler.get(ad)
+        dugumler[ad] = _dugum(kayit)
+        if kayit is not None:
+            dugumler[ad]["paket"] = kayit.get("pip_package")
+    return dugumler
+
+
+def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Mapping[str, int]) -> dict[str, Any]:
+    """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
-    env_vars = sorted({v for d in dugumler.values() if d for v in d["env_vars"]})
     arama = _arama(dugumler["N5"])
-    baglam = {
+    return {
         "proje_adi": proje_adi, "surum": surum, "params": dict(params), "n": dugumler,
-        "dolu": dolu, "env_vars": env_vars, "arama": arama,
+        "dolu": dolu, "env_vars": sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]}), "arama": arama,
         "parca_dosyasi": arama in ("bm25", "hybrid"),
         "yukleyiciler": _yukleyiciler(dugumler["N1"]),
         "indeksleme": [ad for ad in dolu if ad in ("N1", "N2", "N3", "N4")],
         "sorgu": ["Soru"] + [ad for ad in dolu if ad in ("N3", "N4", "N5", "N6", "N7")],
         "requirements": _requirements(dugumler),
     }
+
+
+def generate(proje_adi: str, surum: int, bilesenler: Mapping[str, Mapping[str, Any] | None],
+             params: Mapping[str, int]) -> dict[str, str]:
+    """Şemadan 8 dosyalık paketi üretir. DOSYALAR sırasıyla yol -> içerik döner."""
+    baglam = _baglam(proje_adi, surum, _dugumleri_kur(bilesenler), params)
     return {yol: _ortam.get_template(sablon).render(**baglam) for yol, sablon in zip(DOSYALAR, _SABLONLAR, strict=True)}
