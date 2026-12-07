@@ -1539,6 +1539,22 @@ test_cases:
     otomasyon: tests/unit/test_deneme.py::test_kaynak_alintisi_300_karakter_ve_dosya_bicimleri
     not: CR-01 ile eklendi (v1.1).
 
+  - id: TC-UT-99
+    gereksinimler: [FR-14]
+    kabul_kriterleri: [AC-08.2]
+    amac: torch gerektiren şemada üretilen Dockerfile ve README'nin torch'u CPU kaynağından kurması.
+    seviye: Birim
+    teknik: Hata tahmini
+    tur: Negatif
+    on_kosul: Katalog ve hazır şablonlar seed dosyalarından yüklü.
+    test_verisi: Türkçe – Tamamen Yerel şablonu (sentence-transformers) ve İngilizce – Bulut API şablonu (torch yok)
+    adimlar:
+      - İki şablondan paket üret, Dockerfile ve README'deki pip satırlarına bak.
+    beklenen_sonuc: Yerel şablonda pip satırlarında --extra-index-url https://download.pytorch.org/whl/cpu var, bulut şablonunda yok.
+    oncelik: Orta
+    otomasyon: tests/unit/test_codegen.py::test_torch_cpu_kaynagindan_kurulur
+    not: BUG-05 düzeltmesiyle eklendi (v1.1).
+
   # ===================================================================
   # ENTEGRASYON TESTLERİ (API ve test veritabanı, her test temiz veritabanıyla)
   # ===================================================================
