@@ -227,8 +227,9 @@ def test_xss_calismaz(sayfa, istemci, proje, kaydet):
         sayfa.goto(f"/p/{belirtec}")
         expect(sayfa.locator("h1").first).to_have_text(yuk.replace("\n", " "))
         sayfa.goto(f"/p/{belirtec}/kod")
-        # Diyagram beklenmez: 9. yük README'de ikinci mermaid bloğu açıp diyagramı bozuyor (ayrı hata kaydı).
         expect(sayfa.locator(".dosya-agaci button")).to_have_count(8)
+        # BUG-06 retest: 9. yükteki satır sonları README'de ikinci mermaid bloğu açmamalı, diyagram çizilmeli.
+        expect(sayfa.locator(".mermaid-diyagram svg")).to_have_count(1)
         sayfa.wait_for_timeout(500)
         if i == 1:
             ekran(sayfa, "nfr07_betik")
