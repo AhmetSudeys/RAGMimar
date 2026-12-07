@@ -1,0 +1,6 @@
+BUG-08 düzeltme sonrası aynı adımlar, 2026-12-07T17:42Z, dal fix/BUG-08-nginx-dns
+1) health: 200, api IP: 172.18.0.3
+2) api durduruldu, boşalan IP'yi tutan konteyner: 172.18.0.3
+3) api yeniden başladı (healthy), yeni IP: 172.18.0.5
+4) nginx üzerinden /api/health: HTTP 200
+5) yol iletimi: GET /api/catalog?node=N3 -> HTTP 200, GET /api/projects -> HTTP 405 (405 beklenir)

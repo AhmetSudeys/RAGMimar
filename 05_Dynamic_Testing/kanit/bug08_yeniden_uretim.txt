@@ -1,0 +1,6 @@
+BUG-08 yeniden üretim, 2026-12-07T17:41Z, commit 7311826
+1) web yeniden başlatıldı, health: 200
+   api IP: 172.18.0.3
+2) api durduruldu, boşalan IP'yi tutan konteyner: 172.18.0.3
+3) api yeniden başladı (healthy), yeni IP: 172.18.0.5
+4) nginx üzerinden /api/health: HTTP 502
