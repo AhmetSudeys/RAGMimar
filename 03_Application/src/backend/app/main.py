@@ -6,12 +6,13 @@ from contextlib import asynccontextmanager
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
+from apscheduler.triggers.interval import IntervalTrigger
 from fastapi import FastAPI
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.config import get_settings
 from app.errors import hata_yakalayicilari_ekle
-from app.routers import admin, catalog, codegen, health, presets, projects, schema
+from app.routers import admin, catalog, codegen, deneme, health, presets, projects, schema
 from app.services.tokens import mask_token_in_path
 
 erisim_logu = logging.getLogger("ragmimar.access")
@@ -65,11 +66,21 @@ def temizlik_gorevi() -> None:
         logging.getLogger("ragmimar.retention").exception("Temizlik görevi başarısız oldu")
 
 
+def deneme_temizligi() -> None:
+    """Süresi dolan deneme oturumlarını kapatır (BR-15)."""
+    from app.services.deneme.oturumlar import yonetici
+
+    yonetici.temizle()
+
+
 def zamanlayici_olustur(saat: int) -> BackgroundScheduler:
     """Her gün CLEANUP_HOUR saatinde (UTC) temizlik görevini çalıştıran zamanlayıcı (FR-23, Y-20)."""
     zamanlayici = BackgroundScheduler(timezone="UTC")
     zamanlayici.add_job(temizlik_gorevi, CronTrigger(hour=saat, minute=0, timezone="UTC"), id="temizlik",
                         coalesce=True, max_instances=1)
+    # BR-15: 30 dakika işlem yapılmayan deneme oturumları dakikada bir silinir.
+    zamanlayici.add_job(deneme_temizligi, IntervalTrigger(minutes=1), id="deneme-temizlik", coalesce=True,
+                        max_instances=1)
     return zamanlayici
 
 
@@ -93,7 +104,7 @@ def create_app(zamanlayici: bool = True) -> FastAPI:
     app = FastAPI(title="RAGMimar API", version="1.0.0", docs_url="/api/docs", redoc_url=None,
                   openapi_url="/api/openapi.json", lifespan=yasam_dongusu)
     hata_yakalayicilari_ekle(app)
-    for modul in (health, admin, projects, schema, catalog, presets, codegen):
+    for modul in (health, admin, projects, schema, catalog, presets, codegen, deneme):
         app.include_router(modul.router, prefix="/api")
     app.add_middleware(MaskeliErisimLogu)
     return app
