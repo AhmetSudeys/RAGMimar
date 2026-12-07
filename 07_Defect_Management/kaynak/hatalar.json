@@ -88,19 +88,24 @@
     "url": "https://github.com/AhmetSudeys/RAGMimar/issues/20"
   },
   {
-    "assignees": [],
-    "body": "### İlgili gereksinim ve test\nFR-14, AC-08.2 (üretilen proje Docker ile çalıştırılır). Test: TC-ST-20 (`tests/system/test_docker_build.py`).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `197671a`.\n\n### Ortam\nWindows 11, Docker Desktop (WSL2), python:3.11-slim tabanlı üretilen Dockerfile.\n\n### Yeniden üretim adımları\n1. \"Türkçe – Tamamen Yerel\" şablonuyla proje oluşturup kod üretin.\n2. Üretilen klasörde `docker build .` çalıştırın (veya `pytest -m slow tests/system/test_docker_build.py`).\n\n### Beklenen sonuç\nİmaj makul sürede ve boyutta oluşur; yerel modeller CPU'da çalışacağı için torch'un CPU sürümü kurulur.\n\n### Gerçek sonuç\n`sentence-transformers` torch'u varsayılan PyPI kaynağından çekiyor; torch ile birlikte nvidia_* CUDA paketleri (her biri yüzlerce MB, toplam birkaç GB) indiriliyor. Derleme 21 dakika sürdü ve `ERROR: Could not install packages due to an OSError: [Errno 5] Input/output error` ile bitti; Docker'ın diski dolduğu için Docker Desktop çöktü. Bulut ve Minimum şablonları (torch yok) aynı testte başarıyla derlendi.\n\n### Severity\nMedium: yerel model içeren şemaların Docker imajı gereksiz büyük, kısıtlı diskte derleme başarısız.\n\n### Priority\nP2\n\n### Sorumlu\nP19 (hata düzeltme) adımını yapan kişi\n\n### Kanıt\n`05_Dynamic_Testing/kanit/docker_build_yerel.txt` (çıkış kodu 1, satır 858 ve 860), `docker_build_bulut.txt` ve `docker_build_minimum.txt` (çıkış kodu 0). P06'daki `tools/paket_dogrula/dogrula.py` torch'u `--extra-index-url https://download.pytorch.org/whl/cpu` ile kuruyordu; üretilen kod bunu yapmıyor.\n\n### Kök neden\nÜretilen `requirements.txt` veya `Dockerfile`, sentence-transformers seçildiğinde torch için CPU paket kaynağını belirtmiyor.\n\n### Önerilen düzeltme\n`Dockerfile.j2` içinde `pip install` satırına `--extra-index-url https://download.pytorch.org/whl/cpu` eklenmesi (ya da yalnızca torch gerektiren paket seçildiğinde). README'deki venv kurulumu için aynı not. Ardından TC-ST-20 yeniden çalıştırılır.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nP19'da eklenecek.\n\n",
-    "closedAt": null,
-    "comments": [],
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-14, AC-08.2 (üretilen proje Docker ile çalıştırılır). Test: TC-ST-20 (`tests/system/test_docker_build.py`).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `197671a`.\n\n### Ortam\nWindows 11, Docker Desktop (WSL2), python:3.11-slim tabanlı üretilen Dockerfile.\n\n### Yeniden üretim adımları\n1. \"Türkçe – Tamamen Yerel\" şablonuyla proje oluşturup kod üretin.\n2. Üretilen klasörde `docker build .` çalıştırın (veya `pytest -m slow tests/system/test_docker_build.py`).\n\n### Beklenen sonuç\nİmaj makul sürede ve boyutta oluşur; yerel modeller CPU'da çalışacağı için torch'un CPU sürümü kurulur.\n\n### Gerçek sonuç\n`sentence-transformers` torch'u varsayılan PyPI kaynağından çekiyor; torch ile birlikte nvidia_* CUDA paketleri (her biri yüzlerce MB, toplam birkaç GB) indiriliyor. Derleme 21 dakika sürdü ve `ERROR: Could not install packages due to an OSError: [Errno 5] Input/output error` ile bitti; Docker'ın diski dolduğu için Docker Desktop çöktü. Bulut ve Minimum şablonları (torch yok) aynı testte başarıyla derlendi.\n\n### Severity\nMedium: yerel model içeren şemaların Docker imajı gereksiz büyük, kısıtlı diskte derleme başarısız.\n\n### Priority\nP2\n\n### Sorumlu\nAhmetSudeys (P19)\n\n### Kanıt\n`05_Dynamic_Testing/kanit/docker_build_yerel.txt` (çıkış kodu 1, satır 858 ve 860), `docker_build_bulut.txt` ve `docker_build_minimum.txt` (çıkış kodu 0). P06'daki `tools/paket_dogrula/dogrula.py` torch'u `--extra-index-url https://download.pytorch.org/whl/cpu` ile kuruyordu; üretilen kod bunu yapmıyor.\n\n### Kök neden\nÜretilen `requirements.txt` veya `Dockerfile`, sentence-transformers seçildiğinde torch için CPU paket kaynağını belirtmiyor.\n\n### Önerilen düzeltme\n`Dockerfile.j2` içinde `pip install` satırına `--extra-index-url https://download.pytorch.org/whl/cpu` eklenmesi (ya da yalnızca torch gerektiren paket seçildiğinde). README'deki venv kurulumu için aynı not. Ardından TC-ST-20 yeniden çalıştırılır.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nP19'da eklenecek.\n\n\n",
+    "closedAt": "2026-12-07T17:08:50Z",
+    "comments": [
+      "**Durum: Resolved.** PR #33 ile düzeltildi.\n\n- Kök neden: `sentence-transformers` torch'u çekiyor. Üretilen Dockerfile ve README torch'u varsayılan PyPI'den kuruyordu; Linux torch'u nvidia CUDA paketleriyle birkaç GB iniyor.\n- Düzeltme: Gereksinimlerde sentence-transformers veya torch varsa pip satırına `--extra-index-url https://download.pytorch.org/whl/cpu` ekleniyor. Diğer şemaların çıktısı değişmedi.\n- Commit'ler: a2ac4a3 (yeniden üreten test TC-UT-99, düzeltmeden önce başarısızdı), 16eb62f (düzeltme), 47a6aed (kanıt).\n- Doğrulama: Yerel şablonun docker build'i çıkış kodu 0 ile 603 saniyede bitti; torch 2.15.0+cpu kuruldu, nvidia paketi yok, imaj 2,73 GB (`05_Dynamic_Testing/kanit/docker_build_yerel_v1.1.txt`).\n- Sürüm: v1.1'e girecek. Resmi yeniden test P21'de TC-ST-20 ile yapılacak.",
+      "**Durum: Closed.** v1.1 adayında (etiket `v1.1-aday`, commit d767802) retest **Pass**: TC-ST-20. Kayıt: `02_Test_Planning/kaynak/elle_sonuclar_v1.1-aday.yaml`, `07_Defect_Management/kaynak/regresyon_kaydi.md`. Düzeltilen sürüm: v1.1."
+    ],
     "createdAt": "2026-12-06T21:20:41Z",
     "labels": [
       "bug",
-      "durum: new",
+      "durum: closed",
       "priority: P2",
       "severity: medium"
     ],
     "number": 21,
-    "state": "OPEN",
+    "state": "CLOSED",
     "title": "BUG-05: Yerel model içeren şemanın Docker imajı CUDA'lı torch indiriyor, derleme diski doldurup başarısız oluyor",
     "url": "https://github.com/AhmetSudeys/RAGMimar/issues/21"
   },
@@ -109,18 +114,63 @@
       "HakaniOzdogan"
     ],
     "body": "### İlgili gereksinim ve test\nFR-14 (README tam olarak bir `mermaid` kod bloğu içerir, GELISTIRME.md 6.6), FR-15 (kod önizleme), NFR-07. Bulunduğu test: TC-SEC-05 (`tests/system/ui/test_ui.py::test_xss_calismaz`), yük XSS-09 (`02_Test_Planning/Test_Data/guvenlik_yukleri.json`).\n\n### Tespit edilen sürüm ve commit\nv1.0, `4cd4133`.\n\n### Ortam\nOracle Linux 9.8 ARM64 sunucu, Docker Compose, tünel adresi (06_Validation/UAT_Erisim.md); Chromium (Playwright 1.65.3).\n\n### Yeniden üretim adımları\n1. Proje adı olarak şu üç satırlık metni girin: ```` ```mermaid ````, `graph TD`, `A[\"<img src=x onerror=alert(1)>\"]` ve ```` ``` ```` (guvenlik_yukleri.json XSS-09).\n2. \"Türkçe – Tamamen Yerel\" şablonunu uygulayıp Kod Üret'e basın.\n3. Kod önizlemede README'yi açın veya `GET /api/p/{belirteç}/files/README.md` ile içeriğe bakın.\n\n### Beklenen sonuç\nProje adı README başlığında düz metin olarak görünür; README'de yalnızca mimari akışın tek mermaid bloğu vardır ve diyagram çizilir.\n\n### Gerçek sonuç\nAd, README başlığına (`# <ad>`) olduğu gibi yazılıyor. Addaki satır sonları başlığı bitirip ```` ```mermaid ```` ile yeni bir kod bloğu açıyor; README'de iki mermaid bloğu oluşuyor ve önizlemedeki mimari diyagram çizilmiyor (`.mermaid-diyagram svg` yok). Betik çalışmıyor, diyalog açılmıyor; yani XSS yok, sorun README yapısının bozulması.\n\n### Severity\nLow: yalnızca adında satır sonu ve Markdown çiti olan projede olur; güvenlik açığı değil, README ve önizleme bozuluyor.\n\n### Priority\nP3\n\n### Sorumlu\nHakan (kod üretici)\n\n### Kanıt\nTC-SEC-05 geliştirilirken yerel Playwright betiğiyle 9 yük tek tek denendi: 1-8 diyagram çizildi, 9'da çizilmedi. PR #23 açıklaması.\n\n### Kök neden\nKünye doğrulaması (`services/kunye.py`) adda satır sonuna izin veriyor ve `README.md.j2` adı Markdown'a kaçışsız yazıyor.\n\n### Önerilen düzeltme\nREADME başlığında addaki satır sonlarını boşluğa çevirmek ve Markdown özel karakterlerini kaçışlamak; ya da künye adında satır sonunu reddetmek (SRS'e uygun olan seçilmeli). Ardından TC-SEC-05 ve kod üretici birim testleri yeniden çalıştırılır.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nP19'da eklenecek.",
-    "closedAt": null,
-    "comments": [],
+    "closedAt": "2026-12-07T16:57:10Z",
+    "comments": [
+      "**Durum: Resolved.** PR #32 ile düzeltildi.\n\n- Kök neden: Künye doğrulaması adda satır sonuna izin veriyor. `README.md.j2` adı Markdown başlığına kaçışsız yazıyordu; satır sonu başlığı bitirip ikinci bir mermaid bloğu açıyordu.\n- Düzeltme: README başlığında addaki bütün boşluk karakterleri, satır sonları dahil, tek boşluğa indiriliyor (`baslik` filtresi). Künye kuralı değişmedi.\n- Commit'ler: d95a595 (yeniden üreten test, düzeltmeden önce başarısızdı), 19cf59a (düzeltme).\n- Sürüm: v1.1'e girecek. Yeniden test TC-SEC-05 ile yapılacak, sonucu buraya yazılacak.",
+      "**Durum: Closed.** v1.1 adayında (etiket `v1.1-aday`, commit d767802) retest **Pass**: TC-SEC-05. Kayıt: `02_Test_Planning/kaynak/elle_sonuclar_v1.1-aday.yaml`, `07_Defect_Management/kaynak/regresyon_kaydi.md`. Düzeltilen sürüm: v1.1."
+    ],
     "createdAt": "2026-12-07T10:03:32Z",
     "labels": [
       "bug",
-      "durum: assigned",
+      "durum: closed",
       "priority: P3",
       "severity: low"
     ],
     "number": 24,
-    "state": "OPEN",
+    "state": "CLOSED",
     "title": "BUG-06: Proje adındaki satır sonu ve mermaid bloğu üretilen README'nin diyagramını bozuyor",
     "url": "https://github.com/AhmetSudeys/RAGMimar/issues/24"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nNFR-08 (bütün 4xx ve 5xx yanıtları standart hata gövdesini taşır), BR-13. Bulunduğu yer: P21 regresyonunda BR-13 ve nginx gövde sınırı kontrolü (`05_Dynamic_Testing/kanit/br13_nginx_govde_siniri_v1.1.txt`).\n\n### Tespit edilen sürüm ve commit\nv1.1 adayı, `7e4374b`. v1.0'da da var (`client_max_body_size 2m`, `error_page` tanımı yok); o sürümde eşik 2 MB idi.\n\n### Ortam\nYerel Docker Compose (Windows 11, Docker Desktop), nginx üzerinden `http://localhost:8080`.\n\n### Yeniden üretim adımları\n1. 13.631.488 baytlık (13 MiB) bir dosya hazırlayın.\n2. `POST /api/projects/import` isteğiyle `file` alanında gönderin.\n\n### Beklenen sonuç\nHTTP 413 ve standart gövde: `{\"error_code\": \"FILE_TOO_LARGE\", \"message\": \"...\", \"details\": [...]}` (NFR-08, GELISTIRME.md 6.4).\n\n### Gerçek sonuç\nHTTP 413 dönüyor ama gövde nginx'in HTML sayfası (`<html><head><title>413 Request Entity Too Large</title>...`), `Content-Type: text/html`. 1 MiB ile 12 MiB arasındaki dosyalarda uygulamanın JSON gövdesi doğru dönüyor.\n\n### Severity\nLow: yalnızca 12 MiB üstü istekte olur; istek yine reddediliyor, yalnızca gövde biçimi yanlış. Arayüz bu durumda genel \"Sunucudan beklenmeyen bir yanıt geldi.\" mesajını gösterir.\n\n### Priority\nP3\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`05_Dynamic_Testing/kanit/br13_nginx_govde_siniri_v1.1.txt` (son satır).\n\n### Kök neden\n`nginx.conf` gövde sınırı aşılınca nginx kendi hata sayfasını döndürüyor; `error_page 413` tanımı yok.\n\n### Önerilen düzeltme\n`error_page 413` ile standart JSON gövdesini döndüren bir iç konum tanımlamak.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme dalında eklenecek.\n",
+    "closedAt": "2026-12-07T17:24:48Z",
+    "comments": [
+      "**Durum: Closed.** v1.1 adayında (etiket `v1.1-aday`, commit d767802) retest **Pass**: TC-ST-09. Kayıt: `02_Test_Planning/kaynak/elle_sonuclar_v1.1-aday.yaml`, `07_Defect_Management/kaynak/regresyon_kaydi.md`. Düzeltilen sürüm: v1.1."
+    ],
+    "createdAt": "2026-12-07T17:21:21Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P3",
+      "severity: low"
+    ],
+    "number": 35,
+    "state": "CLOSED",
+    "title": "BUG-07: 12 MiB üstü istekte nginx standart hata gövdesi yerine HTML 413 döndürüyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/35"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nNFR-11 (yeniden başlatma sonrası veri ve hizmet kalıcılığı), NFR-08. Bulunduğu test: TC-IT-30 (`tests/integration/test_kalicilik.py::test_yeniden_baslatma`).\n\n### Tespit edilen sürüm ve commit\nv1.1 adayı, `7311826`. Kök neden v1.0'dan beri var; v1.0'daki TC-IT-30 çalıştırmasında api aynı IP'yi geri aldığı için görünmedi.\n\n### Ortam\nYerel Docker Compose (Windows 11, Docker Desktop).\n\n### Yeniden üretim adımları\n1. `docker compose stop api`\n2. Aynı ağda boşalan IP'yi alacak bir konteyner başlatın: `docker run -d --rm --network <ağ> alpine:3 sleep 300`.\n3. `docker compose start api`. api sağlıklı açılır ve yeni bir IP alır.\n4. `GET http://localhost:8080/api/health`.\n\n### Beklenen sonuç\napi yeniden başladıktan sonra web servisi istekleri yeni api konteynerine iletir: 200.\n\n### Gerçek sonuç\n502. nginx `api` adını yalnızca açılışta çözüyor ve eski IP'ye gitmeye devam ediyor. TC-IT-30 çalıştırmasında `docker compose restart api db` sonrası api ile db'nin IP'leri yer değiştirdi; bütün istekler 502 oldu, test başarısız oldu ve sonraki sistem testleri de 502 aldı.\n\n### Severity\nHigh: api konteyneri yeni IP ile yeniden başlarsa (çökme, güncelleme, sunucu yeniden başlatma) web servisi elle yeniden başlatılana kadar uygulama kullanılamaz.\n\n### Priority\nP1\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`05_Dynamic_Testing/kanit/bug08_yeniden_uretim.txt`, `05_Dynamic_Testing/sonuclar/v1.1-aday/birim_entegrasyon_cikti.txt` (TC-IT-30).\n\n### Kök neden\n`nginx.conf` içinde `proxy_pass http://api:8000;` sabit; nginx adı açılışta bir kez çözer, Docker DNS'ini yeniden sormaz.\n\n### Önerilen düzeltme\n`resolver 127.0.0.11 valid=10s;` ile Docker DNS'ini tanımlayıp `proxy_pass`'ı değişkenle yazmak; böylece ad her istekte (10 sn önbellekle) yeniden çözülür.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme dalında eklenecek.\n",
+    "closedAt": "2026-12-07T17:55:50Z",
+    "comments": [
+      "**Durum: Closed.** v1.1 adayında (etiket `v1.1-aday`, commit d767802) retest **Pass**: TC-IT-30. Kayıt: `02_Test_Planning/kaynak/elle_sonuclar_v1.1-aday.yaml`, `07_Defect_Management/kaynak/regresyon_kaydi.md`. Düzeltilen sürüm: v1.1."
+    ],
+    "createdAt": "2026-12-07T17:42:00Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P1",
+      "severity: high"
+    ],
+    "number": 37,
+    "state": "CLOSED",
+    "title": "BUG-08: api konteyneri yeni IP ile yeniden başlayınca nginx 502 döndürmeye devam ediyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/37"
   }
 ]

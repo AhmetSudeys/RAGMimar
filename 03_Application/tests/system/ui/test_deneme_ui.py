@@ -2,7 +2,7 @@
 
 Çalışan sistemin sahte sağlayıcıyla başlatılmış olması gerekir: `DENEME_SAGLAYICI=sahte docker compose up -d --build`.
 Gerçek sağlayıcıya istek gitmez. Ekran görüntüleri 05_Dynamic_Testing/kanit/ui/deneme/ altına yazılır.
-Test case ID'leri P21'de test_cases.yaml'a eklenecek; şimdilik tc işareti yok.
+Test case'ler: TC-ST-23 ve TC-ST-24.
 """
 from collections.abc import Iterator
 from pathlib import Path
@@ -44,6 +44,7 @@ def ekran(sayfa, ad: str) -> None:
     sayfa.screenshot(path=str(KANIT / f"{ad}.png"), full_page=True)
 
 
+@pytest.mark.tc("TC-ST-23")
 def test_deneme_alani_uctan_uca(sayfa, istemci, proje, kaydet):
     belirtec = proje(name="Deneme Arayüzü", formats=["txt", "md"], privacy="düşük")
     assert kaydet(belirtec, **UYGUN_SEMA).json()["status"] == "GEÇERLİ"
@@ -81,6 +82,7 @@ def test_deneme_alani_uctan_uca(sayfa, istemci, proje, kaydet):
     expect(sayfa).to_have_url(f"{BASE_URL}/p/{belirtec}")
 
 
+@pytest.mark.tc("TC-ST-24")
 def test_uygun_olmayan_semada_dugme_devre_disi(sayfa, proje, kaydet):
     belirtec = proje(name="Yerel Şema")
     assert kaydet(belirtec).json()["status"] == "GEÇERLİ"  # Türkçe – Tamamen Yerel seçimleri

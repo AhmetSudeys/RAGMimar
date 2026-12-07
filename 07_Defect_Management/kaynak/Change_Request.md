@@ -72,7 +72,8 @@ Yorum kararı: FR-26'daki anahtar listesi yalnızca N3, N6 ve N7'nin değişkenl
 | TC-IT-35 | FR-27, NFR-13 | Entegrasyon |
 | TC-IT-36 | BR-15 | Entegrasyon |
 | TC-SEC-10 | NFR-13 | Güvenlik |
-| Arayüz testleri | FR-24-FR-28 | Sistem (P20b'de yazılır, ID'leri P21'de eklenir) |
+| TC-ST-23 | FR-24-FR-28, BR-15, NFR-13 | Sistem, Playwright, uçtan uca arayüz |
+| TC-ST-24 | FR-24, BR-14 | Sistem, Playwright, uygun olmayan şema |
 
 Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya istek gitmez. test_cases.yaml, gereksinimler.yaml, Test_Cases.xlsx ve Traceability_Matrix.xlsx güncellendi.
 
@@ -102,7 +103,13 @@ Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya
 - Deneme hattı: dosyalar bellekten okunur, tiktoken ile parçalanır, bellek içi FAISS, benzerlik, MMR, BM25 veya hybrid retriever, Cohere reranker, OpenAI veya Anthropic LLM (FR-25, FR-27, FR-28).
 - Testler için sahte sağlayıcı.
 - Uç noktalar ve hata kodları: GELISTIRME.md 6.4 ve 15.3.
-- Commit'ler: PR açıklamasında ve `git log cr/CR-01-deneme-backend` çıktısında.
+- PR #30. Commit'ler:
+  - 56aaf75: API tabanlı sağlayıcı paketleri, tek işçi gerekçesi.
+  - 4fab113: oturumlar, uygunluk, sağlayıcılar ve RAG hattı.
+  - a24a912: uç noktalar ve dakikalık temizlik.
+  - 3c4c48e: birim, entegrasyon ve NFR-13 güvenlik testleri.
+  - 25ae872: test listesi ve RTM.
+  - e3f00d9: değişiklik talebi belgesi ve kılavuz.
 
 **Arayüz (P20b, dal `cr/CR-01-deneme-arayuz`):**
 
@@ -114,7 +121,14 @@ Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya
   - Sohbet: 1-1000 karakter sayacı, açılır kapanır "Kaynaklar"; Kapat ve sayfadan çıkışta oturum kapanır; 404'te "Oturum sona erdi, yeniden kurun" (FR-28, BR-15).
   - Cevaplar ve alıntılar metin olarak gösterilir, HTML işlenmez (NFR-07).
 - nginx `client_max_body_size` 12m. Compose'a yerel testler için `DENEME_SAGLAYICI` geçişi eklendi; varsayılan gerçek sağlayıcı.
-- Playwright testleri: `tests/system/ui/test_deneme_ui.py`. Sahte sağlayıcıyla uçtan uca deneme ve uygun olmayan şemada devre dışı düğme; ekran görüntüleri `05_Dynamic_Testing/kanit/ui/deneme/`. Test case ID'leri P21'de eklendi.
+- Playwright testleri: `tests/system/ui/test_deneme_ui.py`. Sahte sağlayıcıyla uçtan uca deneme ve uygun olmayan şemada devre dışı düğme; ekran görüntüleri `05_Dynamic_Testing/kanit/ui/deneme/`. Test case'ler TC-ST-23 ve TC-ST-24.
+- PR #31. Commit'ler:
+  - 02bb939: tipler ve istek yardımcıları.
+  - 6a495bc: editördeki Deneme Alanı düğmesi.
+  - 74cf6c7: Deneme Alanı sayfası.
+  - cfd3f5e: nginx 12m ve compose geçişi.
+  - 226c0ff: Playwright testleri ve ekran görüntüleri.
+  - de8d0d5: bu bölümün özeti.
 
 ## 10. Regresyon için seçilen mevcut testler
 
