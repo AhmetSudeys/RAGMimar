@@ -979,9 +979,9 @@ kayitlar:
 - id: TC-IT-30
   surum: v1.0
   commit: 4cd4133
-  durum: Not Run
-  gercek_sonuc: 'v1.0''da yürütülmedi: Docker ve yönetici hesabı gerektiriyor. En son 48d645f commit''inde geçti (kanit/nfr11_kalicilik_tc_it_30.txt).'
-  kanit: ''
+  durum: Pass
+  gercek_sonuc: v1.0 etiketinden (4cd4133) Docker Compose ile kurulan sisteme 10 proje ve 30 şema sürümü yazıldı, api ve db konteynerleri yeniden başlatıldı; künye, sürüm geçmişi, şema, katalog ve şablonlar önce ve sonra aynı, yönetici girişi 200.
+  kanit: 05_Dynamic_Testing/kanit/nfr11_kalicilik_tc_it_30_v1.0.txt
   tarih: '2026-12-07'
   bug_id: ''
 - id: TC-ST-01

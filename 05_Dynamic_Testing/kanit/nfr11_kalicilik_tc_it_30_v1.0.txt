@@ -1,0 +1,7 @@
+TC-IT-30 / NFR-11 kalıcılık testi, v1.0
+Tarih: 2026-12-07 14:00 UTC
+Sistem ve test kodu: v1.0 etiketi (4cd4133), Docker Compose (db, api, web), http://127.0.0.1:8080
+Komut: pytest tests/integration/test_kalicilik.py -m slow -v (betik: tools/kalicilik_testi.ps1)
+
+tests/integration/test_kalicilik.py::test_yeniden_baslatma PASSED        [100%]
+============================== 1 passed in 8.10s ==============================
