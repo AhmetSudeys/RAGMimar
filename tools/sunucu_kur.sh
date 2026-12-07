@@ -17,8 +17,7 @@ if [ ! -f .env ]; then
   echo ".env oluşturuldu"
 fi
 DC="sudo docker compose -p ragmimar -f docker-compose.yml -f docker-compose.sunucu.yml"
-# Tünel yeniden başlarsa genel adres değişir (Vercel yönlendirmesi de ona bağlı); deploy tünele dokunmaz,
-# yalnızca yoksa başlatır.
+# Tünel yeniden oluşturulursa genel adres değişir; deploy tünele dokunmaz, yalnızca yoksa başlatır.
 $DC up -d --build --no-deps db api web
 $DC up -d --no-recreate tunnel
 sudo docker image prune -f > /dev/null
@@ -28,5 +27,12 @@ for _ in $(seq 1 30); do
   [ -n "$ADRES" ] && break
   sleep 2
 done
-curl -fsS http://127.0.0.1:8020/api/health > /dev/null && echo "Sağlık kontrolü: tamam"
+# api yeniden oluşturulduktan sonra birkaç saniye 502 döner; 60 sn bekler, yine yoksa deploy başarısız olur.
+SAGLIK=""
+for _ in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:8020/api/health > /dev/null 2>&1 && SAGLIK=tamam && break
+  sleep 2
+done
+[ -n "$SAGLIK" ] || { echo "Sağlık kontrolü: BAŞARISIZ"; $DC ps; exit 1; }
+echo "Sağlık kontrolü: tamam"
 echo "Adres: ${ADRES:-henüz yok, '$DC logs tunnel' ile bakın}"
