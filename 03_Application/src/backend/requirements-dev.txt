@@ -6,3 +6,4 @@ pytest-cov==7.1.0
 radon==6.0.1
 ruff==0.17.6
 playwright==1.65.3
+locust==2.48.0
