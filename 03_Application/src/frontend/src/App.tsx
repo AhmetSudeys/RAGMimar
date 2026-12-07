@@ -1,9 +1,10 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { LogoIsareti } from './components/Logo'
 import { DenemeAlani } from './pages/DenemeAlani'
 import { GirisSayfasi } from './pages/GirisSayfasi'
-import { ProjeBulunamadi } from './pages/ProjeBulunamadi'
 import { KatalogYonetimi } from './pages/KatalogYonetimi'
 import { KodOnizleme } from './pages/KodOnizleme'
+import { ProjeBulunamadi } from './pages/ProjeBulunamadi'
 import { SemaEditoru } from './pages/SemaEditoru'
 import { YeniProje } from './pages/YeniProje'
 import { ParolaDegistir, YoneticiGirisi } from './pages/Yonetici'
@@ -13,9 +14,19 @@ export function App() {
   return (
     <>
       <header className="ust-cubuk">
-        <Link to="/" className="logo">
+        <Link to="/" className="logo" aria-label="RAGMimar giriş ekranı">
+          <LogoIsareti />
           RAGMimar
         </Link>
+        <nav className="ust-menu" aria-label="Ana menü">
+          <NavLink to="/" end>
+            Tanıtım
+          </NavLink>
+          <NavLink to="/admin">Yönetici</NavLink>
+          <Link to="/yeni" className="ust-menu-ana">
+            Yeni Proje
+          </Link>
+        </nav>
       </header>
       <Routes>
         <Route path="/" element={<GirisSayfasi />} />

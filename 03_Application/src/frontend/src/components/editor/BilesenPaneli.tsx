@@ -22,6 +22,20 @@ function degerYaz(deger: unknown): string {
   return String(deger)
 }
 
+/** Listede bileşen adının altında görünen kısa özet: seçimi etkileyen en önemli özellikler. */
+function kisaOzet(b: KatalogBileseni): string {
+  const a = b.attributes as Record<string, unknown>
+  const parcalar: string[] = []
+  if (a.dimension) parcalar.push(`${degerYaz(a.dimension)} boyut`)
+  if (a.max_token) parcalar.push(`${degerYaz(a.max_token)} token`)
+  if (a.max_vectors) parcalar.push(`${degerYaz(a.max_vectors)} vektöre kadar`)
+  if (a.context_window) parcalar.push(`${degerYaz(a.context_window)} bağlam`)
+  if (a.formats) parcalar.push(degerYaz(a.formats))
+  if (a.retriever_type) parcalar.push(degerYaz(a.retriever_type))
+  if (a.languages) parcalar.push(degerYaz(a.languages))
+  return parcalar.join(' · ')
+}
+
 /** Bileşen özellik kartı: türe özgü özellikler, dağıtım türü ve pip paketi (FR-09). */
 function OzellikKarti({ bilesen }: { bilesen: KatalogBileseni }) {
   return (
@@ -56,13 +70,18 @@ interface Props {
   onBulunamadi: () => void
 }
 
-/** Düğüme tıklayınca açılan panel: aktif bileşenler, özellik kartı ve uyumlu alternatifler (FR-09, FR-12). */
+/**
+ * Düğüme tıklayınca açılan panel: aktif bileşenler, özellik kartı ve uyumlu alternatifler (FR-09, FR-12).
+ * Listede bir bileşene tıklamak ayrıntısını satırın hemen altında açar; seçim "Bu bileşeni seç" ile yapılır.
+ * Uyumlu alternatifler Kritik bulguyu gidermek için önerildiğinden tıklanınca doğrudan uygulanır ve bu yazılıdır.
+ */
 export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBulunamadi }: Props) {
   const asama = RAG_ASAMALARI.find((a) => a.id === dugum)!
   const seciliId = sema.nodes[dugum]?.component_id ?? null
   const [katalog, setKatalog] = useState<KatalogBileseni[] | null>(null)
-  const [incelenen, setIncelenen] = useState<number | null>(seciliId)
+  const [incelenen, setIncelenen] = useState<number | null>(null)
   const [alternatifler, setAlternatifler] = useState<Alternatifler | null>(null)
+  const [araniyor, setAraniyor] = useState(false)
   const [hata, setHata] = useState('')
   const kritikVar = sema.findings.some((b) => b.node === dugum && b.severity === 'Kritik')
 
@@ -78,55 +97,80 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBu
 
   async function alternatifleriGetir() {
     setHata('')
+    setAraniyor(true)
     try {
       setAlternatifler(await istek<Alternatifler>(`/api/p/${encodeURIComponent(token)}/nodes/${dugum}/alternatives`))
     } catch (e) {
       if (e instanceof ApiError && e.status === 404 && e.message === 'Proje bulunamadı') onBulunamadi()
       else setHata(hataMesaji(e))
+    } finally {
+      setAraniyor(false)
     }
   }
 
-  const incelenenBilesen = katalog?.find((b) => b.id === incelenen) ?? null
+  const seciliAd = sema.nodes[dugum]?.name ?? null
 
   return (
     <section className="kart" aria-label={`${dugum} bileşen paneli`}>
       <div className="panel-ust">
-        <h2>
-          {dugum} {asama.ad}
-        </h2>
-        <button type="button" className="dugme-metin" onClick={onKapat} aria-label="Paneli kapat">
+        <div>
+          <p className="ust-etiket">
+            {dugum} · {asama.opsiyonel ? 'opsiyonel' : 'zorunlu'}
+          </p>
+          <h2>{asama.ad}</h2>
+        </div>
+        <button type="button" className="dugme-kapat" onClick={onKapat} aria-label="Paneli kapat">
           ×
         </button>
       </div>
-      <p className="soluk kucuk">
-        {asama.opsiyonel ? 'Opsiyonel düğüm.' : 'Zorunlu düğüm: seçim değiştirilebilir ancak boşaltılamaz.'}
-      </p>
+      <p className="dugum-aciklama">{asama.amac}</p>
+
+      <div className="secim-ozeti">
+        <span>
+          Seçili: <strong>{seciliAd ?? 'Seçilmedi'}</strong>
+        </span>
+        {asama.opsiyonel && seciliId !== null && (
+          <button type="button" className="dugme-metin" disabled={mesgul} onClick={() => onSec(dugum, null)}>
+            Seçimi kaldır
+          </button>
+        )}
+      </div>
+      {!asama.opsiyonel && seciliId !== null && (
+        <p className="soluk kucuk" style={{ margin: '-0.4rem 0 0.75rem' }}>
+          Zorunlu düğüm: seçim değiştirilebilir ancak boşaltılamaz.
+        </p>
+      )}
       {sema.nodes[dugum]?.status === 'pasif' && (
-        <p className="uyari-metni">Seçili bileşen pasif. Şemada korunur ama yeniden seçilemez.</p>
+        <p className="uyari-metni kucuk">Seçili bileşen pasif. Şemada korunur ama yeniden seçilemez.</p>
       )}
 
       {kritikVar && (
         <div className="alternatifler">
-          <button type="button" className="dugme" onClick={alternatifleriGetir} disabled={mesgul}>
+          <p>Bu düğümde Kritik bulgu var. Uyumlu bileşenleri listeleyip birini seçerek giderebilirsiniz.</p>
+          <button type="button" className="dugme" onClick={alternatifleriGetir} disabled={mesgul || araniyor}>
             Uyumlu alternatifler
           </button>
+          {araniyor && <span className="soluk kucuk"> Aranıyor...</span>}
           {alternatifler &&
             (alternatifler.alternatives.length === 0 ? (
-              <p className="soluk">{alternatifler.message ?? 'Uyumlu bileşen bulunamadı'}</p>
+              <p className="soluk" style={{ marginTop: '0.5rem' }}>
+                {alternatifler.message ?? 'Uyumlu bileşen bulunamadı'}
+              </p>
             ) : (
-              <ul className="liste">
+              <ul>
                 {alternatifler.alternatives.map((b) => (
                   <li key={b.id}>
                     <button
                       type="button"
-                      className="dugme-metin"
+                      className="alternatif-dugmesi"
                       disabled={mesgul}
                       onClick={() => {
                         setAlternatifler(null)
                         onSec(dugum, b.id)
                       }}
                     >
-                      {b.name}
+                      <span>{b.name}</span>
+                      <span>Hemen uygula</span>
                     </button>
                   </li>
                 ))}
@@ -135,41 +179,41 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBu
         </div>
       )}
 
+      <h3>Katalogdaki bileşenler</h3>
       {katalog === null && !hata && <p className="soluk">Bileşenler yükleniyor...</p>}
       {katalog && (
         <ul className="bilesen-listesi">
-          {katalog.map((b) => (
-            <li key={b.id}>
-              <button
-                type="button"
-                className={`bilesen-satiri${b.id === seciliId ? ' bilesen-secili' : ''}${b.id === incelenen ? ' bilesen-incelenen' : ''}`}
-                onClick={() => setIncelenen(b.id)}
-              >
-                {b.name}
-                <span className="soluk kucuk"> {b.deployment}</span>
-              </button>
-            </li>
-          ))}
+          {katalog.map((b) => {
+            const acik = b.id === incelenen
+            return (
+              <li key={b.id}>
+                <button
+                  type="button"
+                  aria-expanded={acik}
+                  className={`bilesen-satiri${b.id === seciliId ? ' bilesen-secili' : ''}${acik ? ' bilesen-incelenen' : ''}`}
+                  onClick={() => setIncelenen(acik ? null : b.id)}
+                >
+                  <span className="bilesen-ad">{b.name}</span>
+                  <span className={`etiket${b.deployment === 'api' ? ' etiket-api' : ''}`}>{b.deployment}</span>
+                  <span className="bilesen-ozet">{kisaOzet(b)}</span>
+                </button>
+                {acik && (
+                  <div className="bilesen-ayrinti">
+                    <OzellikKarti bilesen={b} />
+                    <button
+                      type="button"
+                      className="dugme dugme-ana"
+                      disabled={mesgul || b.id === seciliId}
+                      onClick={() => onSec(dugum, b.id)}
+                    >
+                      {b.id === seciliId ? 'Seçili' : mesgul ? 'Kaydediliyor...' : 'Bu bileşeni seç'}
+                    </button>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
-      )}
-
-      {incelenenBilesen && (
-        <>
-          <OzellikKarti bilesen={incelenenBilesen} />
-          <button
-            type="button"
-            className="dugme dugme-ana"
-            disabled={mesgul || incelenenBilesen.id === seciliId}
-            onClick={() => onSec(dugum, incelenenBilesen.id)}
-          >
-            {incelenenBilesen.id === seciliId ? 'Seçili' : 'Bu bileşeni seç'}
-          </button>
-        </>
-      )}
-      {asama.opsiyonel && seciliId !== null && (
-        <button type="button" className="dugme" disabled={mesgul} onClick={() => onSec(dugum, null)}>
-          Seçimi kaldır
-        </button>
       )}
       {hata && (
         <p className="hata-metni" role="alert">

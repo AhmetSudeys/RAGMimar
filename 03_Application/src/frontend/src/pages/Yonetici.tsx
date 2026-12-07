@@ -11,7 +11,10 @@ export function YoneticiCercevesi({ baslik, children }: { baslik: string; childr
   return (
     <main className="sayfa genis">
       <div className="editor-ust">
-        <h1>{baslik}</h1>
+        <div>
+          <p className="ust-etiket">Yönetici</p>
+          <h1>{baslik}</h1>
+        </div>
         <div className="editor-dugmeler">
           <Link className="dugme" to="/admin/katalog">
             Katalog
@@ -67,7 +70,9 @@ export function YoneticiGirisi() {
   }
 
   return (
-    <main className="sayfa dar">
+    <main className="sayfa">
+      <div className="kart giris-karti">
+      <p className="ust-etiket">Katalog yönetimi</p>
       <h1>Yönetici girişi</h1>
       <form className="form" onSubmit={gonder}>
         <label htmlFor="email">E-posta</label>
@@ -86,6 +91,7 @@ export function YoneticiGirisi() {
           {mesgul ? 'Giriş yapılıyor...' : 'Giriş Yap'}
         </button>
       </form>
+      </div>
     </main>
   )
 }
@@ -122,7 +128,7 @@ export function ParolaDegistir() {
 
   return (
     <YoneticiCercevesi baslik="Parola değiştirme">
-      <form className="form dar" onSubmit={gonder}>
+      <form className="form kart dar" style={{ marginTop: '1.25rem' }} onSubmit={gonder}>
         <label htmlFor="mevcut">Mevcut parola</label>
         <input id="mevcut" type="password" autoComplete="current-password" value={mevcut} onChange={(e) => setMevcut(e.target.value)} />
         <label htmlFor="yeni">Yeni parola</label>

@@ -12,6 +12,7 @@ export function AsamaPaneli({ secili, onKapat }: Props) {
   if (!asama) {
     return (
       <aside className="panel panel-bos" aria-live="polite">
+        <p className="ust-etiket">Aşama açıklaması</p>
         <p>Bir aşamaya tıklayın; ne işe yaradığı, neyi alıp neyi ürettiği burada görünür.</p>
       </aside>
     )
@@ -19,12 +20,20 @@ export function AsamaPaneli({ secili, onKapat }: Props) {
   return (
     <aside className="panel" aria-live="polite" aria-labelledby="panel-baslik">
       <div className="panel-ust">
-        <h2 id="panel-baslik">
-          {asama.id} {asama.ad}
-          {asama.opsiyonel && <span className="etiket">opsiyonel</span>}
-        </h2>
-        <button type="button" className="dugme-metin" onClick={onKapat} aria-label="Paneli kapat">
-          Kapat
+        <div>
+          <p className="ust-etiket">{asama.id}</p>
+          <h2 id="panel-baslik">
+            {asama.ad}
+            {asama.opsiyonel && (
+              <>
+                {' '}
+                <span className="etiket">opsiyonel</span>
+              </>
+            )}
+          </h2>
+        </div>
+        <button type="button" className="dugme-kapat" onClick={onKapat} aria-label="Paneli kapat">
+          ×
         </button>
       </div>
       <h3>Amacı</h3>

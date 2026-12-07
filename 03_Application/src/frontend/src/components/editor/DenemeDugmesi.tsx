@@ -28,6 +28,8 @@ export function DenemeDugmesi({ token, surum, durum }: Props) {
 
   return (
     <section className="kart deneme-kart" aria-label="Deneme Alanı">
+      <p className="deneme-baslik">Şemayı kendi dokümanlarınızla deneyin</p>
+      <p>Dokümanlarınızı yükleyip kendi API anahtarlarınızla bu mimariyi uygulamanın içinde çalıştırın.</p>
       <button
         type="button"
         className="dugme dugme-ana"

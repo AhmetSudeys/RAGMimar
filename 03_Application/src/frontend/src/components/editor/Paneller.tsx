@@ -16,6 +16,12 @@ function parametreleriDogrula(p: Parametreler): ParametreHatalari {
   return h
 }
 
+const IPUCLARI: Record<keyof Parametreler, string> = {
+  chunk_size: '100-2048',
+  chunk_overlap: '0 - chunk_size / 2',
+  top_k: '1-50',
+}
+
 /** Parametre paneli (FR-10, AC-04.2): geçersiz değer kaydedilmez, hata alanın altında görünür. */
 export function ParametrePaneli({
   params,
@@ -38,7 +44,9 @@ export function ParametrePaneli({
 
   const alan = (ad: keyof Parametreler) => (
     <div>
-      <label htmlFor={ad}>{ad}</label>
+      <label htmlFor={ad} className="mono">
+        {ad}
+      </label>
       <input
         id={ad}
         type="number"
@@ -50,6 +58,7 @@ export function ParametrePaneli({
         aria-invalid={Boolean(hatalar[ad])}
         aria-describedby={hatalar[ad] ? `${ad}-hata` : undefined}
       />
+      <span className="alan-ipucu">{IPUCLARI[ad]}</span>
       {hatalar[ad] && (
         <p id={`${ad}-hata`} className="hata-metni" role="alert">
           {hatalar[ad]}
@@ -61,15 +70,19 @@ export function ParametrePaneli({
   return (
     <section className="kart">
       <h2>Parametreler</h2>
+      <p className="kart-alt-baslik">Parça uzunluğu ve örtüşme token cinsindendir; top_k her soruda getirilen parça sayısıdır.</p>
       <form className="form" onSubmit={gonder} noValidate>
         <div className="uc-sutun">
           {alan('chunk_size')}
           {alan('chunk_overlap')}
           {alan('top_k')}
         </div>
-        <button type="submit" className="dugme" disabled={mesgul}>
-          Parametreleri kaydet
-        </button>
+        <div className="panel-alti">
+          <span />
+          <button type="submit" className="dugme" disabled={mesgul}>
+            Parametreleri kaydet
+          </button>
+        </div>
       </form>
     </section>
   )
@@ -81,7 +94,10 @@ const SEVIYE_SINIFI = { Kritik: 'rozet-kirmizi', Uyarı: 'rozet-sari', Bilgi: 'r
 export function BulguListesi({ bulgular }: { bulgular: Bulgu[] }) {
   return (
     <section className="kart">
-      <h2>Bulgular</h2>
+      <div className="kart-ust">
+        <h2>Bulgular</h2>
+        <span className="soluk kucuk">{bulgular.length} kayıt</span>
+      </div>
       {bulgular.length === 0 ? (
         <p className="soluk">Bulgu yok.</p>
       ) : (
@@ -99,14 +115,14 @@ export function BulguListesi({ bulgular }: { bulgular: Bulgu[] }) {
           <tbody>
             {bulgular.map((b, i) => (
               <tr key={i}>
-                <td>{b.rule_id}</td>
+                <td className="kimlik">{b.rule_id}</td>
                 <td>
                   <span className={`rozet ${SEVIYE_SINIFI[b.severity]}`}>{b.severity}</span>
                 </td>
-                <td>{b.node}</td>
+                <td className="kimlik">{b.node}</td>
                 <td>{b.message}</td>
-                <td>{b.measured}</td>
-                <td>{b.allowed}</td>
+                <td className="mono">{b.measured}</td>
+                <td className="mono">{b.allowed}</td>
               </tr>
             ))}
           </tbody>
@@ -121,14 +137,22 @@ export function SablonPaneli({
   sablonlar,
   mesgul,
   onUygula,
+  oneCikan = false,
 }: {
   sablonlar: HazirSablon[]
   mesgul: boolean
   onUygula: (s: HazirSablon) => void
+  /** Şema boşken şablonlar başlangıç seçeneği olarak öne çıkarılır. */
+  oneCikan?: boolean
 }) {
   return (
-    <section className="kart">
+    <section className={`kart${oneCikan ? ' sablon-one-cikan' : ''}`}>
       <h2>Hazır şablonlar</h2>
+      {oneCikan && (
+        <p className="kart-alt-baslik">
+          Şemanız henüz boş. Bir şablonla başlayabilir ya da şemadaki düğümlere tıklayarak bileşenleri tek tek seçebilirsiniz.
+        </p>
+      )}
       <ul className="liste">
         {sablonlar.map((s) => (
           <li key={s.id} className="sablon">
@@ -147,7 +171,11 @@ export function SablonPaneli({
   )
 }
 
-const tarihYaz = (iso: string) => new Date(iso).toLocaleString('tr-TR')
+const tarihYaz = (iso: string) =>
+  new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+
+/** Kaynak değeri SRS 3.5'teki gibi saklanır; proje oluşturulurken açılan ilk boş sürüm ayrıca belirtilir. */
+const kaynakYaz = (s: SurumOzeti) => (s.version === 1 && s.source === 'manuel' ? 'ilk sürüm' : s.source)
 
 /** Sürüm Geçmişi (FR-13, UC-05): numara, tarih, kaynak; seçilen sürümün içeriği gösterilir, onayla geri yüklenir. */
 export function SurumPaneli({
@@ -199,8 +227,8 @@ export function SurumPaneli({
                   {s.version}
                 </button>
               </td>
-              <td>{tarihYaz(s.created_at)}</td>
-              <td>{s.source}</td>
+              <td className="mono">{tarihYaz(s.created_at)}</td>
+              <td>{kaynakYaz(s)}</td>
               <td>
                 {s.version === guncel ? (
                   <span className="soluk kucuk">güncel</span>
@@ -214,14 +242,14 @@ export function SurumPaneli({
           ))}
         </tbody>
       </table>
-      {hata && <p className="hata">{hata}</p>}
+      {hata && <p className="hata-metni">{hata}</p>}
       {incelenen && (
-        <div aria-live="polite">
+        <div className="surum-icerigi" aria-live="polite">
           <h3>Sürüm {incelenen.version} içeriği</h3>
           <ul className="kucuk">
             {DUGUMLER.map((d) => (
               <li key={d}>
-                {d}: {incelenen.nodes[d]?.name ?? 'Seçilmedi'}
+                <span className="mono">{d}</span> {incelenen.nodes[d]?.name ?? 'Seçilmedi'}
                 {incelenen.nodes[d]?.status === 'pasif' && ' (pasif)'}
               </li>
             ))}

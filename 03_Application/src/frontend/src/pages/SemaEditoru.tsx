@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ApiError, dosyaIndir, hataMesaji, istek } from '../api/client'
+import { Bildirim } from '../components/Bildirim'
+import { useBildirim } from '../components/bildirimKancasi'
 import { Diyalog } from '../components/Diyalog'
 import { BilesenPaneli } from '../components/editor/BilesenPaneli'
 import { DenemeDugmesi } from '../components/editor/DenemeDugmesi'
@@ -8,6 +10,7 @@ import { BulguListesi, ParametrePaneli, SablonPaneli, SurumPaneli } from '../com
 import { SemaAkisi } from '../components/editor/SemaAkisi'
 import { HataListesi } from '../components/HataListesi'
 import { KunyeFormu } from '../components/KunyeFormu'
+import { RAG_ASAMALARI } from '../components/ragAsamalari'
 import {
   DUGUMLER,
   type DugumId,
@@ -59,6 +62,8 @@ export function SemaEditoru() {
   const [hata, setHata] = useState<{ mesaj: string; detaylar: HataDetayi[] } | null>(null)
   const [onay, setOnay] = useState<Onay | null>(null)
   const [kunyeAcik, setKunyeAcik] = useState(false)
+  const [bildirim, bildir] = useBildirim()
+  const sagSutun = useRef<HTMLDivElement>(null)
 
   /** Her isteği sarar: işlem sürerken düğmeler kapanır, 404 "Proje bulunamadı" sayfasına götürür. */
   const islem = useCallback(async <T,>(fn: () => Promise<T>): Promise<T | undefined> => {
@@ -106,17 +111,24 @@ export function SemaEditoru() {
   }, [yol])
 
   /** Şemayı değiştiren her işlemden sonra durum, kalan gün ve sürüm listesi yenilenir. */
-  async function semaGuncelle(fn: () => Promise<SemaDurumu>) {
+  async function semaGuncelle(fn: () => Promise<SemaDurumu>, basariMesaji?: string) {
     await islem(async () => {
       const yeni = await fn()
       setSema(yeni)
       setProje((p) => p && { ...p, status: yeni.status, remaining_days: yeni.remaining_days })
       await surumleriYukle()
+      if (basariMesaji) bildir(basariMesaji)
     })
   }
 
-  function kaydet(nodes: Dugumler, params: Parametreler) {
-    void semaGuncelle(() => istek<SemaDurumu>(`${yol}/schema`, { method: 'PUT', body: { nodes, params } }))
+  function kaydet(nodes: Dugumler, params: Parametreler, basariMesaji?: string) {
+    void semaGuncelle(() => istek<SemaDurumu>(`${yol}/schema`, { method: 'PUT', body: { nodes, params } }), basariMesaji)
+  }
+
+  /** Düğüm seçilince bileşen paneli sağ sütunun en üstünde açılır ve sütun başa kaydırılır. */
+  function dugumSec(id: DugumId) {
+    setSecili(id)
+    sagSutun.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   if (bulunamadi) return <ProjeBulunamadi />
@@ -128,11 +140,21 @@ export function SemaEditoru() {
     )
   }
 
-  const bilesenSec = (dugum: DugumId, id: number | null) =>
-    kaydet({ ...secimler(sema), [dugum]: id === null ? null : { component_id: id } }, sema.params)
+  const bilesenSec = (dugum: DugumId, id: number | null) => {
+    const ad = RAG_ASAMALARI.find((a) => a.id === dugum)?.ad ?? dugum
+    kaydet(
+      { ...secimler(sema), [dugum]: id === null ? null : { component_id: id } },
+      sema.params,
+      id === null ? `${dugum} ${ad}: seçim kaldırıldı.` : `${dugum} ${ad} güncellendi.`,
+    )
+  }
 
   function sablonUygula(s: HazirSablon) {
-    const uygula = () => void semaGuncelle(() => istek<SemaDurumu>(`${yol}/presets/${s.id}/apply`, { method: 'POST' }))
+    const uygula = () =>
+      void semaGuncelle(
+        () => istek<SemaDurumu>(`${yol}/presets/${s.id}/apply`, { method: 'POST' }),
+        `"${s.name}" şablonu uygulandı.`,
+      )
     // Y-21: şemada en az bir seçim varsa onay istenir; Vazgeç'te istek gönderilmez.
     if (DUGUMLER.some((d) => sema!.nodes[d])) {
       setOnay({
@@ -150,7 +172,10 @@ export function SemaEditoru() {
       metin: `Sürüm ${surum} içeriğiyle yeni bir sürüm oluşturulacak. Geçmiş silinmez.`,
       dugme: 'Geri Yükle',
       eylem: () =>
-        void semaGuncelle(() => istek<SemaDurumu>(`${yol}/schema/versions/${surum}/restore`, { method: 'POST' })),
+        void semaGuncelle(
+          () => istek<SemaDurumu>(`${yol}/schema/versions/${surum}/restore`, { method: 'POST' }),
+          `Sürüm ${surum} geri yüklendi.`,
+        ),
     })
   }
 
@@ -174,27 +199,45 @@ export function SemaEditoru() {
       setProje(yeni)
       setKunyeAcik(false)
       setSema(await istek<SemaDurumu>(`${yol}/schema`))
+      bildir('Künye kaydedildi.')
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) setBulunamadi(true)
       else throw e
     }
   }
 
+  // Hiç seçim yapılmamışsa hazır şablonlar sağ sütunun en üstünde gösterilir.
+  const bosSema = DUGUMLER.every((d) => !sema.nodes[d])
+
   // AC-07.2: TASLAK veya GEÇERSİZ iken kod üretimi engellenir ve nedenleri listelenir.
   const uretimEngelli = sema.status === 'TASLAK' || sema.status === 'GEÇERSİZ'
   const engeller = [
-    ...sema.missing.map((d) => `${d}: zorunlu düğüm boş.`),
+    ...(sema.missing.length ? [`Zorunlu düğüm boş: ${sema.missing.join(', ')}.`] : []),
     ...sema.findings.filter((b) => b.severity === 'Kritik').map((b) => `${b.node} (${b.rule_id}): ${b.message}`),
   ]
 
   return (
     <main className="sayfa editor">
+      {mesgul && <div className="ilerleme-cizgisi" aria-hidden="true" />}
       <header className="editor-ust">
         <div>
+          <p className="ust-etiket">Şema editörü</p>
           <h1>{proje.name}</h1>
-          <p className="soluk">
-            Durum: <span className={`rozet ${DURUM_SINIFI[sema.status]}`}>{sema.status}</span> · Şema sürümü {sema.version} ·
-            Kalan saklama süresi: {sema.remaining_days} gün
+          <p className="meta-satiri">
+            <span>
+              Durum: <span className={`rozet ${DURUM_SINIFI[sema.status]}`}>{sema.status}</span>
+            </span>
+            <span>
+              Şema sürümü <span className="mono">{sema.version}</span>
+            </span>
+            <span>
+              Kalan saklama süresi: <span className="mono">{sema.remaining_days}</span> gün
+            </span>
+            {mesgul && (
+              <span className="durum-satiri" role="status">
+                İşlem sürüyor...
+              </span>
+            )}
           </p>
         </div>
         <div className="editor-dugmeler">
@@ -205,7 +248,12 @@ export function SemaEditoru() {
             type="button"
             className="dugme"
             disabled={mesgul}
-            onClick={() => void islem(() => dosyaIndir(`${yol}/export`, 'sema.json'))}
+            onClick={() =>
+              void islem(async () => {
+                await dosyaIndir(`${yol}/export`, 'sema.json')
+                bildir('Şema dosyası indirildi.')
+              })
+            }
           >
             JSON Dışa Aktar
           </button>
@@ -223,11 +271,6 @@ export function SemaEditoru() {
         </div>
       </header>
 
-      {mesgul && (
-        <p className="soluk" role="status">
-          İşlem sürüyor...
-        </p>
-      )}
       {hata && <HataListesi mesaj={hata.mesaj} detaylar={hata.detaylar} />}
       {uretimEngelli && (
         <div className="engeller">
@@ -242,23 +285,29 @@ export function SemaEditoru() {
 
       <div className="editor-govde">
         <div className="editor-sol">
-          <SemaAkisi sema={sema} secili={secili} onSec={setSecili} />
+          <SemaAkisi sema={sema} secili={secili} onSec={dugumSec} />
           <section className="kart">
-            <h2>Depolama tahmini</h2>
-            <p>
-              {sema.estimate.text}
+            <div className="kart-ust">
+              <h2>Depolama tahmini</h2>
+              <span className="soluk kucuk">BR-12</span>
+            </div>
+            <div className="tahmin">
+              <p className={sema.estimate.computed ? 'tahmin-deger' : 'soluk'}>{sema.estimate.text}</p>
               {sema.estimate.computed && (
-                <span className="soluk">
-                  {' '}
-                  (V = {sema.estimate.vector_count?.toLocaleString('tr-TR')}, vektör boyutu {sema.estimate.dimension})
-                </span>
+                <p className="tahmin-ayrinti">
+                  <span>
+                    Vektör sayısı V = <span className="mono">{sema.estimate.vector_count?.toLocaleString('tr-TR')}</span>
+                  </span>
+                  <span>
+                    Vektör boyutu <span className="mono">{sema.estimate.dimension?.toLocaleString('tr-TR')}</span>
+                  </span>
+                </p>
               )}
-            </p>
+            </div>
           </section>
           <BulguListesi bulgular={sema.findings} />
         </div>
-        <div className="editor-sag">
-          <DenemeDugmesi token={token} surum={sema.version} durum={sema.status} />
+        <div className="editor-sag" ref={sagSutun}>
           {secili && (
             <BilesenPaneli
               key={`${secili}-${sema.version}`}
@@ -271,13 +320,15 @@ export function SemaEditoru() {
               onBulunamadi={() => setBulunamadi(true)}
             />
           )}
+          {bosSema && <SablonPaneli sablonlar={sablonlar} mesgul={mesgul} onUygula={sablonUygula} oneCikan />}
+          <DenemeDugmesi token={token} surum={sema.version} durum={sema.status} />
           <ParametrePaneli
             key={sema.version}
             params={sema.params}
             mesgul={mesgul}
-            onKaydet={(p) => kaydet(secimler(sema), p)}
+            onKaydet={(p) => kaydet(secimler(sema), p, 'Parametreler kaydedildi.')}
           />
-          <SablonPaneli sablonlar={sablonlar} mesgul={mesgul} onUygula={sablonUygula} />
+          {!bosSema && <SablonPaneli sablonlar={sablonlar} mesgul={mesgul} onUygula={sablonUygula} />}
           <SurumPaneli
             token={token}
             surumler={surumler}
@@ -313,6 +364,7 @@ export function SemaEditoru() {
           <KunyeFormu baslangic={proje} gonderDugmesi="Kaydet" onGonder={kunyeKaydet} onIptal={() => setKunyeAcik(false)} />
         )}
       </Diyalog>
+      <Bildirim mesaj={bildirim} />
     </main>
   )
 }

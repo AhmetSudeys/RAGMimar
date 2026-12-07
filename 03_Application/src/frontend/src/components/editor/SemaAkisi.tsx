@@ -7,6 +7,7 @@ import { RAG_ASAMALARI } from '../ragAsamalari'
 
 type Rozet = 'kirmizi' | 'sari' | 'yesil'
 type DugumVerisi = {
+  kod?: string
   baslik: string
   bilesen: string | null
   opsiyonel: boolean
@@ -34,6 +35,7 @@ function DugumKutusu({ data }: NodeProps<EditorDugumu>) {
       <Handle type="target" position={Position.Top} id="ust-giris" />
       {data.onSec ? (
         <button type="button" className={`asama editor-dugum${data.secili ? ' asama-secili' : ''}`} onClick={data.onSec}>
+          {data.kod && <span className="asama-kod">{data.kod}</span>}
           <span className="asama-ad">{data.baslik}</span>
           <span className={data.bilesen ? 'dugum-bilesen' : 'dugum-bilesen soluk'}>{data.bilesen ?? 'Seçilmedi'}</span>
           <span className="dugum-alt">
@@ -70,7 +72,8 @@ export function SemaAkisi({ sema, secili, onSec }: Props) {
         type: 'editor' as const,
         position: KONUMLAR[a.id],
         data: {
-          baslik: `${a.id} ${a.ad}`,
+          kod: a.id,
+          baslik: a.ad,
           bilesen: sema.nodes[a.id]?.name ?? null,
           opsiyonel: a.opsiyonel,
           rozet: sema.nodes[a.id] ? rozetRengi(sema.findings, a.id) : null,
@@ -90,6 +93,13 @@ export function SemaAkisi({ sema, secili, onSec }: Props) {
 
   return (
     <div className="akis editor-akis" aria-label="Mimari şema">
+      <div className="cerceve-baslik">
+        <span>Bir düğüme tıklayarak bileşenini seçin</span>
+        <span className="durum-satiri">
+          <span className="cizgi cizgi-indeksleme" /> indeksleme
+          <span className="cizgi cizgi-sorgulama" /> sorgulama
+        </span>
+      </div>
       <ReactFlow
         nodes={dugumler}
         edges={KENARLAR}
@@ -105,7 +115,7 @@ export function SemaAkisi({ sema, secili, onSec }: Props) {
         zoomOnDoubleClick={false}
         preventScrolling={false}
       >
-        <Background gap={24} color="#e3e7ee" />
+        <Background gap={22} size={1} color="#e2ddd2" />
       </ReactFlow>
     </div>
   )

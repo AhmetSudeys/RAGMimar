@@ -162,14 +162,35 @@ export function DenemeAlani() {
   const asama = !oturum ? 'hazirlik' : oturum.durum === 'HAZIR' ? 'sohbet' : oturum.durum === 'HATA' ? 'hata' : 'kurulum'
   const adimSirasi = oturum?.adim ? ADIMLAR.indexOf(oturum.adim) : -1
 
+  const yanNot = (
+    <aside className="kart yan-not">
+      <h2>Nasıl çalışır?</h2>
+      <dl>
+        <dt>Şemanızla aynı ayarlar</dt>
+        <dd>Dokümanlar şemadaki yükleyiciyle okunur, chunk_size ve chunk_overlap ile parçalanır, seçtiğiniz embedding
+          modeliyle indekslenir.</dd>
+        <dt>Anahtarlarınız</dt>
+        <dd>Yalnızca bu oturum boyunca sunucu belleğinde tutulur. Veritabanına, loglara ve diske yazılmaz.</dd>
+        <dt>Oturum süresi</dt>
+        <dd>30 dakika işlem yapılmazsa ya da Kapat'a basarsanız dosyalar, anahtarlar ve indeks silinir.</dd>
+      </dl>
+    </aside>
+  )
+
   return (
     <main className="sayfa deneme">
+      {(mesgul || asama === 'kurulum') && <div className="ilerleme-cizgisi" aria-hidden="true" />}
       <header className="editor-ust">
         <div>
-          <h1>Deneme Alanı</h1>
-          <p className="soluk">
+          <p className="ust-etiket">
             <Link to={`/p/${token}`}>Şema editörüne dön</Link>
           </p>
+          <h1>Deneme Alanı</h1>
+          {uygunluk?.bilgiler.map((b) => (
+            <p key={b} className="meta-satiri">
+              {b}
+            </p>
+          ))}
         </div>
         {oturum && (
           <button type="button" className="dugme dugme-tehlike" onClick={kapat}>
@@ -189,166 +210,198 @@ export function DenemeAlani() {
           </ul>
         </div>
       )}
-      {uygunluk?.bilgiler.map((b) => (
-        <p key={b} className="soluk">
-          {b}
-        </p>
-      ))}
 
       {asama === 'hazirlik' && uygunluk?.uygun && (
-        <form onSubmit={sistemiKur} className="deneme-form">
-          <section className="kart">
-            <h2>Dokümanları Yükle</h2>
-            <div
-              className={`birakma-alani${suruklen ? ' birakma-aktif' : ''}`}
-              onDragOver={(e) => {
-                e.preventDefault()
-                setSuruklen(true)
-              }}
-              onDragLeave={() => setSuruklen(false)}
-              onDrop={birak}
-            >
-              <p>Dosyaları buraya bırakın ya da seçin: pdf, txt, md, html, docx; en fazla 5 dosya, toplam 10 MB.</p>
-              <input
-                type="file"
-                multiple
-                accept={UZANTILAR.join(',')}
-                aria-label="Dosya seç"
-                onChange={(e) => {
-                  dosyaEkle(e.target.files)
-                  e.target.value = ''
+        <div className="deneme-izgara">
+          <form onSubmit={sistemiKur} className="deneme-form">
+            <section className="kart">
+              <div className="adim-baslik">
+                <span className="adim-no">01</span>
+                <h2>Dokümanları Yükle</h2>
+              </div>
+              <div
+                className={`birakma-alani${suruklen ? ' birakma-aktif' : ''}`}
+                onDragOver={(e) => {
+                  e.preventDefault()
+                  setSuruklen(true)
                 }}
-              />
-            </div>
-            {dosyalar.length > 0 && (
-              <ul className="dosya-listesi">
-                {dosyalar.map((d, i) => (
-                  <li key={`${d.name}-${i}`}>
-                    {d.name} <span className="soluk kucuk">{boyutYaz(d.size)}</span>
+                onDragLeave={() => setSuruklen(false)}
+                onDrop={birak}
+              >
+                <p>Dosyaları buraya bırakın ya da seçin: pdf, txt, md, html, docx; en fazla 5 dosya, toplam 10 MB.</p>
+                <label className="dugme">
+                  Dosya seç
+                  <input
+                    className="gorunmez"
+                    type="file"
+                    multiple
+                    accept={UZANTILAR.join(',')}
+                    aria-label="Dosya seç"
+                    onChange={(e) => {
+                      dosyaEkle(e.target.files)
+                      e.target.value = ''
+                    }}
+                  />
+                </label>
+              </div>
+              {dosyalar.length > 0 && (
+                <ul className="dosya-listesi">
+                  {dosyalar.map((d, i) => (
+                    <li key={`${d.name}-${i}`}>
+                      {d.name} <span className="soluk kucuk">{boyutYaz(d.size)}</span>
+                      <button
+                        type="button"
+                        className="dugme-metin"
+                        aria-label={`${d.name} dosyasını kaldır`}
+                        onClick={() => setDosyalar((eski) => eski.filter((_, j) => j !== i))}
+                      >
+                        Kaldır
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {istemciHatalari.map((h) => (
+                <p key={h} className="hata-metni">
+                  {h}
+                </p>
+              ))}
+            </section>
+
+            <section className="kart">
+              <div className="adim-baslik">
+                <span className="adim-no">02</span>
+                <h2>API Anahtarları</h2>
+              </div>
+              {uygunluk.gerekli_anahtarlar.map((ad) => (
+                <div key={ad} className="alan">
+                  <label htmlFor={`anahtar-${ad}`}>{ad}</label>
+                  <div className="baglanti-satiri">
+                    <input
+                      id={`anahtar-${ad}`}
+                      type={goster[ad] ? 'text' : 'password'}
+                      autoComplete="off"
+                      value={anahtarlar[ad] ?? ''}
+                      onChange={(e) => setAnahtarlar((a) => ({ ...a, [ad]: e.target.value }))}
+                    />
                     <button
                       type="button"
-                      className="dugme-metin"
-                      aria-label={`${d.name} dosyasını kaldır`}
-                      onClick={() => setDosyalar((eski) => eski.filter((_, j) => j !== i))}
+                      className="dugme"
+                      onClick={() => setGoster((g) => ({ ...g, [ad]: !g[ad] }))}
+                      aria-label={`${ad} ${goster[ad] ? 'gizle' : 'göster'}`}
                     >
-                      Kaldır
+                      {goster[ad] ? 'Gizle' : 'Göster'}
                     </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {istemciHatalari.map((h) => (
-              <p key={h} className="hata-metni">
-                {h}
-              </p>
-            ))}
-          </section>
-
-          <section className="kart">
-            <h2>API Anahtarları</h2>
-            {uygunluk.gerekli_anahtarlar.map((ad) => (
-              <div key={ad} className="alan">
-                <label htmlFor={`anahtar-${ad}`}>{ad}</label>
-                <div className="baglanti-satiri">
-                  <input
-                    id={`anahtar-${ad}`}
-                    type={goster[ad] ? 'text' : 'password'}
-                    autoComplete="off"
-                    value={anahtarlar[ad] ?? ''}
-                    onChange={(e) => setAnahtarlar((a) => ({ ...a, [ad]: e.target.value }))}
-                  />
-                  <button
-                    type="button"
-                    className="dugme"
-                    onClick={() => setGoster((g) => ({ ...g, [ad]: !g[ad] }))}
-                    aria-label={`${ad} ${goster[ad] ? 'gizle' : 'göster'}`}
-                  >
-                    {goster[ad] ? 'Gizle' : 'Göster'}
-                  </button>
+                  </div>
                 </div>
-              </div>
-            ))}
-            <p className="soluk kucuk">
-              Anahtarınız yalnızca bu oturum süresince sunucu belleğinde tutulur, kaydedilmez ve 30 dakika işlem
-              yapılmazsa silinir.
-            </p>
-          </section>
+              ))}
+              <p className="soluk kucuk" style={{ marginTop: '0.6rem' }}>
+                Anahtarınız yalnızca bu oturum süresince sunucu belleğinde tutulur, kaydedilmez ve 30 dakika işlem
+                yapılmazsa silinir.
+              </p>
+            </section>
 
-          <button type="submit" className="dugme dugme-ana" disabled={!kurulabilir || mesgul}>
-            Sistemi Kur
-          </button>
-        </form>
+            <section className="kart">
+              <div className="adim-baslik">
+                <span className="adim-no">03</span>
+                <h2>Kurulum</h2>
+              </div>
+              <div className="panel-alti" style={{ marginTop: 0 }}>
+                <span className="soluk kucuk">
+                  {kurulabilir ? 'Hazır: sistemi kurabilirsiniz.' : 'Kurulum için en az bir dosya ve bütün anahtarlar gerekir.'}
+                </span>
+                <button type="submit" className="dugme dugme-ana" disabled={!kurulabilir || mesgul}>
+                  Sistemi Kur
+                </button>
+              </div>
+            </section>
+          </form>
+          {yanNot}
+        </div>
       )}
 
       {asama === 'kurulum' && (
-        <section className="kart" aria-live="polite">
-          <h2>Sistem kuruluyor</h2>
-          <ol className="adimlar">
-            {ADIMLAR.map((a, i) => (
-              <li key={a} className={i < adimSirasi ? 'adim-bitti' : i === adimSirasi ? 'adim-simdi' : 'adim-bekliyor'}>
-                {a}
-              </li>
-            ))}
-          </ol>
-        </section>
+        <div className="deneme-izgara">
+          <section className="kart" aria-live="polite">
+            <h2>Sistem kuruluyor</h2>
+            <ol className="adimlar">
+              {ADIMLAR.map((a, i) => (
+                <li key={a} className={i < adimSirasi ? 'adim-bitti' : i === adimSirasi ? 'adim-simdi' : 'adim-bekliyor'}>
+                  {a}
+                </li>
+              ))}
+            </ol>
+          </section>
+          {yanNot}
+        </div>
       )}
 
       {asama === 'hata' && oturum && (
-        <section className="kart" role="alert">
+        <section className="kart" role="alert" style={{ marginTop: '1.25rem', maxWidth: 760 }}>
           <h2>Kurulum tamamlanamadı</h2>
           <p className="hata-metni">{oturum.hata}</p>
-          <button type="button" className="dugme" onClick={basaDon}>
+          <button type="button" className="dugme" style={{ marginTop: '0.8rem' }} onClick={basaDon}>
             Başa dön
           </button>
         </section>
       )}
 
       {asama === 'sohbet' && oturum && (
-        <section className="kart sohbet">
-          <h2>Sohbet</h2>
-          <p className="soluk kucuk">{oturum.parca_sayisi} parça indekslendi.</p>
-          <ul className="mesajlar">
-            {mesajlar.map((m, i) => (
-              <li key={i}>
-                <p className="mesaj-soru">{m.soru}</p>
-                {m.cevap && (
-                  <div className="mesaj-cevap">
-                    <p>{m.cevap.cevap}</p>
-                    <details>
-                      <summary>Kaynaklar ({m.cevap.kaynaklar.length})</summary>
-                      <ul>
-                        {m.cevap.kaynaklar.map((k, j) => (
-                          <li key={j}>
-                            <strong>{k.dosya}</strong>: {k.alinti}
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  </div>
-                )}
-                {m.hata && <p className="hata-metni">{m.hata}</p>}
-                {!m.cevap && !m.hata && <p className="soluk">Cevap bekleniyor...</p>}
-              </li>
-            ))}
-          </ul>
-          <form onSubmit={sor} className="soru-formu">
-            <textarea
-              aria-label="Soru"
-              maxLength={SORU_EN_FAZLA}
-              value={soru}
-              onChange={(e) => setSoru(e.target.value)}
-              rows={3}
-            />
-            <div className="soru-alti">
-              <span className="soluk kucuk">
-                {soru.length} / {SORU_EN_FAZLA}
-              </span>
-              <button type="submit" className="dugme dugme-ana" disabled={mesgul || soru.trim().length === 0}>
-                Sor
-              </button>
+        <div className="deneme-izgara">
+          <section className="kart sohbet">
+            <div className="kart-ust">
+              <h2>Sohbet</h2>
+              <span className="soluk kucuk">{oturum.parca_sayisi} parça indekslendi.</span>
             </div>
-          </form>
-        </section>
+            {mesajlar.length === 0 && (
+              <p className="soluk" style={{ margin: '1rem 0' }}>
+                Dokümanlarınızla ilgili bir soru yazın. Cevabın altında kullanılan parçalar dosya adıyla gösterilir.
+              </p>
+            )}
+            <ul className="mesajlar">
+              {mesajlar.map((m, i) => (
+                <li key={i}>
+                  <p className="mesaj-soru">{m.soru}</p>
+                  {m.cevap && (
+                    <div className="mesaj-cevap">
+                      <p>{m.cevap.cevap}</p>
+                      <details>
+                        <summary>Kaynaklar ({m.cevap.kaynaklar.length})</summary>
+                        <ul>
+                          {m.cevap.kaynaklar.map((k, j) => (
+                            <li key={j}>
+                              <strong>{k.dosya}</strong>: {k.alinti}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </div>
+                  )}
+                  {m.hata && <p className="hata-metni">{m.hata}</p>}
+                  {!m.cevap && !m.hata && <p className="soluk">Cevap bekleniyor...</p>}
+                </li>
+              ))}
+            </ul>
+            <form onSubmit={sor} className="soru-formu">
+              <textarea
+                aria-label="Soru"
+                maxLength={SORU_EN_FAZLA}
+                value={soru}
+                onChange={(e) => setSoru(e.target.value)}
+                rows={3}
+              />
+              <div className="soru-alti">
+                <span className="mono">
+                  {soru.length} / {SORU_EN_FAZLA}
+                </span>
+                <button type="submit" className="dugme dugme-ana" disabled={mesgul || soru.trim().length === 0}>
+                  Sor
+                </button>
+              </div>
+            </form>
+          </section>
+          {yanNot}
+        </div>
       )}
     </main>
   )

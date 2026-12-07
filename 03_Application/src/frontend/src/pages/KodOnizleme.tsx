@@ -2,6 +2,8 @@ import { Highlight, themes } from 'prism-react-renderer'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, dosyaIndir, hataMesaji, istek } from '../api/client'
+import { Bildirim } from '../components/Bildirim'
+import { useBildirim } from '../components/bildirimKancasi'
 import { HataListesi } from '../components/HataListesi'
 import { Markdown } from '../components/Markdown'
 import type { HataDetayi, KodDosyalari } from '../types'
@@ -46,6 +48,7 @@ export function KodOnizleme() {
   const [hata, setHata] = useState<Hata | null>(null)
   const [bulunamadi, setBulunamadi] = useState(false)
   const [mesgul, setMesgul] = useState(false)
+  const [bildirim, bildir] = useBildirim()
 
   const hataIsle = useCallback((h: unknown) => {
     if (h instanceof ApiError && h.status === 404) setBulunamadi(true)
@@ -89,6 +92,7 @@ export function KodOnizleme() {
     setMesgul(true)
     try {
       await dosyaIndir(`${taban}/download`, 'proje.zip')
+      bildir('ZIP dosyası indirildi.')
     } catch (h) {
       hataIsle(h)
     } finally {
@@ -98,8 +102,20 @@ export function KodOnizleme() {
 
   return (
     <main className="sayfa genis">
+      {mesgul && <div className="ilerleme-cizgisi" aria-hidden="true" />}
       <div className="editor-ust">
-        <h1>Kod önizleme{kod?.version ? ` (şema sürümü ${kod.version})` : ''}</h1>
+        <div>
+          <p className="ust-etiket">Kod paketi</p>
+          <h1>Kod önizleme{kod?.version ? ` (şema sürümü ${kod.version})` : ''}</h1>
+          {kod?.generated && (
+            <p className="meta-satiri">
+              <span>
+                <span className="mono">{kod.files.length}</span> dosya
+              </span>
+              <span>LangChain, Docker ile çalışır</span>
+            </p>
+          )}
+        </div>
         <div className="editor-dugmeler">
           <Link className="dugme" to={`/p/${token}`}>
             Şema editörüne dön
@@ -119,7 +135,7 @@ export function KodOnizleme() {
       {(mesgul || (!kod && !hata)) && <p className="soluk">İşlem sürüyor...</p>}
       {hata && <HataListesi mesaj={hata.mesaj} detaylar={hata.detaylar} />}
       {kod?.generated && !kod.current && (
-        <p className="uyari-metni" role="status">
+        <p className="engeller" role="status">
           Kod güncel değil, yeniden üretin
         </p>
       )}
@@ -127,14 +143,18 @@ export function KodOnizleme() {
       {kod?.generated && (
         <div className="kod-govde">
           <nav className="panel dosya-agaci" aria-label="Dosyalar">
+            <p className="dosya-agaci-baslik">Dosyalar</p>
             <ul>
               {kod.files.map((yol, i) => (
                 <li key={yol}>
-                  {yol.includes('/') && !kod.files[i - 1]?.includes('/') && <span className="soluk">{yol.split('/')[0]}/</span>}
+                  {yol.includes('/') && !kod.files[i - 1]?.includes('/') && (
+                    <span className="klasor">{yol.split('/')[0]}/</span>
+                  )}
                   <button
                     type="button"
                     className={yol === secili ? 'dugme-metin secili-dosya' : 'dugme-metin'}
-                    style={{ paddingLeft: yol.includes('/') ? '1.5rem' : undefined, display: 'block' }}
+                    style={{ paddingLeft: yol.includes('/') ? '1.4rem' : undefined }}
+                    aria-current={yol === secili ? 'true' : undefined}
                     onClick={() => setSecili(yol)}
                   >
                     {yol.split('/').pop()}
@@ -144,11 +164,18 @@ export function KodOnizleme() {
             </ul>
           </nav>
           <section className="panel dosya-icerigi">
-            <h2 className="kucuk">{secili}</h2>
-            {icerik?.yol !== secili ? <p className="soluk">Yükleniyor...</p> : <DosyaIcerigi yol={secili} icerik={icerik.metin} />}
+            <h2 className="dosya-yolu">{secili}</h2>
+            <div className="dosya-govdesi">
+              {icerik?.yol !== secili ? (
+                <p className="soluk">Yükleniyor...</p>
+              ) : (
+                <DosyaIcerigi yol={secili} icerik={icerik.metin} />
+              )}
+            </div>
           </section>
         </div>
       )}
+      <Bildirim mesaj={bildirim} />
     </main>
   )
 }
