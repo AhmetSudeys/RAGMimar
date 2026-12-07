@@ -104,7 +104,17 @@ Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya
 - Uç noktalar ve hata kodları: GELISTIRME.md 6.4 ve 15.3.
 - Commit'ler: PR açıklamasında ve `git log cr/CR-01-deneme-backend` çıktısında.
 
-**Arayüz (P20b):** Hakan tarafından eklenecek.
+**Arayüz (P20b, dal `cr/CR-01-deneme-arayuz`):**
+
+- Şema editöründe "Deneme Alanı" düğmesi. Uygunluk sonucuna göre etkin veya devre dışı; devre dışıysa nedenler, yerel N4'te FAISS bilgisi görünür (FR-24).
+- `/p/:token/deneme` sayfası:
+  - Dokümanları Yükle: sürükle bırak ya da seçim; biçim, sayı ve boyut ekranda hemen kontrol edilir (FR-25).
+  - API Anahtarları: uygunluk yanıtındaki her ad için gizli alan, göster ve gizle düğmesi; anahtar tarayıcıda saklanmaz, gönderilince form temizlenir (FR-26, NFR-13).
+  - Sistemi Kur ve adım adım ilerleme; hata ve 503 mesajı, başa dönme (FR-27).
+  - Sohbet: 1-1000 karakter sayacı, açılır kapanır "Kaynaklar"; Kapat ve sayfadan çıkışta oturum kapanır; 404'te "Oturum sona erdi, yeniden kurun" (FR-28, BR-15).
+  - Cevaplar ve alıntılar metin olarak gösterilir, HTML işlenmez (NFR-07).
+- nginx `client_max_body_size` 12m. Compose'a yerel testler için `DENEME_SAGLAYICI` geçişi eklendi; varsayılan gerçek sağlayıcı.
+- Playwright testleri: `tests/system/ui/test_deneme_ui.py`. Sahte sağlayıcıyla uçtan uca deneme ve uygun olmayan şemada devre dışı düğme; ekran görüntüleri `05_Dynamic_Testing/kanit/ui/deneme/`. Test case ID'leri P21'de eklendi.
 
 ## 10. Regresyon için seçilen mevcut testler
 
