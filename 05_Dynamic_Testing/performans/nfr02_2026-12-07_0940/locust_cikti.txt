@@ -1,0 +1,25 @@
+[2026-12-07 09:45:46,230] odak-vcn/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-07 09:45:46,231] odak-vcn/INFO/locust.main: Run time limit set to 300 seconds
+[2026-12-07 09:45:46,235] odak-vcn/INFO/locust.runners: Ramping to 20 users at a rate of 20.00 per second
+[2026-12-07 09:45:46,237] odak-vcn/INFO/locust.runners: All users spawned: {"KodUretimKullanicisi": 20} (20 total users)
+[2026-12-07 09:50:45,968] odak-vcn/INFO/locust.main: --run-time limit reached, shutting down
+POST /api/p/[belirtec]/generate: istek 5752, p95 52 ms (eşik 2000 ms)
+GET /api/p/[belirtec]/download: istek 5752, p95 30 ms (eşik 2000 ms)
+Hata oranı: %0.00 (eşik %1)
+Sonuç: GEÇTİ
+[2026-12-07 09:50:46,055] odak-vcn/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/p/[belirtec]/download                                                  5752     0(0.00%) |     14       6     176     12 |   19.19        0.00
+POST     POST /api/p/[belirtec]/generate                                                 5752     0(0.00%) |     28      13     632     24 |   19.19        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11504     0(0.00%) |     21       6     632     16 |   38.38        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/p/[belirtec]/download                                                         12     14     16     18     23     30     42     64    170    176    176   5752
+POST     POST /api/p/[belirtec]/generate                                                        24     27     31     33     42     52     74    120    510    630    630   5752
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             16     23     25     27     35     45     61     90    460    630    630  11504
+

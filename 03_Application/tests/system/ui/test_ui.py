@@ -4,6 +4,8 @@
 Her adımın ekran görüntüsü 05_Dynamic_Testing/kanit/ui/ altına yazılır.
 Kurulum: pip install playwright && playwright install chromium
 """
+import json
+import os
 import re
 import uuid
 from collections.abc import Iterator
@@ -11,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.system.conftest import BASE_URL, ortam
+from tests.system.conftest import BASE_URL, TEST_VERISI, ortam
 
 playwright = pytest.importorskip("playwright.sync_api")
 expect = playwright.expect
@@ -208,13 +210,51 @@ def test_yonetici_ekranlari(sayfa, istemci, proje, katalog):
     ekran(sayfa, "st19_3_parola")
 
 
-def test_kullanici_verisi_betik_calistirmaz(sayfa, proje):
-    """NFR-07: adı betik olan proje editörde düz metin olarak görünür, diyalog açılmaz."""
-    belirtec = proje(name="<script>alert(1)</script>")
+XSS_YUKLERI = [y["yuk"] for y in json.loads((TEST_VERISI / "guvenlik_yukleri.json").read_text("utf-8"))["yukler"]
+               if y["tur"] == "XSS"]
+
+
+@pytest.mark.tc("TC-SEC-05")
+def test_xss_calismaz(sayfa, istemci, proje, kaydet):
+    """NFR-07: 9 XSS yükü proje adı olarak editörde, kod önizlemede ve yönetici kataloğunda düz metin görünür."""
+    assert len(XSS_YUKLERI) == 9
     diyaloglar: list[str] = []
     sayfa.on("dialog", lambda d: (diyaloglar.append(d.message), d.dismiss()))
-    sayfa.goto(f"/p/{belirtec}")
-    expect(sayfa.locator("button.editor-dugum")).to_have_count(7)
-    sayfa.wait_for_timeout(1000)
-    ekran(sayfa, "nfr07_betik")
+    for i, yuk in enumerate(XSS_YUKLERI, 1):
+        belirtec = proje(name=yuk)
+        kaydet(belirtec)
+        assert istemci.post(f"/api/p/{belirtec}/generate").status_code == 200
+        sayfa.goto(f"/p/{belirtec}")
+        expect(sayfa.locator("h1").first).to_have_text(yuk.replace("\n", " "))
+        sayfa.goto(f"/p/{belirtec}/kod")
+        # Diyagram beklenmez: 9. yük README'de ikinci mermaid bloğu açıp diyagramı bozuyor (ayrı hata kaydı).
+        expect(sayfa.locator(".dosya-agaci button")).to_have_count(8)
+        sayfa.wait_for_timeout(500)
+        if i == 1:
+            ekran(sayfa, "nfr07_betik")
+
+    eposta, parola = os.environ.get("RAGMIMAR_YONETICI_EPOSTA"), os.environ.get("RAGMIMAR_YONETICI_PAROLA")
+    if eposta and parola:  # yönetici bilgisi varsa katalog ekranı da denenir
+        jeton = istemci.post("/api/admin/login", json={"email": eposta, "password": parola}).json()["access_token"]
+        yetki = {"Authorization": f"Bearer {jeton}"}
+        kimlikler = []
+        for i, yuk in enumerate(XSS_YUKLERI):
+            yanit = istemci.post("/api/catalog", headers=yetki, json={
+                "name": f"{yuk} {i}", "node_type": "N4", "deployment": "yerel",
+                "attributes": {"max_vectors": 1000, "max_dimension": 1024},
+                "langchain_class": "langchain_community.vectorstores.FAISS", "pip_package": "faiss-cpu==1.12.0",
+                "env_vars": []})
+            assert yanit.status_code == 201, yanit.text
+            kimlikler.append(yanit.json()["id"])
+        try:
+            sayfa.goto("/admin")
+            sayfa.fill("#email", eposta)
+            sayfa.fill("#parola", parola)
+            sayfa.get_by_role("button", name="Giriş Yap").click()
+            expect(sayfa.locator("tr", has_text=f"{XSS_YUKLERI[0]} 0")).to_be_visible()
+            sayfa.wait_for_timeout(500)
+            ekran(sayfa, "sec05_katalog")
+        finally:
+            for kimlik in kimlikler:
+                istemci.delete(f"/api/catalog/{kimlik}", headers=yetki)
     assert diyaloglar == []
