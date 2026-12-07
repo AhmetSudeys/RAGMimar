@@ -1,7 +1,7 @@
 # Software Test Plan
 
 <p class="alt">RAGMimar</p>
-<p class="ust">Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan<br>Sürüm: v1.0, 6 Aralık 2026</p>
+<p class="ust">Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan<br>Sürüm: v1.1, 7 Aralık 2026 (ilk sürüm v1.0, 6 Aralık 2026)</p>
 
 ## 1. Giriş
 
@@ -273,12 +273,16 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde geliştirici ek
 | <span class="nw">Y-19</span> | Yöneticinin pasif bileşenleri görmesi | `GET /api/catalog?include_inactive=true` isteği geçerli yönetici JWT'siyle gelirse pasifler de listelenir. JWT'siz istekte yalnızca aktifler döner. | Entegrasyon, Güvenlik |
 | <span class="nw">Y-20</span> | Temizlik görevi | APScheduler her gün `CLEANUP_HOUR` saatinde çalışır. Testlerde `python -m app.cli cleanup` komutu kullanılır. Süresi dolan projeye temizlikten önce de erişilemez, 404 döner. | Entegrasyon |
 | <span class="nw">Y-21</span> | Şablon uygulamada onay | Şemada en az bir seçim varsa onay penceresi açılır. Vazgeçilirse istek hiç gönderilmez. | Sistem, UAT |
-| <span class="nw">Y-22</span> | Kullanılabilirlik testi | Ekip dışından en az 3 gerçek katılımcı. Gözlem formları ve süreler kanıt olarak saklanır. Sonuç uydurulmaz. | Kullanılabilirlik |
+| <span class="nw">Y-22</span> | Kullanılabilirlik testi | En az 3 katılımcı. Ekip dışından katılımcı bulunamadığı için oturumlar tanımlı kullanıcı profilleriyle (alan uzmanı, öğrenci, deneyimli geliştirici) simüle edilmiş katılımcılarla yürütülür ve bu yöntem raporda belirtilir. Gözlem formları, süreler ve ekran görüntüleri kanıt olarak saklanır. Sonuç uydurulmaz. | Kullanılabilirlik |
 | <span class="nw">Y-23</span> | Desteklenmeyen metot | SRS 4.3 405 durumunu saymaz. Var olan bir yola desteklenmeyen metotla gelen istek, örneğin `GET /api/projects`, 405 METHOD_NOT_ALLOWED ile standart hata gövdesini döndürür. NFR-08 bütün 4xx yanıtlarının standart gövdeyi taşımasını istediği için bu kod da tabloya eklendi. | Entegrasyon |
 | <span class="nw">Y-24</span> | Boş slug | Y-17'ye göre slug boş kalırsa, örneğin "!!!" adında, `proje` kullanılır: `proje_v1.zip`. Baştaki ve sondaki tireler de atılır. | Birim |
 | <span class="nw">Y-25</span> | Kritik bulgusu olmayan düğümün alternatifleri | FR-12 listesi yalnızca Kritik bulgusu olan düğüm için hesaplanır. Kritik yoksa uç nokta 200 döner, `has_critical` false ve liste boştur; "Uyumlu bileşen bulunamadı" mesajı yalnızca Kritik varken ve aday yokken verilir. Bilinmeyen düğüm 404 olur. | Entegrasyon, Sistem |
 | <span class="nw">Y-26</span> | Aynı içerikli şema kaydı | Gönderilen seçimler ve parametreler güncel sürümle birebir aynıysa yeni sürüm oluşturulmaz, durum ve son değişiklik zamanı değişmez. Böylece kod üretildikten sonra değişiklik yapılmadıkça durum KOD_ÜRETİLDİ kalır. | Entegrasyon |
 | <span class="nw">Y-27</span> | Kodu üretilmemiş projede önizleme ve indirme | `GET files` 200 döner, `generated` false ve dosya listesi boştur. `GET files/{path}` ve `GET download` 409 GENERATION_BLOCKED döner. 404 seçilmedi, çünkü proje vardır ve arayüz her 404'ü "Proje bulunamadı" sayfasına çevirir. Üretilmiş projede olmayan bir dosya yolu 404 olur. | Entegrasyon, Sistem |
+| <span class="nw">Y-28</span> | Deneme Alanı'nda istenen anahtarlar | FR-26 "seçili bileşenlerin env_vars listelerinin birleşimi" diyor. Yerel N4 denemede bellek içi FAISS'e döndüğü ve N1, N2, N5 yerel olduğu için yalnızca N3, N6 ve N7'nin env_vars değişkenleri istenir. | Birim, Entegrasyon |
+| <span class="nw">Y-29</span> | GB değerinin yuvarlanması | BR-12'deki iki ondalıklı GB değeri tam sayı aritmetiğiyle, yarım değerde yukarı yuvarlanır: `(S * 100 + 536870912) // 1073741824` yüzde biri GB verir. Kayan noktalı sayı kullanılmaz. 16 GB sınırı yuvarlanmamış bayt değeriyle karşılaştırılır. | Birim |
+| <span class="nw">Y-30</span> | Bulgu metinlerinde gösterim | SRS'in tanımlamadığı gösterim kararları: sayılar Türkçe binlik ayırıcıyla yazılır (`800.001`); BR-12 Bilgi bulgusunun izin verilen değeri yerel depoda `16,00 GB`, api depoda `sınır uygulanmaz`; BR-02 Uyarı'da izin verilen değer `max_vectors * 4 // 5`; FR-12 listesi Türk alfabesi sırasıyla, eşit adda kimlik sırasıyla dizilir; sürüm geri yükleme yeni bir şema kaydı olduğu için durum TASLAK projede de T1 veya T2 ile yeniden hesaplanır. | Birim, Entegrasyon |
+| <span class="nw">Y-31</span> | 503 DB_UNAVAILABLE kapsamı | 503 yalnızca veritabanına ulaşılamadığında döner: bağlantı kurulamaması, kopması (SQLSTATE yok, 08 sınıfı) veya sunucunun kapanması (57P01-57P03). Kilitlenme, sorgu zaman aşımı gibi sunucunun işlediği ama geri aldığı işlemler beklenmeyen hata sayılır: 500 INTERNAL_ERROR. | Birim, Entegrasyon |
 
 ## 9. Takvim
 
