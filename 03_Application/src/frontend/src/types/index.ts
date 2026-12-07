@@ -154,3 +154,32 @@ export interface KodDosyalari {
   status: ProjeDurumu
   files: string[]
 }
+
+/** CR-01 Deneme Alanı (GELISTIRME.md 15.3). */
+export interface DenemeUygunluk {
+  uygun: boolean
+  nedenler: string[]
+  bilgiler: string[]
+  gerekli_anahtarlar: string[]
+}
+
+export type DenemeDurumu = 'HAZIRLANIYOR' | 'HAZIR' | 'HATA'
+
+export interface DenemeOturumu {
+  oturum: string
+  durum: DenemeDurumu
+  adim: string | null
+  hata: string | null
+  bilgiler: string[]
+  parca_sayisi: number
+}
+
+export interface DenemeKaynak {
+  dosya: string
+  alinti: string
+}
+
+export interface DenemeCevap {
+  cevap: string
+  kaynaklar: DenemeKaynak[]
+}

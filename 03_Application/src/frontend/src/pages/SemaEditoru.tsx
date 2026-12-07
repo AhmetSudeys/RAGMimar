@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ApiError, dosyaIndir, hataMesaji, istek } from '../api/client'
 import { Diyalog } from '../components/Diyalog'
 import { BilesenPaneli } from '../components/editor/BilesenPaneli'
+import { DenemeDugmesi } from '../components/editor/DenemeDugmesi'
 import { BulguListesi, ParametrePaneli, SablonPaneli, SurumPaneli } from '../components/editor/Paneller'
 import { SemaAkisi } from '../components/editor/SemaAkisi'
 import { HataListesi } from '../components/HataListesi'
@@ -257,6 +258,7 @@ export function SemaEditoru() {
           <BulguListesi bulgular={sema.findings} />
         </div>
         <div className="editor-sag">
+          <DenemeDugmesi token={token} surum={sema.version} durum={sema.status} />
           {secili && (
             <BilesenPaneli
               key={`${secili}-${sema.version}`}
