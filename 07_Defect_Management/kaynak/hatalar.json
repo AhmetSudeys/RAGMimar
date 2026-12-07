@@ -1,0 +1,126 @@
+[
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-07 (RAG tanıtım ekranı, AC-13.1), FR-08 ve FR-09 (şema görüntüleme ve bileşen seçimi, AC-04.1). Testler: TC-ST-13 ve TC-ST-14 (Playwright arayüz akışları).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `39aaf9c`.\n\n### Ortam\nWindows 11, Docker Compose (db, api, web), Chrome, http://localhost:8080.\n\n### Yeniden üretim adımları\n1. Giriş ekranını açın.\n2. Akış diyagramında herhangi bir aşamaya (örneğin N3 Embedding Modeli) tıklayın.\n3. Bir proje oluşturup şema editörünü açın, herhangi bir düğüme tıklayın.\n\n### Beklenen sonuç\nGiriş ekranında aşamanın amacı, girdisi ve çıktısı panelde açılır (FR-07). Editörde düğümün bileşen paneli açılır ve bileşen seçilebilir (FR-09).\n\n### Gerçek sonuç\nHiçbir şey olmuyor. Giriş ekranında panel \"Bir aşamaya tıklayın...\" metninde kalıyor, editörde bileşen paneli açılmıyor; bu yüzden arayüzden bileşen seçilemiyor.\n\n### Severity\nCritical: şema editöründe bileşen seçilemediği için ana akış arayüzden kullanılamıyor.\n\n### Priority\nP1\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\nTarayıcı konsolunda, düğme merkezindeki eleman ve düğüm stili:\n- Giriş ekranı: `.react-flow__node` satır içi `pointer-events: none`; `document.elementFromPoint(düğme merkezi)` sonucu `react-flow__pane`.\n- Şema editörü: 7 düğümün hepsinde aynı durum.\nGerçek fare tıklamasından sonra panel metni değişmedi.\n\n### Kök neden\n`RagAkisi.tsx` ve `editor/SemaAkisi.tsx` React Flow'u `nodesDraggable={false}`, `elementsSelectable={false}` ile ve `onNodeClick` olmadan kuruyor. @xyflow/react bu durumda düğüm kapsayıcısına satır içi `pointerEvents: 'none'` yazıyor (`hasPointerEvents = isSelectable || isDraggable || onClick || ...`). Değer içerideki düğmeye miras kaldığı için tıklama düğmeye ulaşmıyor. CI'daki lint, tip kontrolü ve derleme tıklamayı denemediği için hata yakalanmadı.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme sonrası bu kayda eklenecek.\n",
+    "closedAt": "2026-12-06T20:50:44Z",
+    "comments": [
+      "**Durum: Resolved, ardından Retest.**\n\n- **Düzeltme:** commit 66541ae (main). `global.css` içinde `.react-flow__node button.asama { pointer-events: all; }`. İki diyagram da aynı `asama` sınıfını kullandığı için tek kural ikisini de düzeltiyor. Klavyeyle seçim etkilenmiyor.\n- **Düzeltilen sürüm:** v1.0 öncesi, main 66541ae. v1.0 etiketi bu düzeltmeyi içerecek.\n- **Yeniden test (Docker Compose, Chrome, gerçek fare tıklamasıyla):**\n  - Giriş ekranı: N3 Embedding Modeli'ne tıklandı, panelde \"Amacı, Girdisi, Çıktısı\" açıldı (FR-07). **Geçti.**\n  - Şema editörü: N3 düğümüne tıklandı, bileşen paneli açıldı; BGE-M3 seçilip \"Bu bileşeni seç\" denildi, şema sürüm 2 olarak kaydedildi ve düğümde bileşen adı göründü (AC-04.1). **Geçti.**\n- Bu akışları otomatik olarak P14'teki Playwright testleri (TC-ST-13, TC-ST-14) de deniyor; P14 birleşince her çalıştırmada kontrol edilecek.\n",
+      "Yeniden test geçti: Chrome'da gerçek tıklamayla giriş ekranı ve şema editörü denendi; ayrıca P14 Playwright testleri (TC-ST-13 tanıtım ekranı, TC-ST-14 editör rozetleri, TC-ST-16 kod üretimi) çalışan sisteme karşı geçti (21/21, kanıt 05_Dynamic_Testing/kanit/p14_sistem_testleri.txt). Durum: Closed."
+    ],
+    "createdAt": "2026-12-06T20:30:22Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P1",
+      "severity: critical"
+    ],
+    "number": 17,
+    "state": "CLOSED",
+    "title": "BUG-01: Akış diyagramlarında düğümlere tıklanamıyor (giriş ekranı ve şema editörü)",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/17"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-13, UC-05 adım 2 (\"Kullanıcı bir sürüm seçer; sistem sürümün düğüm seçimlerini gösterir\"), AC-09.1. Test: TC-ST-08 (sürüm geri yükleme akışı).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `66541ae`.\n\n### Ortam\nKod incelemesi ve Docker Compose (Chrome).\n\n### Yeniden üretim adımları\n1. En az 2 sürümü olan bir projenin şema editörünü açın.\n2. \"Sürüm Geçmişi\" panelinde eski bir sürümü seçmeye çalışın.\n\n### Beklenen sonuç\nSeçilen sürümün düğüm seçimleri ve parametreleri gösterilir, sonra \"Geri Yükle\" ile onaylanır (UC-05 adım 2-3).\n\n### Gerçek sonuç\nPanel yalnızca numara, tarih, kaynak ve \"Geri Yükle\" gösteriyor; sürümün içeriği görülemiyor. Backend'deki `GET /api/p/{belirteç}/schema/versions/{v}` uç noktası arayüzde hiç çağrılmıyor.\n\n### Severity\nMedium: geri yükleme çalışıyor ama kullanıcı neyi geri yüklediğini göremiyor.\n\n### Priority\nP2\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`src/frontend/src/components/editor/Paneller.tsx` `SurumPaneli`: sürüm içeriği için istek yok. Frontend'deki bütün `/api` çağrıları listelendiğinde sürüm yolları yalnızca `/schema/versions` ve `/restore`.\n\n### Kök neden\nUç nokta P13'te eklendi, arayüz P10'da yazıldığı için bağlanmadı.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme sonrası eklenecek.\n",
+    "closedAt": "2026-12-06T20:50:48Z",
+    "comments": [
+      "**Durum: Resolved, ardından Retest.**\n\n- **Düzeltme:** commit e6b5bc3 (main).\n- **Düzeltilen sürüm:** v1.0 öncesi; v1.0 etiketi bu düzeltmeyi içerecek.\n- **Yeniden test (Docker Compose, Chrome, gerçek tıklamayla):** 2 sürümlü projede Sürüm Geçmişi'nde sürüm numarasına tıklandı. Sürüm 2 için yedi düğümün bileşen adları ve parametreler göründü; sürüm 1 için yedi düğüm 'Seçilmedi' ve 'Geri Yükle' düğmesi göründü. **Geçti.**\n",
+      "Yeniden test geçti (yukarıdaki yorum). Durum: Closed."
+    ],
+    "createdAt": "2026-12-06T20:36:48Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P2",
+      "severity: medium"
+    ],
+    "number": 18,
+    "state": "CLOSED",
+    "title": "BUG-02: Sürüm Geçmişi'nde seçilen sürümün düğüm seçimleri görülemiyor (UC-05)",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/18"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-14, Y-08. Test: TC-ST-15 (kod üretimi ve önizleme).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `66541ae`.\n\n### Ortam\nKod incelemesi.\n\n### Yeniden üretim adımları\n1. GEÇERLİ bir projede şema editöründen \"Kod Üret\"e basın; kod önizleme sayfası açılır.\n2. Sayfayı tarayıcıda yenileyin (F5).\n\n### Beklenen sonuç\nYenileme yalnızca mevcut üretimi gösterir (`GET files`); kod yeniden üretilmez, son değişiklik zamanı değişmez (Y-08: önizleme süreyi uzatmaz).\n\n### Gerçek sonuç\n`{ uret: true }` yönlendirme durumu tarayıcı geçmişinde kaldığı için her yenilemede `POST /generate` yeniden gönderiliyor; üretim tekrarlanıyor ve son değişiklik zamanı güncelleniyor.\n\n### Severity\nLow\n\n### Priority\nP3\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`src/frontend/src/pages/KodOnizleme.tsx`: `uretIstendi` değeri `location.state` üzerinden okunuyor ve istekten sonra temizlenmiyor.\n\n### Kök neden\nYönlendirme durumu istek gönderildikten sonra silinmiyor.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme sonrası eklenecek.\n",
+    "closedAt": "2026-12-06T20:50:53Z",
+    "comments": [
+      "**Durum: Resolved, ardından Retest.**\n\n- **Düzeltme:** commit 1315943 (main).\n- **Düzeltilen sürüm:** v1.0 öncesi; v1.0 etiketi bu düzeltmeyi içerecek.\n- **Yeniden test (Docker Compose, Chrome, gerçek tıklamayla):** 'Kod Üret' ile önizleme açıldı (1 adet POST /generate), sayfa yenilendi; api logunda yeni POST yok, yalnızca GET files ve GET files/README.md var. **Geçti.**\n",
+      "Yeniden test geçti (yukarıdaki yorum). Durum: Closed."
+    ],
+    "createdAt": "2026-12-06T20:36:51Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P3",
+      "severity: low"
+    ],
+    "number": 19,
+    "state": "CLOSED",
+    "title": "BUG-03: Kod önizleme sayfası yenilenince kod yeniden üretiliyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/19"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-04, AC-02.2 (\"Proje bulunamadı\" sayfası), FR-12.\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `66541ae`.\n\n### Ortam\nKod incelemesi.\n\n### Yeniden üretim adımları\n1. Şema editörü açıkken proje başka bir sekmeden silinsin veya süresi dolsun.\n2. Kritik bulgusu olan düğümde \"Uyumlu alternatifler\"e basın.\n\n### Beklenen sonuç\n404 yanıtı \"Proje bulunamadı\" sayfasına götürür; editörün diğer bütün istekleri böyle davranıyor.\n\n### Gerçek sonuç\nBileşen panelinde düz bir hata metni gösteriliyor, kullanıcı editörde kalıyor.\n\n### Severity\nLow\n\n### Priority\nP4\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`src/frontend/src/components/editor/BilesenPaneli.tsx` `alternatifleriGetir`: 404 ayrıca ele alınmıyor.\n\n### Kök neden\nBileşen paneli, editörün 404 yakalayan sarmalayıcısı dışında kendi isteğini atıyor.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme sonrası eklenecek.\n",
+    "closedAt": "2026-12-06T20:50:57Z",
+    "comments": [
+      "**Durum: Resolved, ardından Retest.**\n\n- **Düzeltme:** commit da0ca4b (main).\n- **Düzeltilen sürüm:** v1.0 öncesi; v1.0 etiketi bu düzeltmeyi içerecek.\n- **Yeniden test (Docker Compose, Chrome, gerçek tıklamayla):** Kritik bulgulu N3 paneli açıkken proje silindi, 'Uyumlu alternatifler'e basıldı; 'Proje bulunamadı' sayfası açıldı. **Geçti.**\n",
+      "Yeniden test geçti (yukarıdaki yorum). Durum: Closed."
+    ],
+    "createdAt": "2026-12-06T20:36:54Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P4",
+      "severity: low"
+    ],
+    "number": 20,
+    "state": "CLOSED",
+    "title": "BUG-04: Uyumlu alternatifler isteğinde 404 'Proje bulunamadı' sayfasına götürmüyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/20"
+  },
+  {
+    "assignees": [],
+    "body": "### İlgili gereksinim ve test\nFR-14, AC-08.2 (üretilen proje Docker ile çalıştırılır). Test: TC-ST-20 (`tests/system/test_docker_build.py`).\n\n### Tespit edilen sürüm ve commit\nv1.0 öncesi, main `197671a`.\n\n### Ortam\nWindows 11, Docker Desktop (WSL2), python:3.11-slim tabanlı üretilen Dockerfile.\n\n### Yeniden üretim adımları\n1. \"Türkçe – Tamamen Yerel\" şablonuyla proje oluşturup kod üretin.\n2. Üretilen klasörde `docker build .` çalıştırın (veya `pytest -m slow tests/system/test_docker_build.py`).\n\n### Beklenen sonuç\nİmaj makul sürede ve boyutta oluşur; yerel modeller CPU'da çalışacağı için torch'un CPU sürümü kurulur.\n\n### Gerçek sonuç\n`sentence-transformers` torch'u varsayılan PyPI kaynağından çekiyor; torch ile birlikte nvidia_* CUDA paketleri (her biri yüzlerce MB, toplam birkaç GB) indiriliyor. Derleme 21 dakika sürdü ve `ERROR: Could not install packages due to an OSError: [Errno 5] Input/output error` ile bitti; Docker'ın diski dolduğu için Docker Desktop çöktü. Bulut ve Minimum şablonları (torch yok) aynı testte başarıyla derlendi.\n\n### Severity\nMedium: yerel model içeren şemaların Docker imajı gereksiz büyük, kısıtlı diskte derleme başarısız.\n\n### Priority\nP2\n\n### Sorumlu\nP19 (hata düzeltme) adımını yapan kişi\n\n### Kanıt\n`05_Dynamic_Testing/kanit/docker_build_yerel.txt` (çıkış kodu 1, satır 858 ve 860), `docker_build_bulut.txt` ve `docker_build_minimum.txt` (çıkış kodu 0). P06'daki `tools/paket_dogrula/dogrula.py` torch'u `--extra-index-url https://download.pytorch.org/whl/cpu` ile kuruyordu; üretilen kod bunu yapmıyor.\n\n### Kök neden\nÜretilen `requirements.txt` veya `Dockerfile`, sentence-transformers seçildiğinde torch için CPU paket kaynağını belirtmiyor.\n\n### Önerilen düzeltme\n`Dockerfile.j2` içinde `pip install` satırına `--extra-index-url https://download.pytorch.org/whl/cpu` eklenmesi (ya da yalnızca torch gerektiren paket seçildiğinde). README'deki venv kurulumu için aynı not. Ardından TC-ST-20 yeniden çalıştırılır.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nP19'da eklenecek.\n\n",
+    "closedAt": null,
+    "comments": [],
+    "createdAt": "2026-12-06T21:20:41Z",
+    "labels": [
+      "bug",
+      "durum: new",
+      "priority: P2",
+      "severity: medium"
+    ],
+    "number": 21,
+    "state": "OPEN",
+    "title": "BUG-05: Yerel model içeren şemanın Docker imajı CUDA'lı torch indiriyor, derleme diski doldurup başarısız oluyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/21"
+  },
+  {
+    "assignees": [
+      "HakaniOzdogan"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-14 (README tam olarak bir `mermaid` kod bloğu içerir, GELISTIRME.md 6.6), FR-15 (kod önizleme), NFR-07. Bulunduğu test: TC-SEC-05 (`tests/system/ui/test_ui.py::test_xss_calismaz`), yük XSS-09 (`02_Test_Planning/Test_Data/guvenlik_yukleri.json`).\n\n### Tespit edilen sürüm ve commit\nv1.0, `4cd4133`.\n\n### Ortam\nOracle Linux 9.8 ARM64 sunucu, Docker Compose, tünel adresi (06_Validation/UAT_Erisim.md); Chromium (Playwright 1.65.3).\n\n### Yeniden üretim adımları\n1. Proje adı olarak şu üç satırlık metni girin: ```` ```mermaid ````, `graph TD`, `A[\"<img src=x onerror=alert(1)>\"]` ve ```` ``` ```` (guvenlik_yukleri.json XSS-09).\n2. \"Türkçe – Tamamen Yerel\" şablonunu uygulayıp Kod Üret'e basın.\n3. Kod önizlemede README'yi açın veya `GET /api/p/{belirteç}/files/README.md` ile içeriğe bakın.\n\n### Beklenen sonuç\nProje adı README başlığında düz metin olarak görünür; README'de yalnızca mimari akışın tek mermaid bloğu vardır ve diyagram çizilir.\n\n### Gerçek sonuç\nAd, README başlığına (`# <ad>`) olduğu gibi yazılıyor. Addaki satır sonları başlığı bitirip ```` ```mermaid ```` ile yeni bir kod bloğu açıyor; README'de iki mermaid bloğu oluşuyor ve önizlemedeki mimari diyagram çizilmiyor (`.mermaid-diyagram svg` yok). Betik çalışmıyor, diyalog açılmıyor; yani XSS yok, sorun README yapısının bozulması.\n\n### Severity\nLow: yalnızca adında satır sonu ve Markdown çiti olan projede olur; güvenlik açığı değil, README ve önizleme bozuluyor.\n\n### Priority\nP3\n\n### Sorumlu\nHakan (kod üretici)\n\n### Kanıt\nTC-SEC-05 geliştirilirken yerel Playwright betiğiyle 9 yük tek tek denendi: 1-8 diyagram çizildi, 9'da çizilmedi. PR #23 açıklaması.\n\n### Kök neden\nKünye doğrulaması (`services/kunye.py`) adda satır sonuna izin veriyor ve `README.md.j2` adı Markdown'a kaçışsız yazıyor.\n\n### Önerilen düzeltme\nREADME başlığında addaki satır sonlarını boşluğa çevirmek ve Markdown özel karakterlerini kaçışlamak; ya da künye adında satır sonunu reddetmek (SRS'e uygun olan seçilmeli). Ardından TC-SEC-05 ve kod üretici birim testleri yeniden çalıştırılır.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nP19'da eklenecek.",
+    "closedAt": null,
+    "comments": [],
+    "createdAt": "2026-12-07T10:03:32Z",
+    "labels": [
+      "bug",
+      "durum: assigned",
+      "priority: P3",
+      "severity: low"
+    ],
+    "number": 24,
+    "state": "OPEN",
+    "title": "BUG-06: Proje adındaki satır sonu ve mermaid bloğu üretilen README'nin diyagramını bozuyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/24"
+  }
+]
