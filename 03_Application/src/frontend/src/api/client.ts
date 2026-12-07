@@ -89,6 +89,23 @@ export async function dosyaGonder<T>(yol: string, dosya: File): Promise<T> {
   return jsonOku<T>(yanit)
 }
 
+/**
+ * Deneme Alanı oturumu açar (FR-25, FR-26): dosyalar "dosyalar" alanında, anahtarlar JSON metni olarak "anahtarlar"
+ * alanında gider. Anahtarlar tarayıcıda hiçbir yere kaydedilmez; çağıran taraf form alanlarını hemen temizler.
+ */
+export async function denemeBaslat<T>(yol: string, dosyalar: File[], anahtarlar: Record<string, string>): Promise<T> {
+  const form = new FormData()
+  for (const dosya of dosyalar) form.append('dosyalar', dosya)
+  form.append('anahtarlar', JSON.stringify(anahtarlar))
+  const yanit = await gonder(yol, { method: 'POST', headers: { Accept: 'application/json' }, body: form })
+  return jsonOku<T>(yanit)
+}
+
+/** Sayfa kapanırken de gidebilsin diye keepalive ile DELETE gönderir; hata yok sayılır. */
+export function denemeKapat(yol: string): void {
+  void fetch(yol, { method: 'DELETE', keepalive: true }).catch(() => undefined)
+}
+
 /** Yanıtı dosya olarak indirir; dosya adı Content-Disposition başlığından alınır (FR-21). */
 export async function dosyaIndir(yol: string, yedekAd: string): Promise<void> {
   const yanit = await gonder(yol, { method: 'GET' })
