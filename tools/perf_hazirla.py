@@ -22,8 +22,10 @@ KUNYE = {"name": "Yük testi", "language": "tr", "formats": ["pdf", "docx"], "do
 
 def istek(taban: str, metot: str, yol: str, govde: dict | None = None):
     veri = None if govde is None else json.dumps(govde).encode()
-    req = urllib.request.Request(taban + yol, data=veri, method=metot, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as yanit:
+    req = urllib.request.Request(taban + yol,  # noqa: S310
+                                  data=veri, method=metot, headers={"Content-Type": "application/json"})
+    # Adres komut satırından verilen kendi sunucumuzdur (http veya https).
+    with urllib.request.urlopen(req, timeout=30) as yanit:  # noqa: S310
         return json.loads(yanit.read() or b"null")
 
 
@@ -37,7 +39,8 @@ def main() -> None:
     for i in range(PROJE_SAYISI):
         belirtec = istek(taban, "POST", "/api/projects", {**KUNYE, "name": f"Yük testi {i + 1:03d}"})["token"]
         sema = istek(taban, "POST", f"/api/p/{belirtec}/presets/{sablon}/apply")
-        assert sema["status"] == "GEÇERLİ", sema["status"]
+        if sema["status"] != "GEÇERLİ":
+            raise SystemExit(f"Şablon uygulanınca durum GEÇERLİ olmadı: {sema['status']}")
         projeler.append({"token": belirtec,
                          "nodes": {d: {"component_id": n["component_id"]} for d, n in sema["nodes"].items() if n}})
     cikti.write_text(json.dumps({"base_url": taban, "projeler": projeler}), encoding="utf-8")

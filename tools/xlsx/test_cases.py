@@ -27,6 +27,27 @@ UAT_ALANLAR = ("id", "baslik", "kabul_kriterleri", "gereksinimler", "given", "wh
                "beklenen_sonuc")
 
 
+def _denetle(tc, gorulen):
+    """Bir test case'in alanlarını, değer kümelerini ve ID biçimini denetler."""
+    tid = tc.get("id", "?")
+    eksik = [a for a in ALANLAR if a not in tc]
+    if eksik:
+        raise ValueError(f"{tid}: eksik alan {eksik}")
+    if tid in gorulen:
+        raise ValueError(f"{tid}: tekrarlanan test ID")
+    gorulen.add(tid)
+    if tc["seviye"] not in SEVIYELER:
+        raise ValueError(f"{tid}: bilinmeyen seviye {tc['seviye']!r}")
+    if tc["teknik"] not in TEKNIKLER:
+        raise ValueError(f"{tid}: bilinmeyen teknik {tc['teknik']!r}")
+    if tc["tur"] not in ("Pozitif", "Negatif"):
+        raise ValueError(f"{tid}: tur Pozitif veya Negatif olmalı")
+    if tc["oncelik"] not in ("Yüksek", "Orta", "Düşük"):
+        raise ValueError(f"{tid}: bilinmeyen öncelik {tc['oncelik']!r}")
+    if not re.fullmatch(ID_ONEKI[tc["seviye"]] + r"-\d{2}", tid):
+        raise ValueError(f"{tid}: ID seviyeye uymuyor, {ID_ONEKI[tc['seviye']]}-nn bekleniyordu")
+
+
 def oku(yol=KAYNAK):
     """YAML'ı okur ve alanları, değer kümelerini, ID biçimini denetler."""
     with open(yol, encoding="utf-8") as dosya:
@@ -34,23 +55,7 @@ def oku(yol=KAYNAK):
     testler, uat = veri["test_cases"], veri.get("uat_senaryolari", [])
     gorulen = set()
     for tc in testler:
-        tid = tc.get("id", "?")
-        eksik = [a for a in ALANLAR if a not in tc]
-        if eksik:
-            raise ValueError(f"{tid}: eksik alan {eksik}")
-        if tid in gorulen:
-            raise ValueError(f"{tid}: tekrarlanan test ID")
-        gorulen.add(tid)
-        if tc["seviye"] not in SEVIYELER:
-            raise ValueError(f"{tid}: bilinmeyen seviye {tc['seviye']!r}")
-        if tc["teknik"] not in TEKNIKLER:
-            raise ValueError(f"{tid}: bilinmeyen teknik {tc['teknik']!r}")
-        if tc["tur"] not in ("Pozitif", "Negatif"):
-            raise ValueError(f"{tid}: tur Pozitif veya Negatif olmalı")
-        if tc["oncelik"] not in ("Yüksek", "Orta", "Düşük"):
-            raise ValueError(f"{tid}: bilinmeyen öncelik {tc['oncelik']!r}")
-        if not re.fullmatch(ID_ONEKI[tc["seviye"]] + r"-\d{2}", tid):
-            raise ValueError(f"{tid}: ID seviyeye uymuyor, {ID_ONEKI[tc['seviye']]}-nn bekleniyordu")
+        _denetle(tc, gorulen)
     for senaryo in uat:
         eksik = [a for a in UAT_ALANLAR if a not in senaryo]
         if eksik:

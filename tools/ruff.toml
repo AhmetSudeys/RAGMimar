@@ -1,0 +1,17 @@
+# tools/ altındaki yardımcı betikler için Ruff ayarı; kurallar backend ile aynıdır (03_Application/src/backend/pyproject.toml).
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "C90"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.isort]
+# xlsx betikleri birbirini aynı klasörden içe aktarır.
+known-first-party = ["ortak", "rtm", "test_cases", "kalite_kontrol"]
+
+[lint.per-file-ignores]
+# Betikler yalnızca sabit komutları (git, gh, docker, radon) yerel olarak çalıştırır; girdi dışarıdan gelmez.
+"**/*.py" = ["S603", "S607"]

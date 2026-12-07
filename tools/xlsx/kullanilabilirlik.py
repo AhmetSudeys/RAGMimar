@@ -35,7 +35,8 @@ def ozet(katilimcilar: list[dict]) -> tuple[list[list], list[str]]:
     satirlar.append(["Toplam", toplam, tamam, f"%{100 * oran:.0f}" if oran is not None else "N/A", "", ""])
     medyanlar_uygun = all(s[5] == "Uygun" for s in satirlar[:3])
     if len(katilimcilar) < EN_AZ_KATILIMCI:
-        sonuc.append(f"Katılımcı sayısı {len(katilimcilar)}, en az {EN_AZ_KATILIMCI} gerekiyor: ölçüt değerlendirilemez.")
+        sonuc.append(f"Katılımcı sayısı {len(katilimcilar)}, en az {EN_AZ_KATILIMCI} gerekiyor: "
+                     "ölçüt değerlendirilemez.")
     elif oran is not None:
         gecti = oran >= ORAN_ESIK and medyanlar_uygun
         sonuc.append(f"Tamamlama oranı %{100 * oran:.0f} (eşik %{ORAN_ESIK * 100:.0f}), medyan süreler "

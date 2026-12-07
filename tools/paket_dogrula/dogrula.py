@@ -53,7 +53,7 @@ def main():
 
     satirlar = [
         "RAGMimar paket doğrulama sonucu",
-        "Tarih: " + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "Tarih: " + datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "Platform: " + platform.platform(),
         "Python: " + sys.version.split()[0],
         "Kurulum komutu: pip install --extra-index-url " + TORCH_CPU + " <aşağıdaki paketler>",
