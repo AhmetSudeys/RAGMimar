@@ -2519,6 +2519,40 @@ test_cases:
     oncelik: Orta
     otomasyon: "CI: .github/workflows/backend.yml lint ve test işleri; değerlendirme elle"
 
+  - id: TC-ST-23
+    gereksinimler: [FR-24, FR-25, FR-26, FR-27, FR-28, BR-15, NFR-13]
+    kabul_kriterleri: []
+    amac: Deneme Alanı'nın arayüzden uçtan uca kullanılması.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Pozitif
+    on_kosul: Sistem DENEME_SAGLAYICI=sahte ile Docker Compose üzerinde çalışıyor; şema GEÇERLİ ve BR-14'e uygun (Minimum şablonu, N1 TextLoader).
+    test_verisi: notlar.txt (yaklaşık 700 bayt), deneme anahtarı sk-sahte-arayuz-testi, soru "Kedi mama saatleri ne zaman?"
+    adimlar:
+      - Şema editöründe Deneme Alanı düğmesine bas.
+      - Dosyayı yükle, OPENAI_API_KEY alanını doldur, Sistemi Kur'a bas.
+      - Sohbet açılınca soruyu sor, Kaynaklar'ı aç, Kapat'a bas.
+    beklenen_sonuc: Düğme etkin ve FAISS bilgisi görünür; anahtar alanı gizli metin; kurulum bitince sohbet açılır; tarayıcı depolamasında hiçbir değer yok; cevap ve notlar.txt kaynağı görünür; Kapat editöre döner.
+    oncelik: Yüksek
+    otomasyon: tests/system/ui/test_deneme_ui.py::test_deneme_alani_uctan_uca
+    not: CR-01 ile eklendi (v1.1).
+
+  - id: TC-ST-24
+    gereksinimler: [FR-24, BR-14]
+    kabul_kriterleri: []
+    amac: Deneme için uygun olmayan şemada Deneme Alanı düğmesinin devre dışı olması ve nedenin gösterilmesi.
+    seviye: Sistem
+    teknik: Gereksinim tabanlı
+    tur: Negatif
+    on_kosul: Sistem Docker Compose üzerinde çalışıyor; şema GEÇERLİ ama yerel modeller içeriyor (Türkçe – Tamamen Yerel seçimleri).
+    test_verisi: Hukuk Asistanı künyesi, yerel şema
+    adimlar:
+      - Şema editörünü aç, Deneme Alanı düğmesine ve altındaki metne bak.
+    beklenen_sonuc: Düğme devre dışı; "Bu şema yerel model içerdiği için deneme alanında çalıştırılamaz." nedeni görünür.
+    oncelik: Orta
+    otomasyon: tests/system/ui/test_deneme_ui.py::test_uygun_olmayan_semada_dugme_devre_disi
+    not: CR-01 ile eklendi (v1.1).
+
   # ===================================================================
   # PERFORMANS TESTLERİ (Locust, sunucu ortamı)
   # ===================================================================
