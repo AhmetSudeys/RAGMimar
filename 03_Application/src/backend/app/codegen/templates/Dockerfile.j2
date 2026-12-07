@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir {{ pip_secenegi }}-r requirements.txt
 # Yalnızca uygulama dosyaları kopyalanır; .env imaja girmez, docker run --env-file .env ile verilir.
 COPY config.yaml .
 COPY rag ./rag
