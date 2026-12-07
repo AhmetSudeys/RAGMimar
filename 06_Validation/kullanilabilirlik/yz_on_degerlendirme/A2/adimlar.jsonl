@@ -1,0 +1,28 @@
+{"zaman": "2026-12-07T19:59:48", "ts": 1796662788.7, "gorev": "G1", "eylem": "Ana sayfa açıldı", "gordum": "Başlık, Yeni Proje, JSON İçe Aktar, Proje Bağlantısıyla Devam Et düğmeleri ve 7 aşamalı RAG şeması"}
+{"zaman": "2026-12-07T20:00:24", "ts": 1796662824.4, "gorev": "G1", "eylem": "Yeni Proje düğmesine basıldı", "gordum": "Proje künyesi formu"}
+{"zaman": "2026-12-07T20:00:32", "ts": 1796662832.4, "gorev": "G1", "eylem": "Proje adı ve açıklama yazıldı", "gordum": "Sayaç en az 50 karakter istiyor"}
+{"zaman": "2026-12-07T20:00:38", "ts": 1796662838.1, "gorev": "G1", "eylem": "Formatlar pdf ve docx, 5000 belge, 20 sayfa, gizlilik yüksek seçildi", "gordum": "Form dolu görünüyor, dil varsayılan Türkçe"}
+{"zaman": "2026-12-07T20:00:45", "ts": 1796662845.1, "gorev": "G1", "eylem": "Projeyi Oluştur düğmesine basıldı", "gordum": "Proje bağlantısı penceresi açıldı (ekran görüntüsünde)"}
+{"zaman": "2026-12-07T20:00:53", "ts": 1796662853.3, "gorev": "G1", "eylem": "Pencerede Kopyala düğmesine basıldı (uyarı bağlantının tek yol olduğunu söylediği için hemen kopyaladım)", "gordum": "Panoda: http://localhost:8080/p/GoktwWVF6Hd44duZZmYC4o5vBdO7rGQIwkQ8"}
+{"zaman": "2026-12-07T20:00:59", "ts": 1796662859.7, "gorev": "G1", "eylem": "Şema editörüne geç düğmesine basıldı", "gordum": "Şema editörü açıldı"}
+{"zaman": "2026-12-07T20:01:05", "ts": 1796662865.5, "gorev": "G1", "eylem": "Sayfa aşağı kaydırıldı", "gordum": "Hazır şablonlar kutusu sağ altta görünüyor"}
+{"zaman": "2026-12-07T20:01:11", "ts": 1796662871.7, "gorev": "G1", "eylem": "Türkçe – Tamamen Yerel şablonunda Uygula", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:01:18", "ts": 1796662878.0, "gorev": "G1", "eylem": "Sayfanın başına çıkıldı", "gordum": "Durum ve şablon sonrası düğümler"}
+{"zaman": "2026-12-07T20:01:26", "ts": 1796662886.4, "gorev": "G1", "eylem": "Editörde bağlantıyı tekrar kopyalamak için düğme arandı", "gordum": "Editörde Kopyala veya bağlantı düğmesi yok; pano zaten proje bağlantısını içeriyor ve adres çubuğundaki adresle aynı"}
+{"zaman": "2026-12-07T20:01:26", "ts": 1796662886.4, "gorev": "G1", "eylem": "Görev bitti", "gordum": "Durum GEÇERLİ, şablon uygulandı, pano bağlantıyı içeriyor"}
+{"zaman": "2026-12-07T20:01:33", "ts": 1796662893.7, "gorev": "G2", "eylem": "N3 Embedding Modeli düğümüne tıklandı", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:01:41", "ts": 1796662901.1, "gorev": "G2", "eylem": "Listeden Cohere embed-english-v3.0 seçildi", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:01:48", "ts": 1796662908.3, "gorev": "G2", "eylem": "Seçimin düğüme yansımadığını görüp panel aşağı kaydırıldı", "gordum": "Panelin alt kısmı ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:01:56", "ts": 1796662916.8, "gorev": "G2", "eylem": "Bu bileşeni seç düğmesine basıldı", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:02:03", "ts": 1796662923.6, "gorev": "G2", "eylem": "Bulgulara bakıldı", "gordum": "N3 için iki Kritik: BR-01 dil desteklenmiyor (en, gerekli tr), BR-03 gizlilik yüksek ama dağıtım api. Panelde Uyumlu alternatifler düğmesi çıktı"}
+{"zaman": "2026-12-07T20:02:04", "ts": 1796662924.9, "gorev": "G2", "eylem": "Uyumlu alternatifler düğmesine basıldı", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:02:26", "ts": 1796662946.0, "gorev": "G2", "eylem": "Uyumlu alternatifler sonrası görünürde değişiklik olmadığı için sayfanın başına çıkıldı", "gordum": "Ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:02:36", "ts": 1796662956.9, "gorev": "G2", "eylem": "Sayfa başında durum görüldü", "gordum": "Durum GEÇERSİZ, Kod Üret pasif, üstte düzeltilmesi gerekenler kutusu. Panelde Uyumlu alternatifler altında BGE-M3 ve multilingual-e5-large bağlantıları listelenmiş (tıkladıktan 1,2 sn sonraki görüntüde yoktu)"}
+{"zaman": "2026-12-07T20:02:38", "ts": 1796662958.5, "gorev": "G2", "eylem": "Alternatiflerden BGE-M3 (HuggingFace) bağlantısına tıklandı", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:02:47", "ts": 1796662967.7, "gorev": "G2", "eylem": "Sonuç kontrol edildi", "gordum": "N3 BGE-M3, rozet Uygun, Kritik bulgu yok, durum GEÇERLİ, Kod Üret etkin. Alternatif bağlantısı tek tıkla uygulandı, listedeki bileşen ise ayrıca Bu bileşeni seç istiyordu"}
+{"zaman": "2026-12-07T20:02:49", "ts": 1796662969.2, "gorev": "G3", "eylem": "Kod Üret düğmesine basıldı", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:02:53", "ts": 1796662973.9, "gorev": "G3", "eylem": "Kod önizleme sayfası açıldı", "gordum": "İşlem sürüyor... yazısı, sağda yine bir Kod Üret düğmesi var"}
+{"zaman": "2026-12-07T20:02:59", "ts": 1796662980.0, "gorev": "G3", "eylem": "3 sn beklendi", "gordum": "Sonuç ekran görüntüsünde"}
+{"zaman": "2026-12-07T20:03:05", "ts": 1796662985.5, "gorev": "G3", "eylem": "Kod üretildi", "gordum": "Kod önizleme (şema sürümü 4), 8 dosya listesi, README önizlemesi ve mimari diyagram; Kod Üret düğmesi ZIP İndir'e dönüştü"}
+{"zaman": "2026-12-07T20:03:12", "ts": 1796662992.9, "gorev": "G3", "eylem": "ZIP İndir düğmesine basıldı", "gordum": "İndirme başladı, dosya: hukuk-asistani_v4.zip"}
+{"zaman": "2026-12-07T20:03:17", "ts": 1796662997.7, "gorev": "G3", "eylem": "Görev bitti", "gordum": "ZIP A2 klasörüne kaydedildi; sayfada indirmeyle ilgili ayrı bir onay mesajı görünmedi (indirme tarayıcıya bırakılıyor)"}

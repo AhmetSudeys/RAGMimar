@@ -1,0 +1,25 @@
+katilimci: A3
+tur: yapay_zeka_ajan
+profil: "Deneyimli makine öğrenmesi mühendisi; LangChain ile RAG sistemleri kurmuş, embedding, vektör deposu, chunk_size, top_k ve reranker kavramlarını iyi biliyor, araçlara eleştirel bakıyor."
+tarih: "2026-12-07"
+uygulama: "yerel, main eccc4ee"
+not: "Süreler Playwright ile adım adım sürülen tarayıcı oturumunun gerçek duvar saati süreleridir; betik yazma ve ekran görüntüsünü okuma beklemesi dahildir, insan süresiyle karşılaştırılamaz."
+gorevler:
+  - gorev: G1
+    sure_sn: 235
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Proje oluşturuldu, Türkçe Tamamen Yerel şablonu uygulandı (GEÇERLİ), bağlantı oluşturma penceresindeki Kopyala ile panoya alındı ve pano kontrol edildi. Bağlantıyı şablondan önce kopyaladım; editörde bağlantıyı yeniden kopyalayacak bir düğme yok, görev sırasıyla gitseydim adres çubuğuna mecbur kalacaktım. Şablon açıklamaları somut bileşen adlarını vermiyor; hazır şablonlar sayfanın altında, kaydırmak gerekiyor."
+  - gorev: G2
+    sure_sn: 74
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Cohere seçilince N3 için BR-01 (dil) ve BR-03 (api, yüksek gizlilik) Kritik bulguları çıktı, durum GEÇERSİZ oldu. Uyumlu alternatifler düğmesiyle BGE-M3 seçildi, durum GEÇERLİ. Ana listede bileşene tıklamak yalnızca önizleme yapıyor, ayrıca 'Bu bileşeni seç' gerekiyor; alternatif listesinde ise tıklamak doğrudan kaydediyor. Kayıt ve alternatif yükleme 3-5 sn sürüyor, panelin yanında yükleniyor göstergesi yok."
+  - gorev: G3
+    sure_sn: 44
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Kod Üret doğrudan önizleme sayfasına götürdü, ZIP İndir ile hukuk-asistani_v4.zip indi (8 dosya). README'deki mimari diyagramı indeksleme ve sorgu yollarını tek zincirde gösteriyor; README tablosunda N1 sınıfı DirectoryLoader yazıyor ama components.py DirectoryLoader kullanmıyor; chunk_size cl100k_base ile sayılıyor, embedding modeli farklı tokenizer kullanıyor."

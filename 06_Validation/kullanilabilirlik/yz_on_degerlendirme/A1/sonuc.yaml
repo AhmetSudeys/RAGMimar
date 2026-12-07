@@ -1,0 +1,25 @@
+katilimci: A1
+tur: yapay_zeka_ajan
+profil: "Hukuk bürosunda çalışan avukat; bilgisayarı ofis programları düzeyinde kullanıyor; yapay zeka, RAG, embedding, vektör deposu terimlerini bilmiyor."
+tarih: "2026-12-07"
+uygulama: "yerel, main eccc4ee"
+not: "Süreler yapay zeka ajanının duvar saati süreleridir; ekran görüntüsü alma ve inceleme gecikmesini içerir, insan süresiyle doğrudan karşılaştırılamaz."
+gorevler:
+  - gorev: G1
+    sure_sn: 119.3
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Form anlaşılırdı. Bağlantı penceresindeki uyarı sayesinde bağlantıyı hemen kopyaladım. Hazır şablonlar ilk ekranda görünmüyor, kaydırınca buldum. Şablon uygulanınca düğmenin yanında onay mesajı yok. Editörde bağlantıyı yeniden kopyalama düğmesi yok."
+  - gorev: G2
+    sure_sn: 91.8
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Listede bileşene tıklamak seçmiyor; 'Bu bileşeni seç' düğmesi kaydırınca görünüyor. Hata mesajındaki dil sorununu anladım, BR-01, BR-03 ve 'dağıtım türü api' ifadelerini anlamadım. 'Uyumlu alternatifler' listesi gecikmeli çıktı ve önerilerin farkı açıklanmıyor. Öneriye tıklamak ise doğrudan seçti, bu tutarsız."
+  - gorev: G3
+    sure_sn: 13.6
+    tamamladi: true
+    hata: 0
+    tekrar: 0
+    yorum: "Kod Üret ve ZIP İndir düğmeleri açık ve kolay. Önizlemedeki dosya ve sınıf adları bana bir şey ifade etmiyor. İndirmeden sonra sayfada onay mesajı yok."
