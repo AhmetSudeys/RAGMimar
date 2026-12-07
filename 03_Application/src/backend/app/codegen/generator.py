@@ -34,6 +34,8 @@ _ortam = Environment(loader=FileSystemLoader(str(KLASOR / "templates")), undefin
 _ortam.filters["py"] = lambda deger: json.dumps(deger, ensure_ascii=False)
 # Mermaid etiketinde çift tırnak sorun çıkarır.
 _ortam.filters["etiket"] = lambda deger: str(deger).replace('"', "'")
+# BUG-06: Markdown başlığı tek satırdır; addaki satır sonu başlığı bitirip yeni bir blok açmasın.
+_ortam.filters["baslik"] = lambda deger: " ".join(str(deger).split())
 
 
 def _dugum(kayit: Mapping[str, Any] | None) -> dict[str, Any] | None:

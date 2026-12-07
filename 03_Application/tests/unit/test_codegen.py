@@ -81,6 +81,18 @@ def test_mermaid_tek_blok_n6_bos(n6_dolu):
         assert "N6" not in bloklar[0]
 
 
+@pytest.mark.tc("TC-UT-68")
+def test_proje_adindaki_satir_sonu_readme_yapisini_bozmaz():
+    # BUG-06: guvenlik_yukleri.json XSS-09; addaki satır sonu ikinci bir mermaid bloğu açmamalı.
+    ad = '```mermaid' + chr(10) + 'graph TD' + chr(10) + 'A["<img src=x onerror=alert(1)>"]' + chr(10) + '```'
+    bilesenler, params = sema(YEREL)
+    readme = generate(ad, 1, bilesenler, params)["README.md"]
+    satirlar = readme.splitlines()
+    assert satirlar[0] == '# ```mermaid graph TD A["<img src=x onerror=alert(1)>"] ```'
+    assert [s for s in satirlar if s.startswith("```mermaid")] == ["```mermaid"]
+    assert len(mermaid_bloklari(readme)) == 1
+
+
 @pytest.mark.tc("TC-UT-69")
 def test_config_yaml_sema_ile_ayni():
     bilesenler, _ = sema(YEREL, N6=None)
