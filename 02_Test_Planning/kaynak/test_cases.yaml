@@ -1688,7 +1688,7 @@ test_cases:
       - GET /api/p/{belirteç}/nodes/N3/alternatives gönder.
       - Listeden ilk bileşeni PUT schema ile seç.
       - Kritiği olmayan bir düğüm için alternatifler iste.
-    beklenen_sonuc: Liste en fazla 5 aktif N3 bileşeni, alfabetik, hepsi tr destekli. Seçimden sonra N3 Kritik yok. Kritiği olmayan düğüm için boş liste veya 4xx; SRS bu durumu tanımlamıyor, davranış P07'de belirlenip burada güncellenir.
+    beklenen_sonuc: Liste en fazla 5 aktif N3 bileşeni, alfabetik, hepsi tr destekli. Seçimden sonra N3 Kritik yok. Kritiği olmayan düğüm için 200, has_critical false ve boş liste (Y-25); bilinmeyen düğüm 404.
     oncelik: Orta
     otomasyon: tests/integration/test_schema.py::test_uyumlu_alternatifler
 
@@ -1733,12 +1733,12 @@ test_cases:
     seviye: Entegrasyon
     teknik: Gereksinim tabanlı
     tur: Negatif
-    on_kosul: Minimum – Hızlı Başlangıç şablonundaki bir bileşen yönetici tarafından pasif yapılmış.
-    test_verisi: Minimum – Hızlı Başlangıç
+    on_kosul: Minimum – Hızlı Başlangıç şablonundaki N1 bileşeni yönetici tarafından pasif yapılmış.
+    test_verisi: Minimum – Hızlı Başlangıç şablonu; N1 Metin ve Markdown Yükleyici (TextLoader) pasif
     adimlar:
       - GET /api/presets gönder.
       - Şablonu bir projeye uygulamayı dene.
-    beklenen_sonuc: Şablon kullanılamaz olarak işaretli. Uygulama isteği 4xx ile reddedilir, şema ve sürüm sayısı değişmez.
+    beklenen_sonuc: Şablon 'Kullanılamaz' ve unavailable_nodes [N1]; Türkçe – Tamamen Yerel kullanılabilir. Uygulama isteği 422 ile reddedilir, ayrıntıda N1; şema ve sürüm sayısı değişmez. Olmayan şablon 404.
     oncelik: Orta
     otomasyon: tests/integration/test_presets.py::test_pasif_bilesenli_sablon
 
