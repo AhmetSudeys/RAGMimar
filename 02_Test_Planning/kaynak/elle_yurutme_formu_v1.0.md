@@ -10,7 +10,9 @@ v1.0 yürütmesinde Not Run kalan testler ve nasıl tamamlanacakları. Sonuç `e
 
 ## Yönetici hesabı gerektiren sistem testleri: TC-ST-10, TC-ST-11, TC-ST-19
 
-Bu testler otomatiktir ama yönetici bilgisi tanımlı olmadığı için atlandı. Sunucuda iki yönetici hesabı gerekir: asıl hesap ve yalnızca kilitleme testi için ikinci bir hesap. TC-ST-11 ikinci hesabı 15 dakika kilitler. TC-ST-19 katalogda pasif bir test bileşeni bırakır.
+Durum: 7 Aralık 2026, 13:41, sunucuda yönetici hesaplarıyla çalıştırıldı; 21 sistem testinin 21'i geçti, üçü de Pass. Aşağıdaki adımlar tekrar çalıştırmak içindir.
+
+Bu testler otomatiktir; ilk v1.0 yürütmesinde yönetici bilgisi tanımlı olmadığı için atlanmıştı. Sunucuda iki yönetici hesabı gerekir: asıl hesap ve yalnızca kilitleme testi için ikinci bir hesap. TC-ST-11 ikinci hesabı 15 dakika kilitler. TC-ST-19 katalogda pasif bir test bileşeni bırakır.
 
 1. Kilit testi hesabını sunucuda açın (parolayı siz girersiniz):
    `ssh -t opc@92.5.31.135 "cd ~/ragmimar/03_Application && sudo docker compose -p ragmimar -f docker-compose.yml -f docker-compose.sunucu.yml exec api python -m app.cli create-admin --email kilit@ragmimar.test"`
