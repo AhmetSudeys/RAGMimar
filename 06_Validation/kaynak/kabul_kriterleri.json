@@ -1,0 +1,221 @@
+{
+  "kaynak": "01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/User_Stories.pdf, kabul kriteri tabloları (pdfplumber ile birebir çıkarıldı)",
+  "kabul_kriterleri": {
+    "AC-01.1": {
+      "tur": "Başarılı",
+      "given": "giriş ekranındayım",
+      "when": "künyeyi geçerli değerlerle doldurup projeyi oluşturduğumda",
+      "then": "proje TASLAK durumunda oluşturulur; proje bağlantısı, 'Kopyala' düğmesi ve 'Son değişiklikten 30 gün sonra silinir' bilgisi gösterilir"
+    },
+    "AC-01.2": {
+      "tur": "Başarısız",
+      "given": "proje oluşturma formundayım",
+      "when": "49 karakterlik bir açıklama girdiğimde",
+      "then": "proje oluşturulmaz ve açıklamanın en az 50 karakter olması gerektiği belirtilir"
+    },
+    "AC-01.3": {
+      "tur": "Başarısız",
+      "given": "proje oluşturma formundayım",
+      "when": "tahmini doküman sayısına 0 girdiğimde",
+      "then": "proje oluşturulmaz ve 1– 1.000.000 aralığı belirtilir"
+    },
+    "AC-02.1": {
+      "tur": "Başarılı",
+      "given": "son değişikliğini 10 gün önce yaptığım bir projenin bağlantısı elimde",
+      "when": "bağlantıyı açtığımda",
+      "then": "şema son sürümüyle açılır ve kalan saklama süresi '20 gün' olarak gösterilir"
+    },
+    "AC-02.2": {
+      "tur": "Başarısız",
+      "given": "proje bağlantısındaki belirtecin bir karakteri değiştirilmiş",
+      "when": "bağlantıyı açtığımda",
+      "then": "'Proje bulunamadı' sayfası gösterilir ve hiçbir projenin verisi görüntülenmez"
+    },
+    "AC-02.3": {
+      "tur": "Başarısız",
+      "given": "projede 30 gündür hiçbir değişiklik yapılmadı",
+      "when": "bağlantıyı açtığımda",
+      "then": "'Proje bulunamadı' sayfası gösterilir"
+    },
+    "AC-02.4": {
+      "tur": "Başarılı",
+      "given": "kendi projemin şema ekranındayım",
+      "when": "'Projeyi Sil'e basıp onayladığımda",
+      "then": "proje silinir ve aynı bağlantı artık 'Proje bulunamadı' gösterir"
+    },
+    "AC-03.1": {
+      "tur": "Başarılı",
+      "given": "içerik dili 'tr', gizliliği 'yüksek' olan boş şemalı bir projem var",
+      "when": "'Türkçe – Tamamen Yerel' şablonunu uyguladığımda",
+      "then": "7 düğüm ve parametreler dolar, yeni sürüm oluşur ve proje GEÇERLİ olur"
+    },
+    "AC-03.2": {
+      "tur": "Başarılı",
+      "given": "şemamda seçili bileşenler var",
+      "when": "bir şablon seçip onay penceresinde 'Vazgeç'e bastığımda",
+      "then": "şemam ve sürüm numarası değişmez"
+    },
+    "AC-03.3": {
+      "tur": "Başarısız",
+      "given": "gizliliği 'yüksek' ve içerik dili 'tr' olan bir projem var",
+      "when": "'İngilizce – Bulut API' şablonunu uyguladığımda",
+      "then": "şablon uygulanır ancak BR-01 ve BR-03 Kritik bulguları listelenir ve proje GEÇERSİZ olur"
+    },
+    "AC-04.1": {
+      "tur": "Başarılı",
+      "given": "TASLAK durumundaki projemin şema ekranındayım",
+      "when": "Embedding düğümüne tıklayıp listeden bir model seçtiğimde",
+      "then": "yalnızca embedding bileşenleri listelenir, seçilen modelin adı düğümde görünür ve şema yeni sürüm olarak kaydedilir"
+    },
+    "AC-04.2": {
+      "tur": "Başarısız",
+      "given": "Parçalayıcı düğümünün parametre panelindeyim",
+      "when": "chunk_size değerini 2049 yaptığımda",
+      "then": "değer kaydedilmez ve 100–2048 aralığını belirten hata gösterilir"
+    },
+    "AC-05.1": {
+      "tur": "Başarısız",
+      "given": "projemin içerik dili 'tr'",
+      "when": "yalnızca 'en' destekleyen bir embedding modeli seçtiğimde",
+      "then": "Embedding düğümü kırmızı rozetle işaretlenir, BR-01 Kritik bulgusu listelenir ve proje GEÇERSİZ olur"
+    },
+    "AC-05.2": {
+      "tur": "Başarılı",
+      "given": "Embedding düğümünde BR-01 Kritik bulgusu var",
+      "when": "uyumlu alternatifler listesinden 'tr' destekleyen bir model seçtiğimde",
+      "then": "bulgu kaybolur, rozet yeşile döner ve başka Kritik bulgu yoksa proje GEÇERLİ olur"
+    },
+    "AC-05.3": {
+      "tur": "Başarılı",
+      "given": "seçili vektör deposunun kapasitesi 1.000.000, tahmini vektör sayısı 900.000",
+      "when": "şema doğrulandığında",
+      "then": "BR-02 Uyarı bulgusu gösterilir ancak kod üretimi engellenmez"
+    },
+    "AC-06.1": {
+      "tur": "Başarılı",
+      "given": "tahmini vektör sayısı 200.000 ve seçili embedding modelinin boyutu 1024",
+      "when": "şema ekranına baktığımda",
+      "then": "'Tahmini indeks boyutu: 0,76 GB' ve hesaplamada kullanılan değerler gösterilir"
+    },
+    "AC-06.2": {
+      "tur": "Başarılı",
+      "given": "aynı projede tahmin 0,76 GB gösteriliyor",
+      "when": "embedding modelini boyutu 3072 olan bir modelle değiştirdiğimde",
+      "then": "tahmin '2,29 GB' olarak güncellenir"
+    },
+    "AC-06.3": {
+      "tur": "Başarısız",
+      "given": "seçili vektör deposu 'yerel' ve tahmini indeks boyutu 16 GB'ı aşıyor",
+      "when": "şema doğrulandığında",
+      "then": "Vektör Deposu düğümünde BR-12 Uyarı bulgusu gösterilir ancak kod üretimi engellenmez"
+    },
+    "AC-07.1": {
+      "tur": "Başarılı",
+      "given": "projem GEÇERLİ durumda",
+      "when": "'Kod Üret' düğmesine bastığımda",
+      "then": "8 dosyalık proje üretilir, dosya ağacı görünür, README önizlemesinde mimarimin diyagramı çizilir ve proje KOD_ÜRETİLDİ olur"
+    },
+    "AC-07.2": {
+      "tur": "Başarısız",
+      "given": "projemde 1 Kritik bulgu var",
+      "when": "kod üretmek istediğimde",
+      "then": "'Kod Üret' düğmesi devre dışıdır ve üretimi engelleyen bulgu listelenir"
+    },
+    "AC-07.3": {
+      "tur": "Başarılı",
+      "given": "kod üretildikten sonra top_k değerini değiştirdim",
+      "when": "önizleme ekranını açtığımda",
+      "then": "'Kod güncel değil, yeniden üretin' uyarısını görürüm"
+    },
+    "AC-08.1": {
+      "tur": "Başarılı",
+      "given": "'Hukuk Asistanı' projesi için şema sürüm 4'ten kod üretildi",
+      "when": "'ZIP İndir' düğmesine bastığımda",
+      "then": "'hukuk-asistani_v4.zip' dosyası iner ve içinde Dockerfile dahil 8 dosya bulunur"
+    },
+    "AC-08.2": {
+      "tur": "Başarılı",
+      "given": "indirdiğim ZIP'i Docker kurulu bir makinede açtım",
+      "when": "README'deki 'docker build' komutunu çalıştırdığımda",
+      "then": "imaj hatasız oluşturulur"
+    },
+    "AC-09.1": {
+      "tur": "Başarılı",
+      "given": "şemamın 5 sürümü var",
+      "when": "sürüm 3'ü geri yüklediğimde",
+      "then": "sürüm 3'ün içeriğiyle sürüm 6 oluşturulur ve 1–5 arası sürümler geçmişte kalır"
+    },
+    "AC-10.1": {
+      "tur": "Başarılı",
+      "given": "'Mevzuat Asistanı' projemin şeması sürüm 3'te",
+      "when": "'JSON Dışa Aktar'a bastığımda",
+      "then": "'mevzuat-asistani_v3.json' dosyası iner ve künye ile şemayı içerir"
+    },
+    "AC-10.2": {
+      "tur": "Başarılı",
+      "given": "elimde dışa aktarılmış geçerli bir JSON dosyası var",
+      "when": "giriş ekranında 'JSON İçe Aktar' ile dosyayı yüklediğimde",
+      "then": "yeni bir proje bağlantısıyla yeni proje oluşturulur ve şeması dosyadakiyle aynıdır"
+    },
+    "AC-10.3": {
+      "tur": "Başarısız",
+      "given": "JSON yapısı bozuk bir dosyam var",
+      "when": "dosyayı içe aktardığımda",
+      "then": "proje oluşturulmaz ve 'Dosya geçerli bir RAGMimar şeması değil' mesajı hatanın yeriyle gösterilir"
+    },
+    "AC-10.4": {
+      "tur": "Başarısız",
+      "given": "dosyadaki Embedding bileşeni katalogda yok",
+      "when": "dosyayı içe aktardığımda",
+      "then": "proje oluşturulmaz ve hangi düğümdeki hangi bileşen kimliğinin bulunamadığı gösterilir"
+    },
+    "AC-11.1": {
+      "tur": "Başarılı",
+      "given": "Yönetici olarak giriş yaptım",
+      "when": "tüm zorunlu alanları geçerli bir embedding modeli kaydı ekleyip kaydettiğimde",
+      "then": "bileşen aktif olarak kataloğa eklenir ve kullanıcıların Embedding listesinde görünür"
+    },
+    "AC-11.2": {
+      "tur": "Başarısız",
+      "given": "Yönetici olarak giriş yaptım",
+      "when": "dil listesi boş bir bileşen kaydetmek istediğimde",
+      "then": "kayıt reddedilir ve dil listesinin en az 1 eleman içermesi gerektiği belirtilir"
+    },
+    "AC-11.3": {
+      "tur": "Başarılı",
+      "given": "silmek istediğim bileşen 2 projenin şemasında kullanılıyor",
+      "when": "bileşeni sildiğimde",
+      "then": "bileşen silinmez, pasif yapılır ve yeni seçim listelerinde görünmez"
+    },
+    "AC-11.4": {
+      "tur": "Başarısız",
+      "given": "Yönetici oturumum yok",
+      "when": "katalog yazma uç noktasına istek gönderdiğimde",
+      "then": "HTTP 401 yanıtı alırım ve katalog değişmez"
+    },
+    "AC-12.1": {
+      "tur": "Başarılı",
+      "given": "kilitli olmayan bir Yönetici hesabım var",
+      "when": "doğru e-posta ve parolayla giriş yaptığımda",
+      "then": "katalog yönetim ekranına yönlendirilirim"
+    },
+    "AC-12.2": {
+      "tur": "Başarısız",
+      "given": "hesabımda art arda 4 başarısız deneme var",
+      "when": "5. kez hatalı parola girdiğimde",
+      "then": "hesabım 15 dakika kilitlenir ve kalan süreyi gösteren mesaj görürüm"
+    },
+    "AC-12.3": {
+      "tur": "Başarısız",
+      "given": "parola değiştirme ekranındayım",
+      "when": "'admin123' (büyük harf yok) parolasını belirlemek istediğimde",
+      "then": "parola değiştirilmez ve ihlal edilen kural gösterilir"
+    },
+    "AC-13.1": {
+      "tur": "Başarılı",
+      "given": "giriş ekranındayım",
+      "when": "'Vektör Deposu' aşamasına tıkladığımda",
+      "then": "aşamanın amacı, girdisi ve çıktısını anlatan panel açılır"
+    }
+  }
+}
