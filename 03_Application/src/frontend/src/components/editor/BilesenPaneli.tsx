@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ApiError, hataMesaji, istek } from '../../api/client'
 import type { Alternatifler, DugumId, KatalogBileseni, SemaDurumu } from '../../types'
 import { RAG_ASAMALARI } from '../ragAsamalari'
@@ -84,6 +84,12 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBu
   const [araniyor, setAraniyor] = useState(false)
   const [hata, setHata] = useState('')
   const kritikVar = sema.findings.some((b) => b.node === dugum && b.severity === 'Kritik')
+  const ayrinti = useRef<HTMLDivElement>(null)
+
+  // Açılan ayrıntı ve "Bu bileşeni seç" düğmesi 1366x768'de de görünür alana kaydırılır (kullanılabilirlik K2, K3).
+  useEffect(() => {
+    if (incelenen !== null) ayrinti.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [incelenen])
 
   useEffect(() => {
     let iptal = false
@@ -169,7 +175,12 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBu
                         onSec(dugum, b.id)
                       }}
                     >
-                      <span>{b.name}</span>
+                      <span>
+                        {b.name}
+                        <span className="bilesen-ozet" style={{ display: 'block' }}>
+                          {kisaOzet(b)} · {b.deployment}
+                        </span>
+                      </span>
                       <span>Hemen uygula</span>
                     </button>
                   </li>
@@ -198,7 +209,7 @@ export function BilesenPaneli({ token, dugum, sema, mesgul, onSec, onKapat, onBu
                   <span className="bilesen-ozet">{kisaOzet(b)}</span>
                 </button>
                 {acik && (
-                  <div className="bilesen-ayrinti">
+                  <div className="bilesen-ayrinti" ref={ayrinti}>
                     <OzellikKarti bilesen={b} />
                     <button
                       type="button"
