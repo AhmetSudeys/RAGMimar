@@ -88,21 +88,34 @@ def _anahtar_hatalari(ham: str, gerekli: list[str],
                       openrouter_ile: list[str]) -> tuple[dict[str, str], list[dict[str, Any]]]:
     """FR-26: gerekli bütün anahtarlar ya da OpenRouter seçeneğinin istediği bütün anahtarlar dolu olmalı.
     Hata ayrıntısında değer değil yalnızca ad geçer."""
-    try:
-        verilen = json.loads(ham)
-    except json.JSONDecodeError:
-        verilen = None
-    if not isinstance(verilen, dict) or not all(isinstance(v, str) for v in verilen.values()):
+    verilen = _anahtar_sozlugu(ham)
+    if verilen is None:
         return {}, [{"field": "anahtarlar", "rule": "FR-26",
                      "message": "anahtarlar, anahtar adından değere giden bir JSON nesnesi olmalıdır."}]
     secenekler = [gerekli, openrouter_ile] if openrouter_ile else [gerekli]
-    tam = next((s for s in secenekler if all(verilen.get(ad, "").strip() for ad in s)), None)
+    tam = next((s for s in secenekler if not _eksikler(verilen, s)), None)
     if tam is not None:
         return {ad: verilen[ad].strip() for ad in tam}, []
     # OpenRouter anahtarı girildiyse eksikler o seçeneğe göre söylenir.
     istenen = openrouter_ile if openrouter_ile and verilen.get(openrouter.ANAHTAR, "").strip() else gerekli
     return {}, [{"field": f"anahtarlar.{ad}", "rule": "FR-26", "message": f"{ad} anahtarı girilmelidir."}
-                for ad in istenen if not verilen.get(ad, "").strip()]
+                for ad in _eksikler(verilen, istenen)]
+
+
+def _eksikler(verilen: dict[str, str], adlar: list[str]) -> list[str]:
+    """Değeri boş veya hiç verilmemiş anahtar adları."""
+    return [ad for ad in adlar if not verilen.get(ad, "").strip()]
+
+
+def _anahtar_sozlugu(ham: str) -> dict[str, str] | None:
+    """Anahtar alanını ad -> değer sözlüğüne çevirir; JSON nesnesi değilse veya değerler metin değilse None."""
+    try:
+        verilen = json.loads(ham)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(verilen, dict) or not all(isinstance(v, str) for v in verilen.values()):
+        return None
+    return verilen
 
 
 @router.post("/p/{belirtec}/deneme", status_code=status.HTTP_202_ACCEPTED)
