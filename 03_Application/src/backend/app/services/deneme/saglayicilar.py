@@ -1,6 +1,7 @@
 """Deneme Alanı sağlayıcıları (CR-01, GELISTIRME.md 15.3).
 
 Gerçek sağlayıcılar yalnızca API tabanlıdır: OpenAI ve Cohere embedding, OpenAI ve Anthropic LLM, Cohere reranker.
+OpenRouter seçeneğinde N3 ve N7 OpenAI uyumlu OpenRouter uç noktasına OpenAI sınıflarıyla bağlanır.
 Sınıflar katalogdaki langchain_class değerinden, izinli listeden seçilir; başka bir sınıf yolu içe aktarılmaz.
 
 DENEME_SAGLAYICI=sahte iken hiçbir ağ isteği yapılmaz: embedding kelimelerin özetinden türetilen sabit bir vektör,
@@ -20,6 +21,7 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
 from app.config import get_settings
+from app.services import openrouter
 
 YETKISIZ_MESAJI = "API anahtarı geçersiz veya yetkisiz"
 # Sahte sağlayıcıda bu önekle başlayan anahtar, sağlayıcının 401 döndürmesini taklit eder.
@@ -83,7 +85,20 @@ def yetkisiz_mi(hata: BaseException) -> bool:
 
 
 def _anahtar(bilesen: DenemeBileseni, anahtarlar: dict[str, str]) -> str:
-    return anahtarlar[bilesen.env_vars[0]] if bilesen.env_vars else ""
+    return anahtarlar.get(bilesen.env_vars[0], "") if bilesen.env_vars else ""
+
+
+def _baglanti(bilesen: DenemeBileseni, anahtarlar: dict[str, str]) -> tuple[str | None, str, str | None]:
+    """(model, anahtar, base_url). Bileşenin kendi anahtarı verilmemiş, OpenRouter anahtarı verilmişse ve
+    bileşenin OpenRouter karşılığı varsa OpenRouter kullanılır; base_url yalnızca o durumda doludur."""
+    or_model = openrouter.model_adi(bilesen.env_vars, bilesen.model)
+    if or_model and anahtarlar.get(openrouter.ANAHTAR) and not _kendi_anahtari_var(bilesen, anahtarlar):
+        return or_model, anahtarlar[openrouter.ANAHTAR], openrouter.URL
+    return bilesen.model, _anahtar(bilesen, anahtarlar), None
+
+
+def _kendi_anahtari_var(bilesen: DenemeBileseni, anahtarlar: dict[str, str]) -> bool:
+    return not openrouter.yalniz_openrouter(bilesen.env_vars) and bool(_anahtar(bilesen, anahtarlar))
 
 
 def _sahte_kontrol(anahtar: str) -> None:
@@ -113,13 +128,14 @@ class SahteEmbedding(Embeddings):
 
 
 def embedding_kur(bilesen: DenemeBileseni, anahtarlar: dict[str, str]) -> Embeddings:
-    anahtar = _anahtar(bilesen, anahtarlar)
+    model, anahtar, adres = _baglanti(bilesen, anahtarlar)
     if sahte_mi():
         return SahteEmbedding(anahtar)
-    if bilesen.sinif == "langchain_openai.OpenAIEmbeddings":
+    if adres or bilesen.sinif == "langchain_openai.OpenAIEmbeddings":
         from langchain_openai import OpenAIEmbeddings
 
-        return OpenAIEmbeddings(model=bilesen.model, api_key=anahtar)
+        # OpenAI dışı modeller tiktoken jetonlarını değil düz metni bekler.
+        return OpenAIEmbeddings(model=model, api_key=anahtar, base_url=adres, check_embedding_ctx_length=adres is None)
     from langchain_cohere import CohereEmbeddings
 
     return CohereEmbeddings(model=bilesen.model, cohere_api_key=anahtar)
@@ -134,17 +150,17 @@ def sahte_cevap(soru: str, parcalar: Sequence[Document]) -> str:
 
 def cevap_uret(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str, parcalar: Sequence[Document]) -> str:
     """N7 ile cevap üretir. Sağlayıcı hatası YetkisizAnahtar veya SaglayiciHatasi olarak yükselir."""
-    anahtar = _anahtar(bilesen, anahtarlar)
+    model, anahtar, adres = _baglanti(bilesen, anahtarlar)
     if sahte_mi():
         _sahte_kontrol(anahtar)
         return sahte_cevap(soru, parcalar)
     baglam = "\n\n".join(f"[{p.metadata.get('source', '')}]\n{p.page_content}" for p in parcalar)
     istem = ("Yalnızca aşağıdaki doküman parçalarına dayanarak soruyu cevapla. Cevap parçalarda yoksa bunu söyle.\n\n"
              f"Parçalar:\n{baglam}\n\nSoru: {soru}")
-    if bilesen.sinif == "langchain_openai.ChatOpenAI":
+    if adres or bilesen.sinif == "langchain_openai.ChatOpenAI":
         from langchain_openai import ChatOpenAI
 
-        llm = ChatOpenAI(model=bilesen.model, api_key=anahtar)
+        llm = ChatOpenAI(model=model, api_key=anahtar, base_url=adres)
     else:
         from langchain_anthropic import ChatAnthropic
 

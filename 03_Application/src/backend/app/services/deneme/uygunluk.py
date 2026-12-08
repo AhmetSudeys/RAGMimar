@@ -6,10 +6,13 @@
 - Deneme hattı yalnızca saglayicilar.IZINLI_SINIFLAR içindeki sınıflarla çalışır.
 - Gerekli anahtarlar N3, N6 ve N7'nin env_vars listelerinin birleşimidir; N4 FAISS'e döndüğü için onun
   değişkenleri istenmez (Y-28).
+- OpenRouter seçeneği: OpenRouter'da karşılığı olan N3 ve N7 için kendi anahtarı yerine tek OPENROUTER_API_KEY
+  yeter. openrouter_anahtarlari bu durumda istenecek listedir; seçenek yoksa boştur.
 """
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from app.services import openrouter
 from app.services.deneme.saglayicilar import EMBEDDING, LLM, RERANKER, DenemeBileseni, desteklenen_sinif
 from app.services.rules import DUGUM_ADLARI, GECERLI, KOD_URETILDI
 
@@ -26,6 +29,7 @@ class Uygunluk:
     nedenler: list[str] = field(default_factory=list)
     bilgiler: list[str] = field(default_factory=list)
     gerekli_anahtarlar: list[str] = field(default_factory=list)
+    openrouter_anahtarlari: list[str] = field(default_factory=list)
 
 
 def _model_nedenleri(bilesenler: Mapping[str, DenemeBileseni | None]) -> tuple[list[str], bool]:
@@ -60,6 +64,15 @@ def evaluate(bilesenler: Mapping[str, DenemeBileseni | None], proje_durumu: str)
         bilgiler.append(FAISS_BILGISI)
     if proje_durumu not in (GECERLI, KOD_URETILDI):
         nedenler.insert(0, f"Proje GEÇERLİ veya KOD_ÜRETİLDİ durumunda olmalı; şu an {proje_durumu}.")
-    gerekli = sorted({v for d in MODEL_DUGUMLERI if (b := bilesenler.get(d)) and b.deployment == API
-                      for v in b.env_vars})
-    return Uygunluk(not nedenler, nedenler, bilgiler, gerekli)
+    api_bilesenleri = [b for d in MODEL_DUGUMLERI if (b := bilesenler.get(d)) and b.deployment == API]
+    gerekli = sorted({v for b in api_bilesenleri for v in b.env_vars})
+    return Uygunluk(not nedenler, nedenler, bilgiler, gerekli, _openrouter_anahtarlari(api_bilesenleri, gerekli))
+
+
+def _openrouter_anahtarlari(api_bilesenleri: list[DenemeBileseni], gerekli: list[str]) -> list[str]:
+    """OpenRouter seçilirse istenecek anahtarlar; seçenek bir şey değiştirmiyorsa boş liste."""
+    if not any(openrouter.model_adi(b.env_vars, b.model) for b in api_bilesenleri):
+        return []
+    liste = sorted({openrouter.ANAHTAR} | {v for b in api_bilesenleri
+                                          if not openrouter.model_adi(b.env_vars, b.model) for v in b.env_vars})
+    return [] if liste == gerekli else liste

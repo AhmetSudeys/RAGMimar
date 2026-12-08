@@ -161,6 +161,8 @@ export interface DenemeUygunluk {
   nedenler: string[]
   bilgiler: string[]
   gerekli_anahtarlar: string[]
+  /** OpenRouter seçeneğinde istenecek anahtarlar; seçenek yoksa boş. */
+  openrouter_anahtarlari: string[]
 }
 
 export type DenemeDurumu = 'HAZIRLANIYOR' | 'HAZIR' | 'HATA'

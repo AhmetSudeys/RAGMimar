@@ -58,7 +58,9 @@ def test_requirements_sirali_tekrarsiz():
 def test_env_example_bos_degerler():
     # N3 Cohere ve N7 OpenAI: COHERE_API_KEY ve OPENAI_API_KEY; çakışma için N6 Cohere eklenir.
     satirlar = uret(BULUT, N6="Cohere Rerank Multilingual v3")[".env.example"].splitlines()
-    assert satirlar == ["COHERE_API_KEY=", "OPENAI_API_KEY="]
+    # İsteğe bağlı OpenRouter anahtarı açıklama satırıyla birlikte en sona eklenir.
+    degerler = [s for s in satirlar if not s.startswith("#")]
+    assert degerler == ["COHERE_API_KEY=", "OPENAI_API_KEY=", "OPENROUTER_API_KEY="]
     assert uret(YEREL)[".env.example"].count("=") == 1  # yalnızca OLLAMA_BASE_URL=
 
 
@@ -183,3 +185,25 @@ def test_bos_zorunlu_dugum_hata_verir():
     bilesenler, params = sema(MINIMUM, N4=None)
     with pytest.raises(ValueError, match="N4"):
         generate("x", 1, bilesenler, params)
+
+
+@pytest.mark.tc("TC-UT-67")
+def test_openrouter_secenegi():
+    # Claude'un OpenRouter karşılığı var: kendi anahtarı yoksa OPENROUTER_API_KEY ile OpenRouter'a bağlanır.
+    cikti = uret(MINIMUM, N7="Claude Sonnet")
+    kod = cikti["rag/components.py"]
+    compile(kod, "components.py", "exec")
+    assert 'ChatOpenAI(model="anthropic/claude-sonnet-4.5", api_key=os.environ["OPENROUTER_API_KEY"]' in kod
+    assert 'return ChatAnthropic(model=model, api_key=os.environ["ANTHROPIC_API_KEY"])' in kod
+    assert "OPENROUTER_API_KEY=" in cikti[".env.example"] and "OPENROUTER_API_KEY" in cikti["README.md"]
+    assert "langchain-openai==1.8.7" in cikti["requirements.txt"].splitlines()
+
+    # Yalnızca OpenRouter'la çalışan bileşen: tek anahtar, seçenek satırı tekrar edilmez.
+    cikti = uret(MINIMUM, N3="BGE-M3 (OpenRouter)", N7="Llama 3.1 8B (OpenRouter)")
+    kod = cikti["rag/components.py"]
+    compile(kod, "components.py", "exec")
+    assert "OPENAI_API_KEY" not in kod and "check_embedding_ctx_length=False" in kod
+    assert cikti[".env.example"].splitlines() == ["OPENROUTER_API_KEY="]
+
+    # Yerel şemada OpenRouter izi yok.
+    assert "OPENROUTER" not in "".join(uret(YEREL).values())
