@@ -243,6 +243,7 @@ def test_openrouter_secenegi_anahtar_listesi():
     assert sonuc.uygun and sonuc.gerekli_anahtarlar == ["OPENROUTER_API_KEY"] and sonuc.openrouter_anahtarlari == []
 
 
+@pytest.mark.tc("TC-UT-97")
 def test_openrouter_baglantisi(monkeypatch):
     from langchain_openai import OpenAIEmbeddings
 
@@ -263,6 +264,7 @@ def test_openrouter_baglantisi(monkeypatch):
     assert (emb.model, emb.openai_api_base) == ("openai/text-embedding-3-small", openrouter.URL)
 
 
+@pytest.mark.tc("TC-UT-97")
 def test_openrouter_yeniden_siralama(monkeypatch):
     from langchain_core.documents import Document
 
