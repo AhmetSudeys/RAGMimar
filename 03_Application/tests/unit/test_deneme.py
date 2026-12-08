@@ -24,7 +24,7 @@ CLAUDE = DenemeBileseni("N7", "Claude Sonnet", "langchain_anthropic.ChatAnthropi
 QWEN = DenemeBileseni("N7", "Qwen2.5 7B Instruct (Ollama)", "langchain_ollama.ChatOllama", "yerel", {"model": "q"},
                       ("OLLAMA_BASE_URL",))
 COHERE_RR = DenemeBileseni("N6", "Cohere Rerank Multilingual v3", "langchain_cohere.CohereRerank", "api",
-                           {"model": "rerank"}, ("COHERE_API_KEY",))
+                           {"model": "rerank-multilingual-v3.0"}, ("COHERE_API_KEY",))
 BGE_RR = DenemeBileseni("N6", "BGE Reranker v2 M3", "langchain_community.cross_encoders.HuggingFaceCrossEncoder",
                         "yerel", {"model": "bge"})
 FAISS_DEPO = DenemeBileseni("N4", "FAISS", "langchain_community.vectorstores.FAISS", "yerel", {})
@@ -231,10 +231,13 @@ OR_LLAMA = DenemeBileseni("N7", "Llama 3.1 8B (OpenRouter)", "langchain_openai.C
 
 @pytest.mark.tc("TC-UT-94")
 def test_openrouter_secenegi_anahtar_listesi():
-    # OpenAI modellerinin OpenRouter karşılığı var; Cohere reranker'ın yok, onun anahtarı yine istenir.
+    # Embedding, reranker ve LLM'in hepsinin OpenRouter karşılığı var: tek anahtar yeter.
     sonuc = uygunluk.evaluate(_sema(N6=COHERE_RR), "GEÇERLİ")
     assert sonuc.gerekli_anahtarlar == ["COHERE_API_KEY", "OPENAI_API_KEY"]
-    assert sonuc.openrouter_anahtarlari == ["COHERE_API_KEY", "OPENROUTER_API_KEY"]
+    assert sonuc.openrouter_anahtarlari == ["OPENROUTER_API_KEY"]
+    # Karşılığı olmayan bir model seçilirse onun anahtarı yine istenir.
+    baska = DenemeBileseni("N7", "Başka", "langchain_openai.ChatOpenAI", "api", {"model": "x"}, ("X_API_KEY",))
+    assert uygunluk.evaluate(_sema(N7=baska), "GEÇERLİ").openrouter_anahtarlari == ["OPENROUTER_API_KEY", "X_API_KEY"]
     # Yalnızca OpenRouter bileşenleri: iki liste aynı olacağı için seçenek sunulmaz.
     sonuc = uygunluk.evaluate(_sema(N3=OR_BGE, N7=OR_LLAMA), "GEÇERLİ")
     assert sonuc.uygun and sonuc.gerekli_anahtarlar == ["OPENROUTER_API_KEY"] and sonuc.openrouter_anahtarlari == []
@@ -258,3 +261,31 @@ def test_openrouter_baglantisi(monkeypatch):
     emb = saglayicilar.embedding_kur(OPENAI_EMB, yalniz_or)
     assert isinstance(emb, OpenAIEmbeddings)
     assert (emb.model, emb.openai_api_base) == ("openai/text-embedding-3-small", openrouter.URL)
+
+
+def test_openrouter_yeniden_siralama(monkeypatch):
+    from langchain_core.documents import Document
+
+    from app.services import openrouter
+    from app.services.deneme import saglayicilar
+
+    giden = {}
+
+    class Yanit:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"results": [{"index": 2, "relevance_score": 0.9}, {"index": 0, "relevance_score": 0.5}]}
+
+    def post(adres, **kwargs):
+        giden.update(adres=adres, **kwargs)
+        return Yanit()
+
+    monkeypatch.setattr(saglayicilar, "sahte_mi", lambda: False)
+    monkeypatch.setattr(openrouter.httpx, "post", post)
+    parcalar = [Document(page_content=m) for m in ("a", "b", "c")]
+    sonuc = saglayicilar.yeniden_sirala(COHERE_RR, {"OPENROUTER_API_KEY": "or-1"}, "soru", parcalar, 2)
+    assert [p.page_content for p in sonuc] == ["c", "a"]
+    assert giden["adres"] == f"{openrouter.URL}/rerank" and giden["headers"] == {"Authorization": "Bearer or-1"}
+    assert giden["json"] == {"model": "cohere/rerank-v3.5", "query": "soru", "documents": ["a", "b", "c"], "top_n": 2}
