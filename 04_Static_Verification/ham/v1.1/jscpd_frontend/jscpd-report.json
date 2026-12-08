@@ -1,0 +1,729 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-08T14:39:30.531Z",
+    "formats": {
+      "javascript": {
+        "sources": {
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/SemaAkisi.tsx": {
+            "lines": 85,
+            "tokens": 984,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/Paneller.tsx": {
+            "lines": 215,
+            "tokens": 2266,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/DenemeDugmesi.tsx": {
+            "lines": 15,
+            "tokens": 167,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/BilesenPaneli.tsx": {
+            "lines": 174,
+            "tokens": 1900,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/Yonetici.tsx": {
+            "lines": 111,
+            "tokens": 1199,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/YeniProje.tsx": {
+            "lines": 16,
+            "tokens": 276,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/SemaEditoru.tsx": {
+            "lines": 232,
+            "tokens": 2424,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/KodOnizleme.tsx": {
+            "lines": 163,
+            "tokens": 2079,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/KatalogYonetimi.tsx": {
+            "lines": 192,
+            "tokens": 2537,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/GirisSayfasi.tsx": {
+            "lines": 124,
+            "tokens": 1285,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/DenemeAlani.tsx": {
+            "lines": 218,
+            "tokens": 2351,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/RagAkisi.tsx": {
+            "lines": 75,
+            "tokens": 799,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Markdown.tsx": {
+            "lines": 67,
+            "tokens": 751,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/KunyeFormu.tsx": {
+            "lines": 93,
+            "tokens": 1053,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/HataListesi.tsx": {
+            "lines": 0,
+            "tokens": 3,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Diyalog.tsx": {
+            "lines": 0,
+            "tokens": 21,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/BaglantiPenceresi.tsx": {
+            "lines": 15,
+            "tokens": 253,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/AsamaPaneli.tsx": {
+            "lines": 0,
+            "tokens": 3,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/App.tsx": {
+            "lines": 8,
+            "tokens": 174,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 1803,
+          "tokens": 20525,
+          "sources": 19,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "tsx": {
+        "sources": {
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/SemaAkisi.tsx": {
+            "lines": 121,
+            "tokens": 1380,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 201,
+            "percentage": 12.4,
+            "percentageTokens": 14.57,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/Paneller.tsx": {
+            "lines": 269,
+            "tokens": 2857,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/DenemeDugmesi.tsx": {
+            "lines": 56,
+            "tokens": 572,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/editor/BilesenPaneli.tsx": {
+            "lines": 235,
+            "tokens": 2546,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/Yonetici.tsx": {
+            "lines": 144,
+            "tokens": 1532,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/YeniProje.tsx": {
+            "lines": 55,
+            "tokens": 658,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/SemaEditoru.tsx": {
+            "lines": 382,
+            "tokens": 4114,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/ProjeBulunamadi.tsx": {
+            "lines": 14,
+            "tokens": 144,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/KodOnizleme.tsx": {
+            "lines": 187,
+            "tokens": 2385,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/KatalogYonetimi.tsx": {
+            "lines": 275,
+            "tokens": 3625,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/GirisSayfasi.tsx": {
+            "lines": 206,
+            "tokens": 2204,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/pages/DenemeAlani.tsx": {
+            "lines": 416,
+            "tokens": 4915,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/RagAkisi.tsx": {
+            "lines": 105,
+            "tokens": 1119,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 201,
+            "percentage": 14.29,
+            "percentageTokens": 17.96,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Markdown.tsx": {
+            "lines": 96,
+            "tokens": 1125,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Logo.tsx": {
+            "lines": 9,
+            "tokens": 186,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/KunyeFormu.tsx": {
+            "lines": 179,
+            "tokens": 2125,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/HataListesi.tsx": {
+            "lines": 19,
+            "tokens": 211,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Diyalog.tsx": {
+            "lines": 26,
+            "tokens": 249,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/Bildirim.tsx": {
+            "lines": 8,
+            "tokens": 78,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/BaglantiPenceresi.tsx": {
+            "lines": 47,
+            "tokens": 496,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/AsamaPaneli.tsx": {
+            "lines": 46,
+            "tokens": 451,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/main.tsx": {
+            "lines": 17,
+            "tokens": 114,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/App.tsx": {
+            "lines": 43,
+            "tokens": 500,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 2955,
+          "tokens": 33586,
+          "sources": 23,
+          "clones": 2,
+          "duplicatedLines": 15,
+          "duplicatedTokens": 201,
+          "percentage": 0.51,
+          "percentageTokens": 0.6,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      },
+      "typescript": {
+        "sources": {
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/types/index.ts": {
+            "lines": 186,
+            "tokens": 1247,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/yoneticiHatasi.ts": {
+            "lines": 19,
+            "tokens": 254,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/ragAsamalari.ts": {
+            "lines": 69,
+            "tokens": 422,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/bildirimKancasi.ts": {
+            "lines": 12,
+            "tokens": 183,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/components/akisDuzeni.ts": {
+            "lines": 40,
+            "tokens": 573,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/api/client.ts": {
+            "lines": 123,
+            "tokens": 1416,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "E:/TumProjeler_Sudeys/RAGMimar/../RAGMimar-statik-v1.1/03_Application/src/frontend/src/api/belirtec.ts": {
+            "lines": 7,
+            "tokens": 109,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 456,
+          "tokens": 4204,
+          "sources": 7,
+          "clones": 0,
+          "duplicatedLines": 0,
+          "duplicatedTokens": 0,
+          "percentage": 0,
+          "percentageTokens": 0,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 5214,
+      "tokens": 58315,
+      "sources": 49,
+      "clones": 2,
+      "duplicatedLines": 15,
+      "duplicatedTokens": 201,
+      "percentage": 0.29,
+      "percentageTokens": 0.34,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "tsx",
+      "lines": 6,
+      "fragment": "return (\n    <>\n      <Handle type=\"target\" position={Position.Left} id=\"sol\" />\n      <Handle type=\"target\" position={Position.Bottom} id=\"alt-giris\" />\n      <Handle type=\"target\" position={Position.Top} id=\"ust-giris\" />\n      {data.tiklanabilir",
+      "tokens": 0,
+      "firstFile": {
+        "name": "..\\RAGMimar-statik-v1.1\\03_Application\\src\\frontend\\src\\components\\RagAkisi.tsx",
+        "start": 21,
+        "end": 26,
+        "startLoc": {
+          "line": 21,
+          "column": 3,
+          "position": 214
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 13,
+          "position": 304
+        }
+      },
+      "secondFile": {
+        "name": "..\\RAGMimar-statik-v1.1\\03_Application\\src\\frontend\\src\\components\\editor\\SemaAkisi.tsx",
+        "start": 31,
+        "end": 36,
+        "startLoc": {
+          "line": 31,
+          "column": 3,
+          "position": 354
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 6,
+          "position": 444
+        }
+      }
+    },
+    {
+      "format": "tsx",
+      "lines": 11,
+      "fragment": "}</span>\n        </div>\n      )}\n      <Handle type=\"source\" position={Position.Right} id=\"sag\" />\n      <Handle type=\"source\" position={Position.Bottom} id=\"alt\" />\n      <Handle type=\"source\" position={Position.Top} id=\"ust\" />\n    </>\n  )\n}\n\nconst DUGUM_TURLERI = { asama",
+      "tokens": 0,
+      "firstFile": {
+        "name": "..\\RAGMimar-statik-v1.1\\03_Application\\src\\frontend\\src\\components\\RagAkisi.tsx",
+        "start": 34,
+        "end": 44,
+        "startLoc": {
+          "line": 34,
+          "column": 7,
+          "position": 453
+        },
+        "endLoc": {
+          "line": 44,
+          "column": 6,
+          "position": 564
+        }
+      },
+      "secondFile": {
+        "name": "..\\RAGMimar-statik-v1.1\\03_Application\\src\\frontend\\src\\components\\editor\\SemaAkisi.tsx",
+        "start": 48,
+        "end": 58,
+        "startLoc": {
+          "line": 48,
+          "column": 7,
+          "position": 683
+        },
+        "endLoc": {
+          "line": 58,
+          "column": 7,
+          "position": 794
+        }
+      }
+    }
+  ]
+}
