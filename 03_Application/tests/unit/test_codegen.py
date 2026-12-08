@@ -198,6 +198,12 @@ def test_openrouter_secenegi():
     assert "OPENROUTER_API_KEY=" in cikti[".env.example"] and "OPENROUTER_API_KEY" in cikti["README.md"]
     assert "langchain-openai==1.8.7" in cikti["requirements.txt"].splitlines()
 
+    # Cohere reranker OpenRouter'ın /rerank uç noktasına bağlanabilir.
+    kod = uret(MINIMUM, N6="Cohere Rerank Multilingual v3")["rag/components.py"]
+    compile(kod, "components.py", "exec")
+    assert "class OpenRouterRerank(BaseDocumentCompressor)" in kod
+    assert 'OpenRouterRerank(model="cohere/rerank-v3.5"' in kod and 'not os.environ.get("COHERE_API_KEY")' in kod
+
     # Yalnızca OpenRouter'la çalışan bileşen: tek anahtar, seçenek satırı tekrar edilmez.
     cikti = uret(MINIMUM, N3="BGE-M3 (OpenRouter)", N7="Llama 3.1 8B (OpenRouter)")
     kod = cikti["rag/components.py"]

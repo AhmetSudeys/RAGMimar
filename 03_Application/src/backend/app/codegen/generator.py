@@ -115,8 +115,8 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
     """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
     arama = _arama(dugumler["N5"])
-    # OpenRouter seçeneği: N3 veya N7'nin OpenRouter karşılığı varsa kod OpenRouter'a da bağlanabilir.
-    openrouter_var = any(dugumler[ad] and dugumler[ad]["openrouter"] for ad in ("N3", "N7"))
+    # OpenRouter seçeneği: N3, N6 veya N7'nin OpenRouter karşılığı varsa kod OpenRouter'a da bağlanabilir.
+    openrouter_var = any(dugumler[ad] and dugumler[ad]["openrouter"] for ad in ("N3", "N6", "N7"))
     requirements = _requirements(dugumler, [openrouter.PAKET] if openrouter_var else [])
     env_vars = sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]})
     return {

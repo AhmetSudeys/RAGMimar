@@ -1,7 +1,8 @@
 """Deneme Alanı sağlayıcıları (CR-01, GELISTIRME.md 15.3).
 
 Gerçek sağlayıcılar yalnızca API tabanlıdır: OpenAI ve Cohere embedding, OpenAI ve Anthropic LLM, Cohere reranker.
-OpenRouter seçeneğinde N3 ve N7 OpenAI uyumlu OpenRouter uç noktasına OpenAI sınıflarıyla bağlanır.
+OpenRouter seçeneğinde N3 ve N7 OpenAI uyumlu OpenRouter uç noktasına OpenAI sınıflarıyla, N6 /rerank uç noktasına
+bağlanır.
 Sınıflar katalogdaki langchain_class değerinden, izinli listeden seçilir; başka bir sınıf yolu içe aktarılmaz.
 
 DENEME_SAGLAYICI=sahte iken hiçbir ağ isteği yapılmaz: embedding kelimelerin özetinden türetilen sabit bir vektör,
@@ -171,10 +172,14 @@ def cevap_uret(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str, p
 def yeniden_sirala(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str,
                    parcalar: list[Document], top_k: int) -> list[Document]:
     """N6 seçiliyse parçaları yeniden sıralar."""
-    anahtar = _anahtar(bilesen, anahtarlar)
+    model, anahtar, adres = _baglanti(bilesen, anahtarlar)
     if sahte_mi():
         _sahte_kontrol(anahtar)
         return parcalar[:top_k]
+    if adres:
+        metinler = [p.page_content for p in parcalar]
+        sira = cagir(lambda: openrouter.yeniden_sirala(anahtar, model, soru, metinler, top_k))
+        return [parcalar[i] for i in sira]
     from langchain_cohere import CohereRerank
 
     sirala = CohereRerank(model=bilesen.model, cohere_api_key=anahtar, top_n=top_k)

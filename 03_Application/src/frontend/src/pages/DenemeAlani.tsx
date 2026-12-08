@@ -279,7 +279,7 @@ export function DenemeAlani() {
                 <label className="secenek">
                   <input type="checkbox" checked={openrouter} onChange={(e) => setOpenrouter(e.target.checked)} /> Tek
                   bir OpenRouter anahtarı kullan
-                  <span className="soluk kucuk"> (embedding ve dil modeli için ayrı anahtar gerekmez)</span>
+                  <span className="soluk kucuk"> (diğer model anahtarları gerekmez)</span>
                 </label>
               )}
               {istenenAnahtarlar.map((ad) => (
