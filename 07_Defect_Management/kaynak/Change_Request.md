@@ -19,7 +19,7 @@
 | Onaylayan | İşveren: Malik Enes Alpaslan, Yiğit Kaplan |
 | Talep ve onay tarihi | 7 Aralık 2026, onay 16:58 |
 | Hedef sürüm | v1.1 |
-| Durum | Onaylandı, uygulanıyor |
+| Durum | Uygulandı ve test edildi; v1.1'de yayımlandı |
 
 ## 2. Talep
 
@@ -99,6 +99,12 @@ Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya
 - Talep mesajı: `07_Defect_Management/kanit/CR-01_talep_mesaji.png`
 - Talebin devamı ve onay yanıtı: `07_Defect_Management/kanit/CR-01_onay.png`
 
+<p class="ekran"><img src="../kanit/CR-01_talep_mesaji.png"></p>
+<p class="sekil">Şekil 1. Değişiklik talebinin işverene gönderilmesi.</p>
+
+<p class="ekran"><img src="../kanit/CR-01_onay.png"></p>
+<p class="sekil">Şekil 2. Talebin devamı ve işverenin onay yanıtı.</p>
+
 ## 9. Uygulama özeti ve commit'ler
 
 **Backend (P20a, dal `cr/CR-01-deneme-backend`):**
@@ -147,3 +153,18 @@ Bütün testler `DENEME_SAGLAYICI=sahte` ile çalışır; gerçek sağlayıcıya
 | TC-UT-54 | Erişim logunda belirteç maskeleme yeni yollarda da çalışmalı. |
 | TC-SEC-02 | Belirteç veritabanında ve logda bulunmamalı; yeni uç noktalar logları etkilemesin. |
 | TC-ST-13, TC-ST-14 | Arayüzde şema editörü ve akış diyagramı tıklamaları (BUG-01) bozulmamalı. |
+
+Bu testlerin v1.0 ve v1.1 sonuçları Regression_Test_Report'ta, gerekçeleriyle birlikte genişletilmiş seçim olarak yer alıyor. Hepsi iki sürümde de Pass.
+
+## 11. Sonuç ve sürüm
+
+| Alan | Değer |
+|---|---|
+| Uygulama | PR #30 backend, PR #31 arayüz; arayüz daha sonra PR #41 ile yeni tasarıma geçirildi |
+| Testler | 14 yeni test case: TC-UT-94 ile TC-UT-98, TC-IT-31 ile TC-IT-36, TC-ST-23, TC-ST-24, TC-SEC-10. v1.1'de hepsi Pass |
+| Regresyon | Seçilen mevcut testlerin hepsi v1.0 ve v1.1'de Pass; ayrıntı Regression_Test_Report |
+| Bulunan hata | BUG-09: yeni başlatılan sunucuda ilk Deneme Alanı kurulumunun tiktoken indirmesini beklemesi. PR #54 ile düzeltildi, TC-ST-23 ile retest Pass |
+| Belge güncellemeleri | Önerilen gereksinim metni bu belgenin 4. bölümünde. gereksinimler.yaml, test_cases.yaml, Test_Cases.xlsx ve Traceability_Matrix.xlsx bu metne göre güncellendi. FR-24 ile FR-28, BR-14, BR-15 ve NFR-13 RTM'de testlerle eşleniyor |
+| Sürüm | v1.1 etiketi ve GitHub Release: https://github.com/AhmetSudeys/RAGMimar/releases/tag/v1.1 |
+| GitHub kaydı | #29, kapatıldı |
+

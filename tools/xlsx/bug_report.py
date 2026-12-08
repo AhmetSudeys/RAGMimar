@@ -53,19 +53,68 @@ def etiket(h: dict, onek: str) -> str:
     return next((e.split(": ", 1)[1] for e in h["labels"] if e.startswith(onek + ": ")), "")
 
 
+def _surum(yorumlar: str) -> str:
+    m = re.search(r"Düzeltilen sürüm:\**\s*\**(v\d+\.\d+(?: öncesi)?)", yorumlar)
+    if not m:
+        return ""
+    return "v1.0" if m.group(1).endswith("öncesi") else m.group(1)
+
+
+def _retest(yorumlar: str) -> str:
+    m = re.search(r"retest \*\*(Pass|Fail)\*\*:?\s*(TC-[A-Z]+-\d+)?", yorumlar, flags=re.IGNORECASE)
+    if m:
+        return f"{m.group(1)}, {m.group(2)}" if m.group(2) else m.group(1)
+    m = re.search(r"Yeniden test:?\s*(TC-[A-Z]+-\d+)\s+(Pass|Fail)", yorumlar)
+    if m:
+        return f"{m.group(2)}, {m.group(1)}"
+    return "Pass" if "Yeniden test geçti" in yorumlar else ""
+
+
+def _commitler(yorumlar: str) -> str:
+    bulunan = re.findall(r"commit[^0-9a-f]{0,14}?\b([0-9a-f]{7,40})\b", yorumlar, flags=re.IGNORECASE)
+    bulunan += re.findall(r"\b([0-9a-f]{7})\b \((?:düzeltme|yeniden)", yorumlar)
+    # Yeniden testin yapıldığı commit düzeltme commit'i değildir: "(etiket ..., commit d767802) retest".
+    retest = set(re.findall(r"commit ([0-9a-f]{7})\) retest", yorumlar))
+    return ", ".join(c for c in dict.fromkeys(bulunan) if c not in retest)
+
+
 def satir(h: dict) -> list[str]:
     b = bolumler(h["body"])
     bug_id = (re.match(r"(BUG-\d+)", h["title"]) or [None, f"#{h['number']}"])[1]
     yorumlar = "\n\n".join(h["comments"])
-    duzeltme = bul(b, "Düzeltme commit")
-    if h["comments"]:
-        duzeltme = yorumlar
-    commit = ", ".join(dict.fromkeys(re.findall(r"commit[^0-9a-f]{0,12}([0-9a-f]{7,40})", yorumlar)))
     durum = DURUM_ADI.get(etiket(h, "durum"), "Closed" if h["state"] == "CLOSED" else "New")
     return [bug_id, h["title"].split(":", 1)[-1].strip(), bul(b, "gereksinim"), bul(b, "Tespit"), bul(b, "Ortam"),
             bul(b, "Yeniden üretim"), bul(b, "Beklenen"), bul(b, "Gerçek"), etiket(h, "severity"),
             etiket(h, "priority"), ", ".join(h["assignees"]) or bul(b, "Sorumlu"), durum, bul(b, "Kanıt"),
-            bul(b, "Kök neden"), commit, duzeltme, h["createdAt"][:10], (h["closedAt"] or "")[:10], h["url"]]
+            bul(b, "Kök neden"), _commitler(yorumlar), _surum(yorumlar), _retest(yorumlar), yorumlar,
+            h["createdAt"][:10], (h["closedAt"] or "")[:10], h["url"]]
+
+
+SEVIYELER = ("critical", "high", "medium", "low")
+
+
+def _durum(h: dict) -> str:
+    return DURUM_ADI.get(etiket(h, "durum"), "Closed" if h["state"] == "CLOSED" else "New")
+
+
+def ozet_sayfasi(kitap: Workbook, hatalar: list[dict]) -> None:
+    """İkinci sayfa: severity ve duruma göre sayılar; açık ve ertelenmiş hatalar."""
+    sayfa = kitap.create_sheet("Özet")
+    durumlar = sorted({_durum(h) for h in hatalar})
+    satirlar = []
+    for sev in SEVIYELER:
+        grup = [h for h in hatalar if etiket(h, "severity") == sev]
+        satirlar.append([sev, len(grup)] + [sum(_durum(h) == d for h in grup) for d in durumlar])
+    satirlar.append(["Toplam", len(hatalar)] + [sum(_durum(h) == d for h in hatalar) for d in durumlar])
+    tablo_yaz(sayfa, ["Severity", "Hata sayısı", *durumlar], satirlar, [14, 12] + [12] * len(durumlar))
+    acik = [h for h in hatalar if h["state"] == "OPEN" or etiket(h, "durum") == "deferred"]
+    bas = len(satirlar) + 3
+    sayfa.cell(row=bas, column=1, value="Açık ve ertelenmiş hatalar")
+    if acik:
+        tablo_yaz(sayfa, ["Bug ID", "Başlık", "Durum"], [satir(h)[:2] + [_durum(h)] for h in acik],
+                  baslangic_satiri=bas + 1)
+    else:
+        sayfa.cell(row=bas + 1, column=1, value="Yok: bütün hatalar kapatıldı.")
 
 
 def main() -> None:
@@ -74,11 +123,13 @@ def main() -> None:
     hatalar = json.loads(KAYNAK.read_text("utf-8"))
     basliklar = ["Bug ID", "Başlık", "İlgili gereksinim ve test", "Tespit sürümü", "Ortam", "Yeniden üretim adımları",
                  "Beklenen sonuç", "Gerçek sonuç", "Severity", "Priority", "Sorumlu", "Durum", "Kanıt", "Kök neden",
-                 "Düzeltme commit'i", "Düzeltme, düzeltilen sürüm ve yeniden test", "Açılış", "Kapanış", "Issue"]
+                 "Düzeltme commit'i", "Düzeltilen sürüm", "Yeniden test sonucu", "Düzeltme ve yeniden test ayrıntısı",
+                 "Açılış", "Kapanış", "Issue"]
     kitap = Workbook()
     kitap.active.title = "Hata Kayıtları"
     tablo_yaz(kitap.active, basliklar, [satir(h) for h in hatalar],
-              [9, 40, 30, 18, 25, 40, 35, 45, 10, 9, 14, 11, 35, 35, 14, 60, 11, 11, 30])
+              [9, 40, 30, 18, 25, 40, 35, 45, 10, 9, 14, 11, 35, 35, 16, 12, 14, 60, 11, 11, 30])
+    ozet_sayfasi(kitap, hatalar)
     kitap.save(CIKTI)
     acik = sum(h["state"] == "OPEN" for h in hatalar)
     print(f"{CIKTI.relative_to(KOK)} yazıldı: {len(hatalar)} hata, {acik} açık, {len(hatalar) - acik} kapalı")
