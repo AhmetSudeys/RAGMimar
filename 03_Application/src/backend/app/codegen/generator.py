@@ -9,6 +9,8 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from app.services import openrouter
+
 KLASOR = Path(__file__).resolve().parent
 CEKIRDEK_DOSYASI = KLASOR / "core_packages.txt"
 
@@ -45,7 +47,9 @@ def _dugum(kayit: Mapping[str, Any] | None) -> dict[str, Any] | None:
     sinif = kayit["langchain_class"]
     return {"ad": kayit["name"], "yol": sinif, "sinif": sinif.rsplit(".", 1)[-1],
             "model": ozellikler.get("model"), "dagitim": kayit["deployment"],
-            "ozellikler": ozellikler, "env_vars": list(kayit["env_vars"])}
+            "ozellikler": ozellikler, "env_vars": list(kayit["env_vars"]),
+            "openrouter": openrouter.model_adi(kayit["env_vars"], ozellikler.get("model")),
+            "yalniz_openrouter": openrouter.yalniz_openrouter(kayit["env_vars"])}
 
 
 def _yukleyiciler(n1: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -61,8 +65,8 @@ def _arama(n5: Mapping[str, Any]) -> str:
     return "bm25" if tur == "sparse" else "hybrid"
 
 
-def _requirements(dugumler: Mapping[str, Any]) -> str:
-    satirlar = [d["paket"] for d in dugumler.values() if d]
+def _requirements(dugumler: Mapping[str, Any], ek: list[str]) -> str:
+    satirlar = [d["paket"] for d in dugumler.values() if d] + ek
     satirlar += CEKIRDEK_DOSYASI.read_text(encoding="utf-8").split()
     adlar: dict[str, str] = {}
     for satir in satirlar:
@@ -111,10 +115,14 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
     """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
     arama = _arama(dugumler["N5"])
-    requirements = _requirements(dugumler)
+    # OpenRouter seçeneği: N3 veya N7'nin OpenRouter karşılığı varsa kod OpenRouter'a da bağlanabilir.
+    openrouter_var = any(dugumler[ad] and dugumler[ad]["openrouter"] for ad in ("N3", "N7"))
+    requirements = _requirements(dugumler, [openrouter.PAKET] if openrouter_var else [])
+    env_vars = sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]})
     return {
         "proje_adi": proje_adi, "surum": surum, "params": dict(params), "n": dugumler,
-        "dolu": dolu, "env_vars": sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]}), "arama": arama,
+        "dolu": dolu, "env_vars": env_vars, "arama": arama, "openrouter_var": openrouter_var,
+        "openrouter_secenegi": openrouter_var and openrouter.ANAHTAR not in env_vars,
         "parca_dosyasi": arama in ("bm25", "hybrid"),
         "yukleyiciler": _yukleyiciler(dugumler["N1"]),
         "indeksleme": [ad for ad in dolu if ad in ("N1", "N2", "N3", "N4")],

@@ -47,10 +47,10 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 {% if n.N7.sinif == "ChatOllama" %}
 from langchain_ollama import ChatOllama
 {% endif %}
-{% if n.N7.sinif == "ChatOpenAI" %}
+{% if n.N7.sinif == "ChatOpenAI" or n.N7.openrouter %}
 from langchain_openai import ChatOpenAI
 {% endif %}
-{% if n.N3.sinif == "OpenAIEmbeddings" %}
+{% if n.N3.sinif == "OpenAIEmbeddings" or n.N3.openrouter %}
 from langchain_openai import OpenAIEmbeddings
 {% endif %}
 {% if n.N4.sinif == "PGVector" %}
@@ -67,6 +67,9 @@ from langchain_text_splitters import {{ "RecursiveCharacterTextSplitter" if n.N2
 load_dotenv()
 
 CONFIG_YOLU = Path(__file__).resolve().parent.parent / "config.yaml"
+{% if openrouter_var %}
+OPENROUTER_ADRESI = "https://openrouter.ai/api/v1"
+{% endif %}
 {% if n.N4.sinif == "Chroma" %}
 CHROMA_KLASORU = "data/chroma"
 {% elif n.N4.sinif == "FAISS" %}
@@ -116,12 +119,22 @@ def splitter(cfg):
 def embedding(cfg):
     """Embedding modelini kurar."""
     model = cfg["nodes"]["N3"]["model"]
+{% if n.N3.yalniz_openrouter %}
+    return OpenAIEmbeddings(model=model, api_key=os.environ["OPENROUTER_API_KEY"], base_url=OPENROUTER_ADRESI,
+                            check_embedding_ctx_length=False)
+{% else %}
+{% if n.N3.openrouter %}
+    if os.environ.get("OPENROUTER_API_KEY") and not os.environ.get({{ n.N3.env_vars[0] | py }}):
+        return OpenAIEmbeddings(model={{ n.N3.openrouter | py }}, api_key=os.environ["OPENROUTER_API_KEY"],
+                                base_url=OPENROUTER_ADRESI, check_embedding_ctx_length=False)
+{% endif %}
 {% if n.N3.sinif == "OpenAIEmbeddings" %}
     return OpenAIEmbeddings(model=model, api_key=os.environ["OPENAI_API_KEY"])
 {% elif n.N3.sinif == "CohereEmbeddings" %}
     return CohereEmbeddings(model=model, cohere_api_key=os.environ["COHERE_API_KEY"])
 {% else %}
     return HuggingFaceEmbeddings(model_name=model)
+{% endif %}
 {% endif %}
 
 
@@ -203,6 +216,14 @@ def reranker(cfg, getirici):
 def llm(cfg):
     """Yanıt üreten dil modelini kurar."""
     model = cfg["nodes"]["N7"]["model"]
+{% if n.N7.yalniz_openrouter %}
+    return ChatOpenAI(model=model, api_key=os.environ["OPENROUTER_API_KEY"], base_url=OPENROUTER_ADRESI)
+{% else %}
+{% if n.N7.openrouter %}
+    if os.environ.get("OPENROUTER_API_KEY") and not os.environ.get({{ n.N7.env_vars[0] | py }}):
+        return ChatOpenAI(model={{ n.N7.openrouter | py }}, api_key=os.environ["OPENROUTER_API_KEY"],
+                          base_url=OPENROUTER_ADRESI)
+{% endif %}
 {% if n.N7.sinif == "ChatOpenAI" %}
     return ChatOpenAI(model=model, api_key=os.environ["OPENAI_API_KEY"])
 {% elif n.N7.sinif == "ChatAnthropic" %}
@@ -210,4 +231,5 @@ def llm(cfg):
 {% else %}
     return ChatOllama(model=model, base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
                       num_ctx={{ n.N7.ozellikler.context_window }})
+{% endif %}
 {% endif %}
