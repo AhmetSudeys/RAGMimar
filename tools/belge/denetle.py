@@ -67,8 +67,10 @@ def denetle(yol: Path) -> list[str]:
             sorunlar += [f"{no}: {s}" for s in _satir_sorunlari(satir)]
     if not satirlar or not satirlar[0].startswith("# "):
         sorunlar.append("1: belge başlıkla başlamıyor")
+    if yol.name == "README.md":
+        return sorunlar  # README bir rapor değil, bilgi bloğu taşımaz.
     bas = " ".join(satirlar[:20])
-    sorunlar += [f"belge başı: '{a}' satırı yok" for a in BILGI_ALANLARI if f"<td>{a}</td>" not in bas]
+    sorunlar +=[f"belge başı: '{a}' satırı yok" for a in BILGI_ALANLARI if f"<td>{a}</td>" not in bas]
     return sorunlar
 
 

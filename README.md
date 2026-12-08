@@ -29,9 +29,18 @@ Ekibimiz bu projede geliştirici ve QA rolündedir. Dersin işveren aşamasında
 
 Geliştirme kuralları ve mimari kararlar [GELISTIRME.md](GELISTIRME.md) dosyasındadır.
 
+## Sürümler ve canlı ortam
+
+| Sürüm | İçerik | Commit |
+|---|---|---|
+| v1.0 | SRS v0.1'deki bütün gereksinimler | `4cd4133` |
+| v1.1 | v1.0 hatalarının düzeltmeleri ve CR-01 Deneme Alanı | `v1.1` etiketinin gösterdiği commit: `git rev-list -n 1 v1.1` |
+
+Sürüm notları GitHub Releases sayfasındadır. v1.1, ekibin Oracle Linux 9.8 ARM64 sunucusunda Docker Compose ile çalışır ve cloudflared tüneliyle dışarı açılır. Tünel adresi hesapsız olduğu için yeniden başlatmada değişebilir; güncel adres ve kurulu commit [06_Validation/UAT_Erisim.md](06_Validation/UAT_Erisim.md) dosyasındadır. Sunucu kurulumu [03_Application/SUNUCU.md](03_Application/SUNUCU.md) dosyasında anlatılır.
+
 ## Kurulum ve çalıştırma
 
-Gerekenler: Docker Desktop (Docker Compose dahil), Python 3.11 ve Git. Komutlar Windows PowerShell içindir.
+Gerekenler: Docker Compose ile birlikte Docker Desktop, Python 3.11 ve Git. Komutlar Windows PowerShell içindir.
 
 ### Ortam değişkenleri
 
@@ -60,6 +69,13 @@ Uygulama http://localhost:8080 adresinde açılır. Servisler:
 - **web:** Derlenmiş React arayüzü. nginx ile sunulur, `/api` isteklerini api servisine yönlendirir.
 
 Durdurmak için `docker compose down` kullanılır. Veritabanını da silmek için `docker compose down -v` kullanılır.
+
+Deneme Alanı gerçek sağlayıcıya bağlanır ve kullanıcının girdiği API anahtarını kullanır. Testlerde gerçek sağlayıcı çağrılmaz; sistem sahte sağlayıcıyla başlatılır:
+
+```powershell
+$env:DENEME_SAGLAYICI = "sahte"
+docker compose up -d --build
+```
 
 ### Yerelde test çalıştırma
 
@@ -99,6 +115,11 @@ docker compose exec api python -m app.cli create-admin --email yonetici@ornek.co
 | Birim ve entegrasyon, kapsamla | `pytest -m "(unit or integration) and not slow" --cov --cov-report=html --cov-report=xml` | Rapor `htmlcov/index.html` |
 | Kapsam eşikleri | `python ..\tools\kalite_kontrol.py kapsam coverage.xml` | Statement %80, branch %70 |
 | NFR-10 eşikleri | `python ..\tools\kalite_kontrol.py karmasiklik` | Fonksiyonların en az %95'i karmaşıklık 10 veya altı, Ruff 0 bulgu |
+| Sistem | `pytest -m system` | Çalışan sistem gerekir. Adres `BASE_URL`, varsayılan http://localhost:8080. Yönetici testleri için `RAGMIMAR_YONETICI_EPOSTA` ve `RAGMIMAR_YONETICI_PAROLA`, kilitleme testi için `RAGMIMAR_KILIT_EPOSTA` ve `RAGMIMAR_KILIT_PAROLA` ortam değişkenleri; değerler repoya yazılmaz |
+| Arayüz akışları | `playwright install chromium`, sonra `pytest -m system` | Playwright testleri aynı sistem testleri arasındadır ve gerçek tarayıcıda çalışır |
+| Güvenlik | `pytest -m security` | Yalnızca ekibin kendi ortamında çalıştırılır |
+| Performans | Sunucuda `sh tools/perf_calistir.sh` ya da GitHub Actions'ta `performans` iş akışı | Locust ile 20 kullanıcı, 5 dakika; sonuçlar `05_Dynamic_Testing/performans/` |
+| Statik analiz | Repo kökünde `.\tools\statik_analiz.ps1 HEAD` | Ruff, Radon, ESLint, jscpd, pip-audit, npm audit; ham çıktılar `04_Static_Verification/ham/` |
 
 Her otomatik test, `02_Test_Planning/kaynak/test_cases.yaml` içindeki ID'sini `@pytest.mark.tc("TC-UT-05")` işaretiyle taşır; ID JUnit çıktısına da yazılır.
 
@@ -122,6 +143,11 @@ Test sonuçları `test-results/junit.xml` dosyasına, kapsam raporu `htmlcov/` k
 | Test_Cases.xlsx | `py -3.11 tools/xlsx/test_cases.py` |
 | Traceability_Matrix.xlsx | `py -3.11 tools/xlsx/rtm.py` |
 | Risk_Analysis.xlsx | `py -3.11 tools/xlsx/risk_analysis.py` |
+| Test sonuçlarını yürütme kaydına işlemek | `py -3.11 tools/xlsx/sonuc_isle.py v1.1` |
+| Bug_Report.xlsx, GitHub Issues'tan | `py -3.11 tools/xlsx/bug_report.py --guncelle` |
+| Kalite metrikleri | `py -3.11 tools/metrikler.py` |
+| Belgelerin yazım denetimi | `py -3.11 tools/belge/denetle.py` |
+| Teslim kontrol listesi | `py -3.11 tools/teslim_kontrol.py` |
 
 Excel dosyaları elle düzenlenmez; kaynakları `02_Test_Planning/kaynak/` altındaki yaml dosyalarıdır.
 
@@ -132,21 +158,24 @@ Excel dosyaları elle düzenlenmez; kaynakları `02_Test_Planning/kaynak/` altı
 | Backend | Python 3.11, FastAPI 0.165, SQLAlchemy 2.1, Alembic 1.20, Pydantic 2.14, psycopg 3.3, PyJWT 2.15, bcrypt 5.1, APScheduler 3.11, Jinja2 3.1 |
 | Veritabanı | PostgreSQL 16 |
 | Frontend | React 18.3, TypeScript 6.0, Vite 8.4, @xyflow/react 13.0 |
-| Test | pytest 9.2, pytest-cov 7.1, httpx 0.29 |
-| Statik analiz | Ruff 0.17 (Bandit kuralları dahil), Radon 6.0, ESLint, gitleaks |
-| Çalıştırma ve CI | Docker Compose, GitHub Actions |
+| Test | pytest 9.2, pytest-cov 7.1, httpx 0.29, Playwright 1.65, Locust 2.48 |
+| Statik analiz | Ruff 0.17.6, Bandit kuralları dahil; Radon 6.0.1; ESLint 10.16; jscpd 4.0.5; pip-audit 2.9.0; npm audit; gitleaks 8.30.1 |
+| Çalıştırma ve CI | Docker Compose, GitHub Actions, nginx, cloudflared |
+| Belge üretimi | Node.js ile Markdown'dan PDF; openpyxl ile Excel |
 
 Tam sürümler `03_Application/src/backend/requirements*.txt` ve `03_Application/src/frontend/package.json` dosyalarındadır.
 
 ## Belgeler
 
-| Belge | Yer |
+| Klasör | Teslim belgeleri |
 |---|---|
-| Gereksinimler (SRS, User Stories, Use Case, Vision) | [01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama) |
-| Test planı, risk analizi, test tasarımı, test case'ler, izlenebilirlik matrisi | [02_Test_Planning](02_Test_Planning) |
-| Statik doğrulama raporları | [04_Static_Verification](04_Static_Verification) |
-| Dinamik test raporları ve kanıtlar | [05_Dynamic_Testing](05_Dynamic_Testing) |
-| UAT | [06_Validation](06_Validation) |
-| Hata yönetimi | [07_Defect_Management](07_Defect_Management) |
-| Genel değerlendirme | [08_Final_Assessment](08_Final_Assessment) |
-| Geliştirme kılavuzu ve yorum kararları | [GELISTIRME.md](GELISTIRME.md) |
+| 01_Requirements | [SRS](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/SRS.pdf), [User Stories](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/User_Stories.pdf), [Use Case](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/Use_Case_Specs.pdf), [Vision](01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/Project_Vision.pdf) |
+| 02_Test_Planning | [Software_Test_Plan.pdf](02_Test_Planning/Software_Test_Plan.pdf), [Test_Design.pdf](02_Test_Planning/Test_Design.pdf), [Risk_Analysis.xlsx](02_Test_Planning/Risk_Analysis.xlsx), [Test_Cases.xlsx](02_Test_Planning/Test_Cases.xlsx), [Traceability_Matrix.xlsx](02_Test_Planning/Traceability_Matrix.xlsx), [Test_Data](02_Test_Planning/Test_Data) |
+| 04_Static_Verification | [Code_Review_Report.pdf](04_Static_Verification/Code_Review_Report.pdf), [Static_Analysis_Report.pdf](04_Static_Verification/Static_Analysis_Report.pdf) |
+| 05_Dynamic_Testing | [Unit_Test_Report.pdf](05_Dynamic_Testing/Unit_Test_Report.pdf), [Integration_Test_Report.pdf](05_Dynamic_Testing/Integration_Test_Report.pdf), [System_Test_Report.pdf](05_Dynamic_Testing/System_Test_Report.pdf), [Coverage_Report](05_Dynamic_Testing/Coverage_Report) |
+| 06_Validation | UAT_Report.pdf, işveren grubunun UAT sonuç formu geldikten sonra eklenecek; [UAT_Paketi.md](06_Validation/UAT_Paketi.md), [kullanılabilirlik kayıtları](06_Validation/kullanilabilirlik) |
+| 07_Defect_Management | [Bug_Report.xlsx](07_Defect_Management/Bug_Report.xlsx), [Change_Request.pdf](07_Defect_Management/Change_Request.pdf), [Regression_Test_Report.pdf](07_Defect_Management/Regression_Test_Report.pdf) |
+| 08_Final_Assessment | [Quality_Metrics_Report.pdf](08_Final_Assessment/Quality_Metrics_Report.pdf), [VV_Summary_Report.pdf](08_Final_Assessment/VV_Summary_Report.pdf), [AI_Usage_Declaration.pdf](08_Final_Assessment/AI_Usage_Declaration.pdf), [Individual_Contributions_Ahmet.pdf](08_Final_Assessment/Individual_Contributions_Ahmet.pdf), [Individual_Contributions_Hakan.pdf](08_Final_Assessment/Individual_Contributions_Hakan.pdf) |
+| .github/workflows | backend.yml, frontend.yml, guvenlik.yml, deploy.yml, performans.yml |
+
+Her PDF'in Markdown kaynağı aynı klasörün `kaynak/` alt klasöründedir. Geliştirme kılavuzu ve yorum kararları [GELISTIRME.md](GELISTIRME.md) dosyasındadır.
