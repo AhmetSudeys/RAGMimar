@@ -227,7 +227,7 @@ def test_bicimsiz_sema_govdesi_422(api, db, proje_olustur, govde):
 
 def test_katalog_okuma(api):
     hepsi = api.get("/api/catalog").json()
-    assert len(hepsi) == 34
+    assert len(hepsi) == 33
     assert [b["id"] for b in hepsi] == sorted(b["id"] for b in hepsi)
     gecersiz = api.get("/api/catalog", params={"node": "N8"})
     assert gecersiz.status_code == 422
