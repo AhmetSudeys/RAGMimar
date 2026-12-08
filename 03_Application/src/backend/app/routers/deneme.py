@@ -1,7 +1,8 @@
 """Deneme Alanı uç noktaları (CR-01: FR-24-FR-28, BR-14, BR-15, NFR-13; GELISTIRME.md 15.3).
 
 Sözleşme:
-- GET    /api/p/{belirtec}/deneme/uygunluk            uygunluk, nedenler, bilgiler, gerekli anahtar adları
+- GET    /api/p/{belirtec}/deneme/uygunluk            uygunluk, nedenler, bilgiler, gerekli anahtar adları ve
+                                                      OpenRouter seçeneğinde istenecek anahtar adları
 - POST   /api/p/{belirtec}/deneme                     multipart: "dosyalar" (1-5 dosya) ve "anahtarlar" (JSON nesnesi,
                                                       ad -> değer); 202 ve oturum kimliği
 - GET    /api/p/{belirtec}/deneme/{oturum}            durum, adım, hata
@@ -28,7 +29,7 @@ from app.errors import (
 )
 from app.models import Project
 from app.routers.deps import DbOturumu, OkunanProje
-from app.services import versions
+from app.services import openrouter, versions
 from app.services.deneme import hat, oturumlar, saglayicilar, uygunluk
 from app.services.deneme.oturumlar import Oturum, yonetici
 from app.services.deneme.saglayicilar import DenemeBileseni
@@ -68,7 +69,7 @@ def deneme_uygunlugu(proje: OkunanProje, db: DbOturumu) -> dict[str, Any]:
     """FR-24 ve FR-26: düğmenin etkinliği, nedenler, FAISS bilgisi ve girilecek anahtar adları."""
     sonuc, *_ = _uygunluk(db, proje)
     return {"uygun": sonuc.uygun, "nedenler": sonuc.nedenler, "bilgiler": sonuc.bilgiler,
-            "gerekli_anahtarlar": sonuc.gerekli_anahtarlar}
+            "gerekli_anahtarlar": sonuc.gerekli_anahtarlar, "openrouter_anahtarlari": sonuc.openrouter_anahtarlari}
 
 
 async def _dosyalari_oku(dosyalar: list[UploadFile]) -> tuple[list[hat.YuklenenDosya], int]:
@@ -83,8 +84,10 @@ async def _dosyalari_oku(dosyalar: list[UploadFile]) -> tuple[list[hat.YuklenenD
     return okunan, toplam
 
 
-def _anahtar_hatalari(ham: str, gerekli: list[str]) -> tuple[dict[str, str], list[dict[str, Any]]]:
-    """FR-26: gerekli bütün anahtarlar dolu olmalı. Hata ayrıntısında değer değil yalnızca ad geçer."""
+def _anahtar_hatalari(ham: str, gerekli: list[str],
+                      openrouter_ile: list[str]) -> tuple[dict[str, str], list[dict[str, Any]]]:
+    """FR-26: gerekli bütün anahtarlar ya da OpenRouter seçeneğinin istediği bütün anahtarlar dolu olmalı.
+    Hata ayrıntısında değer değil yalnızca ad geçer."""
     try:
         verilen = json.loads(ham)
     except json.JSONDecodeError:
@@ -92,10 +95,14 @@ def _anahtar_hatalari(ham: str, gerekli: list[str]) -> tuple[dict[str, str], lis
     if not isinstance(verilen, dict) or not all(isinstance(v, str) for v in verilen.values()):
         return {}, [{"field": "anahtarlar", "rule": "FR-26",
                      "message": "anahtarlar, anahtar adından değere giden bir JSON nesnesi olmalıdır."}]
-    eksik = [ad for ad in gerekli if not verilen.get(ad, "").strip()]
-    hatalar = [{"field": f"anahtarlar.{ad}", "rule": "FR-26", "message": f"{ad} anahtarı girilmelidir."}
-               for ad in eksik]
-    return {ad: verilen[ad].strip() for ad in gerekli if ad not in eksik}, hatalar
+    secenekler = [gerekli, openrouter_ile] if openrouter_ile else [gerekli]
+    tam = next((s for s in secenekler if all(verilen.get(ad, "").strip() for ad in s)), None)
+    if tam is not None:
+        return {ad: verilen[ad].strip() for ad in tam}, []
+    # OpenRouter anahtarı girildiyse eksikler o seçeneğe göre söylenir.
+    istenen = openrouter_ile if openrouter_ile and verilen.get(openrouter.ANAHTAR, "").strip() else gerekli
+    return {}, [{"field": f"anahtarlar.{ad}", "rule": "FR-26", "message": f"{ad} anahtarı girilmelidir."}
+                for ad in istenen if not verilen.get(ad, "").strip()]
 
 
 @router.post("/p/{belirtec}/deneme", status_code=status.HTTP_202_ACCEPTED)
@@ -113,7 +120,8 @@ async def deneme_ac(proje: OkunanProje, db: DbOturumu,
                        [{"field": "sema", "rule": "BR-14", "message": n} for n in sonuc.nedenler])
     okunan, toplam = await _dosyalari_oku(dosyalar or [])
     hatalar = hat.dosya_hatalari(okunan, toplam, bilesenler["N1"].attributes.get("formats", []))
-    temiz_anahtarlar, anahtar_hatalari = _anahtar_hatalari(anahtarlar, sonuc.gerekli_anahtarlar)
+    temiz_anahtarlar, anahtar_hatalari = _anahtar_hatalari(anahtarlar, sonuc.gerekli_anahtarlar,
+                                                             sonuc.openrouter_anahtarlari)
     if hatalar or anahtar_hatalari:
         raise ApiError(422, VALIDATION_ERROR, "Deneme başlatılamadı.", hatalar + anahtar_hatalari)
     try:

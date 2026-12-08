@@ -221,3 +221,40 @@ def test_gercek_saglayici_kurulumu_ve_hata_cevirisi(monkeypatch):
         saglayicilar.cagir(lambda: (_ for _ in ()).throw(SunucuHatasi("anahtar sk-gizli-1 ile istek başarısız")))
     assert str(yakalanan.value) == "SunucuHatasi"
     assert saglayicilar.cagir(lambda: 42) == 42
+
+
+OR_BGE = DenemeBileseni("N3", "BGE-M3 (OpenRouter)", "langchain_openai.OpenAIEmbeddings", "api",
+                        {"model": "baai/bge-m3"}, ("OPENROUTER_API_KEY",))
+OR_LLAMA = DenemeBileseni("N7", "Llama 3.1 8B (OpenRouter)", "langchain_openai.ChatOpenAI", "api",
+                          {"model": "meta-llama/llama-3.1-8b-instruct"}, ("OPENROUTER_API_KEY",))
+
+
+@pytest.mark.tc("TC-UT-94")
+def test_openrouter_secenegi_anahtar_listesi():
+    # OpenAI modellerinin OpenRouter karşılığı var; Cohere reranker'ın yok, onun anahtarı yine istenir.
+    sonuc = uygunluk.evaluate(_sema(N6=COHERE_RR), "GEÇERLİ")
+    assert sonuc.gerekli_anahtarlar == ["COHERE_API_KEY", "OPENAI_API_KEY"]
+    assert sonuc.openrouter_anahtarlari == ["COHERE_API_KEY", "OPENROUTER_API_KEY"]
+    # Yalnızca OpenRouter bileşenleri: iki liste aynı olacağı için seçenek sunulmaz.
+    sonuc = uygunluk.evaluate(_sema(N3=OR_BGE, N7=OR_LLAMA), "GEÇERLİ")
+    assert sonuc.uygun and sonuc.gerekli_anahtarlar == ["OPENROUTER_API_KEY"] and sonuc.openrouter_anahtarlari == []
+
+
+def test_openrouter_baglantisi(monkeypatch):
+    from langchain_openai import OpenAIEmbeddings
+
+    from app.services import openrouter
+    from app.services.deneme import saglayicilar
+
+    monkeypatch.setattr(saglayicilar, "sahte_mi", lambda: False)
+    claude = DenemeBileseni("N7", "Claude Sonnet", "langchain_anthropic.ChatAnthropic", "api",
+                            {"model": "claude-sonnet-4-5"}, ("ANTHROPIC_API_KEY",))
+    yalniz_or = {"OPENROUTER_API_KEY": "or-1"}
+    assert saglayicilar._baglanti(claude, yalniz_or) == ("anthropic/claude-sonnet-4.5", "or-1", openrouter.URL)
+    # Kendi anahtarı verilmişse doğrudan sağlayıcıya gidilir.
+    ikisi = {"ANTHROPIC_API_KEY": "a-1", **yalniz_or}
+    assert saglayicilar._baglanti(claude, ikisi) == ("claude-sonnet-4-5", "a-1", None)
+    assert saglayicilar._baglanti(OR_LLAMA, yalniz_or)[2] == openrouter.URL
+    emb = saglayicilar.embedding_kur(OPENAI_EMB, yalniz_or)
+    assert isinstance(emb, OpenAIEmbeddings)
+    assert (emb.model, emb.openai_api_base) == ("openai/text-embedding-3-small", openrouter.URL)

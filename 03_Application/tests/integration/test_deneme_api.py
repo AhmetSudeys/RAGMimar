@@ -12,7 +12,7 @@ def test_uctan_uca_oturum(api, deneme_projesi):
     belirtec = deneme_projesi()
     uygunluk = api.get(f"/api/p/{belirtec}/deneme/uygunluk").json()
     assert uygunluk == {"uygun": True, "nedenler": [], "bilgiler": ["Deneme sırasında bellek içi FAISS kullanılacak."],
-                        "gerekli_anahtarlar": ["OPENAI_API_KEY"]}
+                        "gerekli_anahtarlar": ["OPENAI_API_KEY"], "openrouter_anahtarlari": ["OPENROUTER_API_KEY"]}
 
     acilis = deneme_ac(api, belirtec)
     assert acilis.status_code == 202
@@ -78,6 +78,19 @@ def test_eksik_anahtar_ve_dosya_hatalari_422(api, deneme_projesi):
     assert "10.485.760" in deneme_ac(api, belirtec, dosyalar=buyuk).json()["details"][0]["message"]
     assert api.post(f"/api/p/{belirtec}/deneme", files=[("dosyalar", ("a.txt", b"a", "text/plain"))],
                     data={"anahtarlar": "liste"}).status_code == 422
+
+
+@pytest.mark.tc("TC-IT-34")
+def test_openrouter_anahtari_tek_basina_yeter(api, deneme_projesi):
+    belirtec = deneme_projesi()
+    dosya = [("dosyalar", ("a.txt", b"Kedi mama saatleri sabah yedi.", "text/plain"))]
+    bos = api.post(f"/api/p/{belirtec}/deneme", files=dosya, data={"anahtarlar": '{"OPENROUTER_API_KEY": " "}'})
+    assert [d["field"] for d in bos.json()["details"]] == ["anahtarlar.OPENAI_API_KEY"]
+    yanit = api.post(f"/api/p/{belirtec}/deneme", files=dosya, data={"anahtarlar": '{"OPENROUTER_API_KEY": "or-1"}'})
+    assert yanit.status_code == 202
+    oturum = yanit.json()["oturum"]
+    assert durum_bekle(api, belirtec, oturum)["durum"] == "HAZIR"
+    assert api.delete(f"/api/p/{belirtec}/deneme/{oturum}").status_code == 204
 
 
 @pytest.mark.tc("TC-IT-35")
