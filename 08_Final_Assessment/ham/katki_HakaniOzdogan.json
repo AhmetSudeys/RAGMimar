@@ -1,0 +1,637 @@
+{
+  "kullanici": "HakaniOzdogan",
+  "commit_sayisi": 76,
+  "ilk_commit": "2026-12-06T14:32:21+03:00",
+  "son_commit": "2026-12-08T15:45:56+03:00",
+  "klasorlere_gore_commit": {
+    "03_Application": 24,
+    "02_Test_Planning": 18,
+    "tools": 15,
+    "03_Application/src/backend": 15,
+    "03_Application/src/frontend": 14,
+    "05_Dynamic_Testing": 7,
+    "06_Validation": 4,
+    ".github": 3,
+    ".gitignore": 2,
+    "04_Static_Verification": 2,
+    "GELISTIRME.md": 1,
+    "README.md": 1,
+    "07_Defect_Management": 1
+  },
+  "commitler": [
+    {
+      "hash": "0886200",
+      "tarih": "2026-12-06T14:32:21+03:00",
+      "konu": "Test_Cases.xlsx üreten betik eklendi"
+    },
+    {
+      "hash": "e64c00d",
+      "tarih": "2026-12-06T14:32:21+03:00",
+      "konu": "Test tasarımı belgesi EP, BVA, karar tablosu, durum geçişi ve hata tahminiyle yazıldı"
+    },
+    {
+      "hash": "95254a9",
+      "tarih": "2026-12-06T14:32:21+03:00",
+      "konu": "Künye, güvenlik yükü, JSON içe aktarma ve NFR-03 şema seti test verileri eklendi"
+    },
+    {
+      "hash": "1c77502",
+      "tarih": "2026-12-06T14:32:21+03:00",
+      "konu": "Test case tanımları ve UAT senaryoları eklendi"
+    },
+    {
+      "hash": "ed99ee9",
+      "tarih": "2026-12-06T14:32:21+03:00",
+      "konu": "Gereksinim listesi SRS izlenebilirlik tablosundan eklendi"
+    },
+    {
+      "hash": "e35686f",
+      "tarih": "2026-12-06T14:32:22+03:00",
+      "konu": "İzlenebilirlik matrisini üreten betik eklendi"
+    },
+    {
+      "hash": "a195db4",
+      "tarih": "2026-12-06T14:39:26+03:00",
+      "konu": "TC-UT-20 karar tablosu K6'ya indirildi, her api bileşen kontrolü TC-UT-76'ya taşındı (inceleme bulgusu 2)"
+    },
+    {
+      "hash": "6aa63c1",
+      "tarih": "2026-12-06T14:39:40+03:00",
+      "konu": "BR-03 testine api dağıtımlı vektör deposu eklendi (inceleme bulgusu 1)"
+    },
+    {
+      "hash": "5284110",
+      "tarih": "2026-12-06T14:39:58+03:00",
+      "konu": "TASLAK projede künye güncellemesi durum geçişi testine eklendi (inceleme bulgusu 3)"
+    },
+    {
+      "hash": "077bc8f",
+      "tarih": "2026-12-06T15:05:21+03:00",
+      "konu": "R-17 ve R-18 P2 olduğu için TC-IT-30 ve TC-US-01 önceliği Orta yapıldı"
+    },
+    {
+      "hash": "84b021d",
+      "tarih": "2026-12-06T15:42:26+03:00",
+      "konu": "Giriş ekranına React Flow ile RAG tanıtım şeması ve aşama açıklama paneli eklendi"
+    },
+    {
+      "hash": "8eae599",
+      "tarih": "2026-12-06T15:42:26+03:00",
+      "konu": "Yönlendirme, yer tutucu sayfalar ve Proje bulunamadı sayfası eklendi"
+    },
+    {
+      "hash": "77dbf7e",
+      "tarih": "2026-12-06T15:42:26+03:00",
+      "konu": "Backend veri yapılarının tipleri ve standart hata gövdesini ayrıştıran API istemcisi eklendi"
+    },
+    {
+      "hash": "134da1f",
+      "tarih": "2026-12-06T15:42:26+03:00",
+      "konu": "Frontend iskeleti Vite, React 18, TypeScript ve ESLint ile kuruldu"
+    },
+    {
+      "hash": "8f56273",
+      "tarih": "2026-12-06T15:50:20+03:00",
+      "konu": "Web imajı için Dockerfile ve belirteci loglarda maskeleyen nginx yapılandırması eklendi"
+    },
+    {
+      "hash": "dea1491",
+      "tarih": "2026-12-06T15:50:20+03:00",
+      "konu": "Akış şeması açık temaya sabitlendi, N4 ile N5 bağlantısı düzeltildi"
+    },
+    {
+      "hash": "ad7233a",
+      "tarih": "2026-12-06T15:50:33+03:00",
+      "konu": "Şema zemini CSS ile açık renge sabitlendi"
+    },
+    {
+      "hash": "d39500d",
+      "tarih": "2026-12-06T16:03:09+03:00",
+      "konu": "Frontend CI eklendi: npm ci, ESLint, tip kontrolü ve derleme"
+    },
+    {
+      "hash": "da04781",
+      "tarih": "2026-12-06T16:28:51+03:00",
+      "konu": "Alternatif sıralamasında eksik q harfi Türk alfabesine eklendi (FR-12)"
+    },
+    {
+      "hash": "92a39a2",
+      "tarih": "2026-12-06T16:29:49+03:00",
+      "konu": "Seed testleri eklendi, eski cli testi ve otomasyon yolları güncellendi"
+    },
+    {
+      "hash": "c83e1f6",
+      "tarih": "2026-12-06T16:29:49+03:00",
+      "konu": "Seed yükleyici, cli seed komutu (--perf, --bos-ise) ve başlangıçta boşsa seed eklendi"
+    },
+    {
+      "hash": "84cae58",
+      "tarih": "2026-12-06T16:29:49+03:00",
+      "konu": "Katalog paketlerini Docker'da kurup sınıf yollarını doğrulayan araç ve sonucu eklendi (35/35)"
+    },
+    {
+      "hash": "690fce8",
+      "tarih": "2026-12-06T16:29:49+03:00",
+      "konu": "Başlangıç kataloğu (28 bileşen), 3 hazır şablon ve çekirdek paket listesi eklendi"
+    },
+    {
+      "hash": "44072a7",
+      "tarih": "2026-12-06T16:29:50+03:00",
+      "konu": "Test verisindeki bileşen kimlikleri seed kimlikleriyle güncellendi"
+    },
+    {
+      "hash": "bcb3855",
+      "tarih": "2026-12-06T16:37:53+03:00",
+      "konu": "Şablon kabul testi kural motoruyla tamamlandı (TC-UT-74, AC-03.1, AC-03.3)"
+    },
+    {
+      "hash": "71001cd",
+      "tarih": "2026-12-06T16:41:49+03:00",
+      "konu": "P05'in karşılığı olmayan 17 birim testi test_cases.yaml'a eklendi (TC-UT-77..93)"
+    },
+    {
+      "hash": "1a3be1e",
+      "tarih": "2026-12-06T16:50:49+03:00",
+      "konu": "Kod üretici birim testleri eklendi (TC-UT-65..69, TC-UT-72)"
+    },
+    {
+      "hash": "9939cdd",
+      "tarih": "2026-12-06T16:50:49+03:00",
+      "konu": "Kod üretici çekirdeği ve 8 dosyalık Jinja2 şablonları eklendi (FR-14)"
+    },
+    {
+      "hash": "cf93711",
+      "tarih": "2026-12-06T16:50:50+03:00",
+      "konu": "Üretilen paketleri yazan ve Docker'da build eden betikler eklendi, Minimum şablonu build kanıtı"
+    },
+    {
+      "hash": "1121262",
+      "tarih": "2026-12-06T16:50:50+03:00",
+      "konu": "30 şemalık set ile üretilen kodun sözdizimi ve gizli değer testleri eklendi (TC-UT-70, TC-UT-71)"
+    },
+    {
+      "hash": "75c48ef",
+      "tarih": "2026-12-06T16:51:11+03:00",
+      "konu": "Docker doğrulama betiği üretilen klasör yoksa hata verip duruyor"
+    },
+    {
+      "hash": "bfc2269",
+      "tarih": "2026-12-06T17:06:03+03:00",
+      "konu": "Aynı içerikli künye kaydı KOD_ÜRETİLDİ durumunu bozmuyor (Y-26)"
+    },
+    {
+      "hash": "1d5e475",
+      "tarih": "2026-12-06T17:10:23+03:00",
+      "konu": "Üretilen Dockerfile yalnızca uygulama dosyalarını kopyalıyor; üretilen paketler CI'da gitleaks ile taranıyor (NFR-04)"
+    },
+    {
+      "hash": "e219fc9",
+      "tarih": "2026-12-06T17:19:06+03:00",
+      "konu": "Minimum şablonu docker build kanıtı yeni Dockerfile ile yenilendi (AC-08.2)"
+    },
+    {
+      "hash": "fa6fcc5",
+      "tarih": "2026-12-06T17:22:55+03:00",
+      "konu": "TC-UT-75 test verisi pasif bileşen olarak N1 şeklinde güncellendi"
+    },
+    {
+      "hash": "5be77a5",
+      "tarih": "2026-12-06T17:35:49+03:00",
+      "konu": "Proje künyesi formu, proje bağlantısı penceresi ve JSON içe aktarma eklendi (FR-05, FR-22)"
+    },
+    {
+      "hash": "6f548a9",
+      "tarih": "2026-12-06T17:35:49+03:00",
+      "konu": "Frontend tipleri API yanıtlarıyla eşlendi, dosya yükleme ve indirme yardımcıları eklendi"
+    },
+    {
+      "hash": "ba0161b",
+      "tarih": "2026-12-06T17:35:50+03:00",
+      "konu": "Şema editörü eklendi: akış, bileşen paneli, parametreler, bulgular, şablonlar, sürüm geçmişi, dışa aktarma ve künye (FR-06, FR-08-FR-13, FR-19-FR-21, FR-23)"
+    },
+    {
+      "hash": "21c3514",
+      "tarih": "2026-12-06T17:43:02+03:00",
+      "konu": "Kod üretim uç noktalarına entegrasyon testleri eklendi (TC-IT-17-TC-IT-20)"
+    },
+    {
+      "hash": "90d0482",
+      "tarih": "2026-12-06T17:43:02+03:00",
+      "konu": "Kod üretim, dosya önizleme ve ZIP uç noktaları eklendi (FR-14, FR-15, FR-16, Y-27)"
+    },
+    {
+      "hash": "2b1466d",
+      "tarih": "2026-12-06T17:46:55+03:00",
+      "konu": "Kod önizleme ve ZIP indirme ekranı eklendi (FR-14, FR-15, FR-16)"
+    },
+    {
+      "hash": "ebf8827",
+      "tarih": "2026-12-06T17:46:56+03:00",
+      "konu": "Yönetici giriş, katalog yönetimi ve parola değiştirme ekranları eklendi (FR-01-FR-03, FR-17, FR-18)"
+    },
+    {
+      "hash": "e4878de",
+      "tarih": "2026-12-06T17:57:13+03:00",
+      "konu": "README'deki tools yollarında sekmeye dönüşen ters bölü düzeltildi"
+    },
+    {
+      "hash": "432aabe",
+      "tarih": "2026-12-06T17:57:39+03:00",
+      "konu": "Kalıcılık testi yarıda kalsa da oluşturduğu projeleri siliyor"
+    },
+    {
+      "hash": "ae0f493",
+      "tarih": "2026-12-06T18:01:42+03:00",
+      "konu": "Uçtan uca API sistem testleri eklendi (TC-ST-01-TC-ST-12, TC-ST-18)"
+    },
+    {
+      "hash": "0ed50e5",
+      "tarih": "2026-12-06T18:08:11+03:00",
+      "konu": "Üretilen kodun docker build testi ve çalıştırma talimatı eklendi (TC-ST-20)"
+    },
+    {
+      "hash": "d96b646",
+      "tarih": "2026-12-06T18:08:11+03:00",
+      "konu": "Playwright arayüz testleri eklendi (G1-G3, TC-ST-13-17, 19, 21, NFR-07)"
+    },
+    {
+      "hash": "0395c8e",
+      "tarih": "2026-12-06T18:36:20+03:00",
+      "konu": "Oracle sunucusuna kurulum ve main'e bağlı otomatik deploy eklendi"
+    },
+    {
+      "hash": "c5c16ab",
+      "tarih": "2026-12-06T18:40:24+03:00",
+      "konu": "Deploy tünel konteynerini yeniden başlatmıyor, genel adres sabit kalıyor"
+    },
+    {
+      "hash": "64f635e",
+      "tarih": "2026-12-07T12:04:43+03:00",
+      "konu": "Deploy sağlık kontrolü 60 saniye bekliyor, başarısızsa deploy hata veriyor"
+    },
+    {
+      "hash": "a554a67",
+      "tarih": "2026-12-07T12:04:43+03:00",
+      "konu": "Sunucu servislerine bellek, işlemci, log sınırı ve yeniden başlatma kuralı eklendi"
+    },
+    {
+      "hash": "acf66c2",
+      "tarih": "2026-12-07T12:05:55+03:00",
+      "konu": "UAT erişim bilgisi eklendi: adres, sürüm ve sunucu ortamı"
+    },
+    {
+      "hash": "442ec79",
+      "tarih": "2026-12-07T12:05:55+03:00",
+      "konu": "SUNUCU.md'ye kurulum, güncelleme, yedek, geri yükleme, log, kaynak ve kaldırma bölümleri eklendi"
+    },
+    {
+      "hash": "3a8d4c9",
+      "tarih": "2026-12-07T12:29:38+03:00",
+      "konu": "Güvenlik testleri eklendi: belirteç tahmini, kilit, sahte JWT, gizlilik, girdi yükleri, hata sızıntısı"
+    },
+    {
+      "hash": "14fa067",
+      "tarih": "2026-12-07T12:33:59+03:00",
+      "konu": "TC-SEC-05 eklendi: 9 XSS yükü editörde, kod önizlemede ve katalogda betik çalıştırmıyor"
+    },
+    {
+      "hash": "ada84eb",
+      "tarih": "2026-12-07T12:34:24+03:00",
+      "konu": "Üretilen 30 paketi gitleaks ile tarayan betik ve v1.0 sonucu eklendi: 0 bulgu"
+    },
+    {
+      "hash": "8235452",
+      "tarih": "2026-12-07T12:36:59+03:00",
+      "konu": "Yük testleri eklendi: NFR-01 ve NFR-02 için Locust senaryoları, hazırlık ve sunucuda çalıştırma betiği"
+    },
+    {
+      "hash": "75bf128",
+      "tarih": "2026-12-07T12:50:59+03:00",
+      "konu": "Güvenlik ve yük testleri için çalıştırma talimatları eklendi"
+    },
+    {
+      "hash": "a390f38",
+      "tarih": "2026-12-07T12:52:00+03:00",
+      "konu": "v1.0 performans ölçümleri (NFR-01, NFR-02 geçti) ve güvenlik testi sonuçları eklendi"
+    },
+    {
+      "hash": "f37e498",
+      "tarih": "2026-12-07T13:03:04+03:00",
+      "konu": "v1.0 test sonuçları yürütme kaydına ve Excel dosyalarına işlendi: 151 Pass, 1 Fail, 5 Not Run"
+    },
+    {
+      "hash": "9d149bc",
+      "tarih": "2026-12-07T13:04:42+03:00",
+      "konu": "Bug_Report.xlsx GitHub Issues'taki hata kayıtlarından üretiliyor (BUG-01-BUG-06)"
+    },
+    {
+      "hash": "5e661be",
+      "tarih": "2026-12-07T13:06:11+03:00",
+      "konu": "UAT paketi ve sonuç formu eklendi: 6 senaryo, User Stories'ten birebir 25 kabul kriteri"
+    },
+    {
+      "hash": "78d337a",
+      "tarih": "2026-12-07T13:07:22+03:00",
+      "konu": "v1.0'da Not Run kalan testler için elle yürütme formu eklendi"
+    },
+    {
+      "hash": "588d30e",
+      "tarih": "2026-12-07T13:07:22+03:00",
+      "konu": "Kullanılabilirlik testi materyalleri ve özet betiği eklendi (NFR-09)"
+    },
+    {
+      "hash": "a391bdc",
+      "tarih": "2026-12-07T13:14:29+03:00",
+      "konu": "Statik analiz betikleri eklendi ve v1.0 ölçüldü: tek bulgu generate karmaşıklığı 18"
+    },
+    {
+      "hash": "2baea79",
+      "tarih": "2026-12-07T13:18:00+03:00",
+      "konu": "generate sadeleştirildi: düğüm kurma ve şablon bağlamı ayrı fonksiyonlara alındı, karmaşıklık 18'den 2'ye indi"
+    },
+    {
+      "hash": "a9a6b88",
+      "tarih": "2026-12-07T13:20:12+03:00",
+      "konu": "Statik analiz bulguları önceliklendirildi, önce ve sonra ölçümü eklendi"
+    },
+    {
+      "hash": "4652755",
+      "tarih": "2026-12-07T14:17:02+03:00",
+      "konu": "Yönetici gerektiren sistem testleri sunucuda çalıştırıldı: TC-ST-10, 11, 19 Pass; v1.0 154 Pass, 1 Fail, 2 Not Run"
+    },
+    {
+      "hash": "7ae8cee",
+      "tarih": "2026-12-08T14:51:30+03:00",
+      "konu": "Deneme Alanı'nda model anahtarları yerine tek OpenRouter anahtarı girilebiliyor"
+    },
+    {
+      "hash": "0147bcc",
+      "tarih": "2026-12-08T14:51:31+03:00",
+      "konu": "Üretilen kod OPENROUTER_API_KEY verilirse OpenRouter'a bağlanıyor"
+    },
+    {
+      "hash": "038e43e",
+      "tarih": "2026-12-08T14:51:31+03:00",
+      "konu": "Kataloğa OpenRouter üzerinden çalışan BGE-M3 ve beş dil modeli eklendi"
+    },
+    {
+      "hash": "7ec6240",
+      "tarih": "2026-12-08T14:52:46+03:00",
+      "konu": "Deneme Alanı'na tek OpenRouter anahtarı kullanma seçeneği eklendi"
+    },
+    {
+      "hash": "5d0f1d4",
+      "tarih": "2026-12-08T15:12:20+03:00",
+      "konu": "Üretilen kodda reranker da OpenRouter'a bağlanabiliyor, metinler güncellendi"
+    },
+    {
+      "hash": "2c5d2a0",
+      "tarih": "2026-12-08T15:12:20+03:00",
+      "konu": "Deneme Alanı'nda Cohere reranker OpenRouter anahtarıyla da çalışıyor"
+    },
+    {
+      "hash": "23f7b84",
+      "tarih": "2026-12-08T15:34:25+03:00",
+      "konu": "Qdrant Cloud katalogda pasif yapıldı, artık seçilemiyor"
+    },
+    {
+      "hash": "1f49274",
+      "tarih": "2026-12-08T15:45:56+03:00",
+      "konu": "UAT erişim bilgisi v1.1'e güncellendi, Deneme Alanı anahtar notu eklendi"
+    }
+  ],
+  "acilan_pr": [
+    {
+      "number": 2,
+      "title": "P02: Test tasarımı, test listesi ve izlenebilirlik tablosu",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/2",
+      "eklenen": 3320,
+      "silinen": 0
+    },
+    {
+      "number": 3,
+      "title": "TC-IT-30 ve TC-US-01 önceliği güncellendi",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/3",
+      "eklenen": 2,
+      "silinen": 2
+    },
+    {
+      "number": 5,
+      "title": "P04: Frontend temeli ve tanıtım ekranı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/5",
+      "eklenen": 5348,
+      "silinen": 0
+    },
+    {
+      "number": 7,
+      "title": "P06: Başlangıç kataloğu, hazır şablonlar ve seed",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/7",
+      "eklenen": 1458,
+      "silinen": 33
+    },
+    {
+      "number": 10,
+      "title": "P08: Kod üretici",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/10",
+      "eklenen": 1204,
+      "silinen": 0
+    },
+    {
+      "number": 12,
+      "title": "P10: Proje oluşturma ve şema editörü ekranı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/12",
+      "eklenen": 1548,
+      "silinen": 82
+    },
+    {
+      "number": 13,
+      "title": "P12: Kod üretim API'si, önizleme ve yönetici ekranları",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/13",
+      "eklenen": 918,
+      "silinen": 83
+    },
+    {
+      "number": 15,
+      "title": "P14: Sistem testleri",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/15",
+      "eklenen": 2292,
+      "silinen": 252
+    },
+    {
+      "number": 16,
+      "title": "Sunucu kurulumu ve main'e bağlı otomatik deploy",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/16",
+      "eklenen": 127,
+      "silinen": 0
+    },
+    {
+      "number": 22,
+      "title": "P15: Sunucu kurulumunun kalanı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/22",
+      "eklenen": 158,
+      "silinen": 18
+    },
+    {
+      "number": 23,
+      "title": "P16: Performans ve güvenlik testleri",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/23",
+      "eklenen": 2118,
+      "silinen": 8
+    },
+    {
+      "number": 25,
+      "title": "P17: v1.0 test sonuçları, hata kayıtları ve UAT hazırlığı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/25",
+      "eklenen": 2314,
+      "silinen": 7
+    },
+    {
+      "number": 26,
+      "title": "P18: Statik analiz ve iyileştirmeler",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/26",
+      "eklenen": 3117,
+      "silinen": 14
+    },
+    {
+      "number": 27,
+      "title": "P17 ek: yönetici gerektiren sistem testleri çalıştırıldı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/27",
+      "eklenen": 10,
+      "silinen": 8
+    },
+    {
+      "number": 48,
+      "title": "OpenRouter seçeneği: tek anahtarla model kullanımı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/48",
+      "eklenen": 355,
+      "silinen": 42
+    },
+    {
+      "number": 49,
+      "title": "OpenRouter seçeneğinde reranker anahtarı da istenmiyor",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/49",
+      "eklenen": 96,
+      "silinen": 11
+    },
+    {
+      "number": 50,
+      "title": "Qdrant Cloud katalogda pasif yapıldı",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/50",
+      "eklenen": 2,
+      "silinen": 2
+    },
+    {
+      "number": 51,
+      "title": "UAT erişim bilgisi v1.1'e güncellendi",
+      "state": "MERGED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/51",
+      "eklenen": 6,
+      "silinen": 4
+    }
+  ],
+  "incelenen_pr": [
+    {
+      "number": 1,
+      "title": "P01: Test planı ve risk analizi",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/1",
+      "durumlar": [
+        "CHANGES_REQUESTED",
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 4,
+      "title": "P03: Backend temeli, veritabanı ve CI",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/4",
+      "durumlar": [
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 6,
+      "title": "P05: Kural motoru",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/6",
+      "durumlar": [
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 8,
+      "title": "P07: Proje, erişim ve şema API'si",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/8",
+      "durumlar": [
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 9,
+      "title": "P09: Hazır şablonlar ve JSON dışa, içe aktarma",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/9",
+      "durumlar": [
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 11,
+      "title": "P11: Yönetici girişi ve katalog yönetimi API'si",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/11",
+      "durumlar": [
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    },
+    {
+      "number": 14,
+      "title": "P13: Entegrasyon testleri, kapsam ve kalite eşikleri",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/pull/14",
+      "durumlar": [
+        "COMMENTED",
+        "APPROVED"
+      ],
+      "acan": "AhmetSudeys"
+    }
+  ],
+  "acilan_issue": [
+    {
+      "number": 24,
+      "title": "BUG-06: Proje adındaki satır sonu ve mermaid bloğu üretilen README'nin diyagramını bozuyor",
+      "state": "CLOSED",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/issues/24",
+      "etiketler": [
+        "bug",
+        "severity: low",
+        "priority: P3",
+        "durum: closed"
+      ]
+    }
+  ],
+  "atanan_issue": [
+    {
+      "number": 24,
+      "title": "BUG-06: Proje adındaki satır sonu ve mermaid bloğu üretilen README'nin diyagramını bozuyor",
+      "url": "https://github.com/AhmetSudeys/RAGMimar/issues/24"
+    }
+  ]
+}
