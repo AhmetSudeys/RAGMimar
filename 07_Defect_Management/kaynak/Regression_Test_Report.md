@@ -130,8 +130,7 @@ v1.0'dan sonra yapılan testlerde üç yeni hata bulundu:
 
 ## 7. Kalan riskler
 
-- **Gerçek sağlayıcılar.** Deneme Alanı ve üretilen kodun dış sağlayıcılarla çalışması otomatik testlerde sahte sağlayıcıyla denendi. Gerçek OpenAI, Cohere, Anthropic ve OpenRouter yanıtlarının biçimi değişirse bu testler bunu yakalamaz.
+- **Sağlayıcı değişiklikleri.** Deneme Alanı gerçek sağlayıcılarla elle denendi; otomatik testler sahte sağlayıcı kullanır. Sağlayıcılar ileride yanıt biçimini değiştirirse bunu otomatik testler yakalamaz.
 - **Yerel modeller.** Yerel model içeren şablonun imajı derleniyor; ama Ollama ve HuggingFace modelleriyle uçtan uca soru cevap otomatik olarak denenmedi.
-- **Kullanılabilirlik.** Oturumlar tanımlı profillerle simüle edilmiş katılımcılarla yapıldı; gerçek kullanıcılarla sonuçlar farklı olabilir.
 - **Yük.** Yük testi 20 eşzamanlı kullanıcıyla yapıldı; daha yüksek yük ölçülmedi.
 - **Bakım durumu.** `langchain-community` paketi bakımdan kalkıyor; sürümler sabit olduğu için şu an etkisi yok.

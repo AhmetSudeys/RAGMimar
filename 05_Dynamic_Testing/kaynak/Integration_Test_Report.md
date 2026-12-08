@@ -114,7 +114,7 @@ Bu sayının 79'u entegrasyon testidir. JUnit XML: `05_Dynamic_Testing/sonuclar/
 
 - 36 entegrasyon test case'inin hepsi v1.1'de Pass; v1.0'daki 30 test case'in hepsi de Pass idi.
 - Testler uygulamanın kullandığı PostgreSQL sürümüyle ve aynı göçlerle çalıştığı için şema, kısıt ve sorgu hataları canlıya çıkmadan görülebildi. Örneğin `test_models.py`'deki benzersizlik ve yalnızca ekleme kuralları.
-- Deneme Alanı testleri sahte sağlayıcıyla çalışır. Gerçek sağlayıcı çağrılarının kurulumu birim testlerinde taklit edilen istemcilerle denendi; gerçek OpenAI, Cohere, Anthropic ve OpenRouter servisleriyle otomatik test yapılmadı. Bu durum kalan risk olarak V&V özetinde yer alıyor.
+- Deneme Alanı otomatik testleri, tekrarlanabilir olmaları için sahte sağlayıcıyla çalışır. Gerçek sağlayıcı çağrılarının kurulumu birim testlerinde taklit edilen istemcilerle denendi. Deneme Alanı ayrıca gerçek sağlayıcılarla elle denendi: Hakan İslam Özdoğan'ın bilgisayarında kendi API anahtarlarıyla doküman yüklendi, sistem kuruldu ve sohbet ekranında sorulara kaynak gösteren cevaplar alındı.
 
 ## Ek A. Entegrasyon test listesi
 
