@@ -1,0 +1,125 @@
+{
+  "v1.0": {
+    "testler": {
+      "Pass": 155,
+      "Fail": 1,
+      "Blocked": 0,
+      "Not Run": 1,
+      "Toplam": 157,
+      "Test Pass Rate": 99.36
+    },
+    "gereksinim_kapsami": {
+      "FR": {
+        "kapsanan": 23,
+        "toplam": 23,
+        "oran": 100.0,
+        "kapsanmayan": []
+      },
+      "NFR": {
+        "kapsanan": 11,
+        "toplam": 12,
+        "oran": 91.67,
+        "kapsanmayan": [
+          "NFR-09"
+        ]
+      },
+      "BR": {
+        "kapsanan": 13,
+        "toplam": 13,
+        "oran": 100.0,
+        "kapsanmayan": []
+      },
+      "FR ve NFR": {
+        "kapsanan": 34,
+        "toplam": 35,
+        "oran": 97.14
+      }
+    },
+    "hatalar": {
+      "bulunan_hata": 6,
+      "hatalar": [
+        "BUG-01",
+        "BUG-02",
+        "BUG-03",
+        "BUG-04",
+        "BUG-05",
+        "BUG-06"
+      ],
+      "sloc": 2039,
+      "kloc": 2.039,
+      "Defect Density": 2.94,
+      "kapatilan": 4,
+      "Defect Closure Rate": 66.67
+    },
+    "kapsam": {
+      "satir": 1688,
+      "kapsanan_satir": 1649,
+      "Statement Coverage": 97.69,
+      "dal": 358,
+      "kapsanan_dal": 326,
+      "Branch Coverage": 91.06
+    }
+  },
+  "v1.1": {
+    "testler": {
+      "Pass": 172,
+      "Fail": 0,
+      "Blocked": 0,
+      "Not Run": 0,
+      "Toplam": 172,
+      "Test Pass Rate": 100.0
+    },
+    "gereksinim_kapsami": {
+      "FR": {
+        "kapsanan": 28,
+        "toplam": 28,
+        "oran": 100.0,
+        "kapsanmayan": []
+      },
+      "NFR": {
+        "kapsanan": 13,
+        "toplam": 13,
+        "oran": 100.0,
+        "kapsanmayan": []
+      },
+      "BR": {
+        "kapsanan": 15,
+        "toplam": 15,
+        "oran": 100.0,
+        "kapsanmayan": []
+      },
+      "FR ve NFR": {
+        "kapsanan": 41,
+        "toplam": 41,
+        "oran": 100.0
+      }
+    },
+    "hatalar": {
+      "bulunan_hata": 9,
+      "hatalar": [
+        "BUG-01",
+        "BUG-02",
+        "BUG-03",
+        "BUG-04",
+        "BUG-05",
+        "BUG-06",
+        "BUG-07",
+        "BUG-08",
+        "BUG-09"
+      ],
+      "sloc": 2652,
+      "kloc": 2.652,
+      "Defect Density": 3.39,
+      "kapatilan": 9,
+      "Defect Closure Rate": 100.0
+    },
+    "kapsam": {
+      "satir": 2243,
+      "kapsanan_satir": 2176,
+      "Statement Coverage": 97.01,
+      "dal": 478,
+      "kapsanan_dal": 435,
+      "Branch Coverage": 91.0
+    }
+  }
+}
