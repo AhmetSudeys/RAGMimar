@@ -1,7 +1,12 @@
-# Software Test Plan
+# Yazılım Test Planı
 
-<p class="alt">RAGMimar</p>
-<p class="ust">Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan<br>Sürüm: v1.1, 7 Aralık 2026 (ilk sürüm v1.0, 6 Aralık 2026)</p>
+<table class="kunye">
+<tr><td>Ders</td><td>Yazılım Doğrulama ve Geçerleme</td></tr>
+<tr><td>Proje</td><td>RAGMimar</td></tr>
+<tr><td>Hazırlayanlar</td><td>Ahmet Sudeys Soylu, Hakan İslam Özdoğan</td></tr>
+<tr><td>Sürüm</td><td>v1.1, ilk sürüm v1.0</td></tr>
+<tr><td>Tarih</td><td>8 Aralık 2026</td></tr>
+</table>
 
 ## 1. Giriş
 
@@ -283,6 +288,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde geliştirici ek
 | <span class="nw">Y-29</span> | GB değerinin yuvarlanması | BR-12'deki iki ondalıklı GB değeri tam sayı aritmetiğiyle, yarım değerde yukarı yuvarlanır: `(S * 100 + 536870912) // 1073741824` yüzde biri GB verir. Kayan noktalı sayı kullanılmaz. 16 GB sınırı yuvarlanmamış bayt değeriyle karşılaştırılır. | Birim |
 | <span class="nw">Y-30</span> | Bulgu metinlerinde gösterim | SRS'in tanımlamadığı gösterim kararları: sayılar Türkçe binlik ayırıcıyla yazılır (`800.001`); BR-12 Bilgi bulgusunun izin verilen değeri yerel depoda `16,00 GB`, api depoda `sınır uygulanmaz`; BR-02 Uyarı'da izin verilen değer `max_vectors * 4 // 5`; FR-12 listesi Türk alfabesi sırasıyla, eşit adda kimlik sırasıyla dizilir; sürüm geri yükleme yeni bir şema kaydı olduğu için durum TASLAK projede de T1 veya T2 ile yeniden hesaplanır. | Birim, Entegrasyon |
 | <span class="nw">Y-31</span> | 503 DB_UNAVAILABLE kapsamı | 503 yalnızca veritabanına ulaşılamadığında döner: bağlantı kurulamaması, kopması (SQLSTATE yok, 08 sınıfı) veya sunucunun kapanması (57P01-57P03). Kilitlenme, sorgu zaman aşımı gibi sunucunun işlediği ama geri aldığı işlemler beklenmeyen hata sayılır: 500 INTERNAL_ERROR. | Birim, Entegrasyon |
+| <span class="nw">Y-32</span> | OpenRouter ile tek anahtar | N3, N6 ve N7'deki API modellerine kendi anahtarları yerine tek `OPENROUTER_API_KEY` ile de erişilebilir. Deneme Alanı'nda kullanıcı ya her modelin anahtarını ya da yalnızca OpenRouter anahtarını girer. Üretilen kod bu anahtar tanımlıysa N3 ve N7'yi OpenRouter'ın OpenAI uyumlu uç noktasına, N6'yı rerank uç noktasına bağlar. | Birim, Entegrasyon |
 
 ## 9. Takvim
 

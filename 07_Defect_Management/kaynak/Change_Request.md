@@ -1,7 +1,12 @@
 # Değişiklik Talebi
 
-<p class="alt">RAGMimar</p>
-<p class="ust">Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan<br>Sürüm: v1.1, 7 Aralık 2026</p>
+<table class="kunye">
+<tr><td>Ders</td><td>Yazılım Doğrulama ve Geçerleme</td></tr>
+<tr><td>Proje</td><td>RAGMimar</td></tr>
+<tr><td>Hazırlayanlar</td><td>Ahmet Sudeys Soylu, Hakan İslam Özdoğan</td></tr>
+<tr><td>Sürüm</td><td>v1.1</td></tr>
+<tr><td>Tarih</td><td>8 Aralık 2026</td></tr>
+</table>
 
 ## 1. Özet
 
@@ -18,7 +23,7 @@
 
 ## 2. Talep
 
-Kullanıcı geçerli bir şemayı uygulama içinde deneyebilsin. En fazla 5 doküman yükler (toplam 10 MB), kendi API anahtarını girer ve "Sistemi Kur"a basar. RAG arka planda kurulur, kullanıcı sohbet ekranında dokümanlarına soru sorar. Cevapla birlikte hangi doküman parçasının kullanıldığı görünür.
+Kullanıcı geçerli bir şemayı uygulama içinde deneyebilsin. En fazla 5 doküman, toplamda 10 MB yükler, kendi API anahtarını girer ve "Sistemi Kur"a basar. RAG arka planda kurulur, kullanıcı sohbet ekranında dokümanlarına soru sorar. Cevapla birlikte hangi doküman parçasının kullanıldığı görünür.
 
 ## 3. Gerekçe
 

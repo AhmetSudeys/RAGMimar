@@ -4,17 +4,17 @@ rootdir: E:\TumProjeler_Sudeys\RAGMimar\03_Application
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0, langsmith-0.16.9, locust-2.48.0, cov-7.1.0
-collected 381 items / 34 deselected / 347 selected
+collected 386 items / 34 deselected / 352 selected
 
 tests\integration\test_admin.py ....                                     [  1%]
-tests\integration\test_catalog.py ...                                    [  2%]
+tests\integration\test_catalog.py ...                                    [  1%]
 tests\integration\test_codegen_api.py ....                               [  3%]
-tests\integration\test_deneme_api.py .......                             [  5%]
+tests\integration\test_deneme_api.py ........                            [  5%]
 tests\integration\test_errors.py ...                                     [  6%]
 tests\integration\test_health.py .                                       [  6%]
 tests\integration\test_json_io.py ....                                   [  7%]
 tests\integration\test_kalicilik.py .                                    [  7%]
-tests\integration\test_models.py ...........                             [ 10%]
+tests\integration\test_models.py ...........                             [ 11%]
 tests\integration\test_presets.py ..                                     [ 11%]
 tests\integration\test_projects.py ......                                [ 13%]
 tests\integration\test_retention.py ...                                  [ 14%]
@@ -25,16 +25,16 @@ tests\unit\test_access_log.py ..                                         [ 23%]
 tests\unit\test_alternatives.py ........                                 [ 25%]
 tests\unit\test_auth.py ..........                                       [ 28%]
 tests\unit\test_cli.py .                                                 [ 28%]
-tests\unit\test_clock.py ..                                              [ 29%]
-tests\unit\test_codegen.py .................                             [ 34%]
+tests\unit\test_clock.py ..                                              [ 28%]
+tests\unit\test_codegen.py ..................                            [ 34%]
 tests\unit\test_codegen_nfr03.py ....................................... [ 45%]
 .....................                                                    [ 51%]
 tests\unit\test_codegen_sema_seti.py ..                                  [ 51%]
-tests\unit\test_deneme.py .....................                          [ 57%]
+tests\unit\test_deneme.py ........................                       [ 58%]
 tests\unit\test_errors.py ........                                       [ 60%]
-tests\unit\test_estimate.py ................                             [ 64%]
+tests\unit\test_estimate.py ................                             [ 65%]
 tests\unit\test_json_io.py ..                                            [ 65%]
-tests\unit\test_katalog.py .                                             [ 65%]
+tests\unit\test_katalog.py .                                             [ 66%]
 tests\unit\test_kunye.py ......                                          [ 67%]
 tests\unit\test_params.py .............                                  [ 71%]
 tests\unit\test_presets.py .                                             [ 71%]
@@ -62,7 +62,7 @@ src\backend\app\__init__.py                                 0      0      0     
 src\backend\app\cli.py                                     73      7     16      4    88%   61-62, 70-71, 74-75, 109
 src\backend\app\clock.py                                    3      0      0      0   100%
 src\backend\app\codegen\__init__.py                         0      0      0      0   100%
-src\backend\app\codegen\generator.py                       65      0     12      0   100%
+src\backend\app\codegen\generator.py                       71      0     12      0   100%
 src\backend\app\codegen\templates\query.py.j2              15      7      2      0    47%   12, 15-23
 src\backend\app\codegen\templates\requirements.txt.j2       1      0      0      0   100%
 src\backend\app\config.py                                  14      0      0      0   100%
@@ -74,7 +74,7 @@ src\backend\app\routers\__init__.py                         0      0      0     
 src\backend\app\routers\admin.py                           56      1     14      1    97%   72
 src\backend\app\routers\catalog.py                         63      1     18      1    98%   52
 src\backend\app\routers\codegen.py                         75      1     16      2    97%   32, 108->107
-src\backend\app\routers\deneme.py                         103      5     22      0    96%   158-162
+src\backend\app\routers\deneme.py                         113      6     26      1    95%   117, 179-183
 src\backend\app\routers\deps.py                            32      0      6      0   100%
 src\backend\app\routers\health.py                          10      0      0      0   100%
 src\backend\app\routers\presets.py                         42      0      6      0   100%
@@ -89,17 +89,19 @@ src\backend\app\services\auth.py                           61      0     12     
 src\backend\app\services\deneme\__init__.py                 0      0      0      0   100%
 src\backend\app\services\deneme\hat.py                    111      3     30      3    96%   41->43, 68-70, 130
 src\backend\app\services\deneme\oturumlar.py              109      4     16      1    96%   94-97, 99->exit
-src\backend\app\services\deneme\saglayicilar.py           103     12     20      3    86%   130, 141-152, 162-165
-src\backend\app\services\deneme\uygunluk.py                43      0     18      0   100%
+src\backend\app\services\deneme\saglayicilar.py           115     12     24      3    88%   147, 158-169, 183-186
+src\backend\app\services\deneme\uygunluk.py                51      0     20      0   100%
 src\backend\app\services\estimate.py                       38      0      2      0   100%
 src\backend\app\services\json_io.py                        88      9     32      8    86%   67, 76-77, 80, 88, 93, 101, 124, 133
 src\backend\app\services\katalog.py                        92     11     40      9    83%   46, 65-67, 73, 78, 93, 95, 109, 115, 145
 src\backend\app\services\kunye.py                          47      0     16      0   100%
+src\backend\app\services\openrouter.py                     17      0      2      0   100%
 src\backend\app\services\retention.py                      23      0      0      0   100%
 src\backend\app\services\rules.py                         242      0     64      0   100%
 src\backend\app\services\slug.py                           14      0      0      0   100%
 src\backend\app\services\tokens.py                         13      0      0      0   100%
 src\backend\app\services\versions.py                      133      1     36      2    98%   182->184, 195
 ---------------------------------------------------------------------------------------------------
-TOTAL                                                    2190     66    466     36    96%
-========== 347 passed, 34 deselected, 1 warning in 117.53s (0:01:57) ==========
+TOTAL                                                    2243     67    478     37    96%
+Coverage HTML written to dir ../05_Dynamic_Testing/Coverage_Report/html
+========== 352 passed, 34 deselected, 1 warning in 119.30s (0:01:59) ==========

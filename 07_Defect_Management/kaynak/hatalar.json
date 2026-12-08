@@ -172,5 +172,27 @@
     "state": "CLOSED",
     "title": "BUG-08: api konteyneri yeni IP ile yeniden başlayınca nginx 502 döndürmeye devam ediyor",
     "url": "https://github.com/AhmetSudeys/RAGMimar/issues/37"
+  },
+  {
+    "assignees": [
+      "AhmetSudeys"
+    ],
+    "body": "### İlgili gereksinim ve test\nFR-27 (Sistemi kurma, adım adım ilerleme), BR-15. Bulunduğu test: TC-ST-23 (`tests/system/ui/test_deneme_ui.py::test_deneme_alani_uctan_uca`).\n\n### Tespit edilen sürüm ve commit\nv1.1 adayı, `d3ad6f5`. Kök neden CR-01'in ilk sürümünden beri var.\n\n### Ortam\nYerel Docker Compose (Windows 11, Docker Desktop), `DENEME_SAGLAYICI=sahte`.\n\n### Yeniden üretim adımları\n1. API imajını yeniden derleyip konteyneri yeni başlatın.\n2. Uygun bir şemayla Deneme Alanı'nı açın, bir txt dosyası ve anahtar girip Sistemi Kur'a basın.\n3. Durumu izleyin; ardından aynı adımları ikinci kez yapın.\n\n### Beklenen sonuç\nKüçük bir dosyada kurulum birkaç saniyede biter ve sohbet ekranı açılır.\n\n### Gerçek sonuç\nYeni başlatılan konteynerde ilk kurulum 103 saniye \"parçalanıyor\" adımında bekledi. TC-ST-23 30 saniyelik beklemede sohbet ekranını göremediği için başarısız oldu. İkinci kurulum 2,3 saniyede bitti. Neden: parçalayıcının kullandığı tiktoken `cl100k_base` kodlama dosyası ilk kullanımda internetten indirilip konteynerin `/tmp` klasörüne yazılıyor. Her yeni kurulumdan ve deploydan sonraki ilk kullanıcı bu indirmeyi bekliyor, süre ağ hızına bağlı.\n\n### Severity\nMedium: işlev çalışıyor ama ilk kullanıcı dakikalarca bekleyebilir; ağ yavaşsa kullanıcı sistemin takıldığını düşünür.\n\n### Priority\nP2\n\n### Sorumlu\nAhmetSudeys\n\n### Kanıt\n`05_Dynamic_Testing/sonuclar/v1.1/sistem.xml` içindeki TC-ST-23 hatası; API ile ölçüm: ilk kurulum 103 sn, ikinci kurulum 2,3 sn.\n\n### Kök neden\nAPI imajında tiktoken kodlama dosyası yok; `TIKTOKEN_CACHE_DIR` tanımlı olmadığı için dosya ilk kullanımda `/tmp/data-gym-cache` altına indiriliyor.\n\n### Önerilen düzeltme\nİmaj derlenirken `cl100k_base` dosyasını indirip `TIKTOKEN_CACHE_DIR` ile gösterilen kalıcı bir klasöre koymak.\n\n### Düzeltme commit'i, düzeltilen sürüm ve yeniden test sonucu\nDüzeltme dalında eklenecek.\n",
+    "closedAt": "2026-12-08T13:58:15Z",
+    "comments": [
+      "**Durum: Resolved.** PR #54 ile düzeltildi.\n- Kök neden: tiktoken kodlama dosyası imajda yoktu, ilk kullanımda indiriliyordu.\n- Düzeltme: dosya imaj derlenirken `/opt/tiktoken`'a indiriliyor.\n- Yeniden test v1.1 son çalıştırmasında TC-ST-23 ile yapılacak.",
+      "**Durum: Closed.** v1.1 son çalıştırmasında (uygulama kodu cc44918) TC-ST-23 sıfırdan başlatılan konteynerde Pass. Kayıt: `02_Test_Planning/kaynak/elle_sonuclar_v1.1.yaml`."
+    ],
+    "createdAt": "2026-12-08T13:28:53Z",
+    "labels": [
+      "bug",
+      "durum: closed",
+      "priority: P2",
+      "severity: medium"
+    ],
+    "number": 53,
+    "state": "CLOSED",
+    "title": "BUG-09: Deneme Alanı'nda yeni başlatılan sunucudaki ilk kurulum tiktoken indirmesi yüzünden dakikalarca sürüyor",
+    "url": "https://github.com/AhmetSudeys/RAGMimar/issues/53"
   }
 ]

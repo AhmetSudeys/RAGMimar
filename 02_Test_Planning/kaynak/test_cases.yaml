@@ -1048,7 +1048,7 @@ test_cases:
     teknik: Gereksinim tabanlı
     tur: Pozitif
     on_kosul: env_vars listeleri çakışan iki api bileşeni seçili şema.
-    test_verisi: İngilizce – Bulut API şablonu
+    test_verisi: İngilizce – Bulut API şablonu. OpenRouter seçeneği de denenir (Y-32).
     adimlar:
       - generate fonksiyonunu çağır ve .env.example'ı satırlara ayır.
     beklenen_sonuc: Her satır AD= biçiminde, eşittirden sonra değer yok; adlar tekrarsız ve alfabetik.
@@ -1467,7 +1467,7 @@ test_cases:
     teknik: Karar tablosu
     tur: Negatif
     on_kosul: Katalogdan api ve yerel bileşen örnekleri.
-    test_verisi: N3 ve N7 api, N6 boş veya api, N4 yerel; N3, N6 veya N7 yerel; N4 api (Qdrant); desteklenmeyen api sınıfı; durum TASLAK ve GEÇERSİZ
+    test_verisi: N3 ve N7 api, N6 boş veya api, N4 yerel; N3, N6 veya N7 yerel; N4 api (Qdrant); desteklenmeyen api sınıfı; durum TASLAK ve GEÇERSİZ. OpenRouter seçeneği de denenir (Y-32).
     adimlar:
       - Her kombinasyonu uygunluk değerlendirmesine ver.
     beklenen_sonuc: Yalnızca N3 ve N7 api, N6 boş veya api, N4 yerel ve durum GEÇERLİ veya KOD_ÜRETİLDİ iken uygun; yerel N4 için bellek içi FAISS bilgisi. Yerel modelde ilk neden GELISTIRME 15.3'teki mesaj; her ihlal ayrı neden.
@@ -1515,7 +1515,7 @@ test_cases:
     teknik: EP
     tur: Pozitif
     on_kosul: Sahte sağlayıcı.
-    test_verisi: chunk_size 100, chunk_overlap 10, top_k 3; dört retriever türü; Cohere reranker
+    test_verisi: chunk_size 100, chunk_overlap 10, top_k 3; dört retriever türü; Cohere reranker. OpenRouter seçeneği de denenir (Y-32).
     adimlar:
       - Hattı kur, soru sor.
     beklenen_sonuc: Adımlar sırasıyla dosyalar okunuyor, parçalanıyor, vektöre çevriliyor, hazır. En fazla top_k kaynak döner. Token parçalayıcı en fazla 100 token üretir.
@@ -2109,7 +2109,7 @@ test_cases:
     teknik: BVA
     tur: Negatif
     on_kosul: Uygun şemalı GEÇERLİ proje.
-    test_verisi: Boş anahtar; 7 dosya (biri pdf); 10.485.761 baytlık dosya; JSON olmayan anahtar alanı
+    test_verisi: Boş anahtar; 7 dosya (biri pdf); 10.485.761 baytlık dosya; JSON olmayan anahtar alanı. OpenRouter seçeneği de denenir (Y-32).
     adimlar:
       - Oturum açmayı dene.
     beklenen_sonuc: Her durumda 422; eksik anahtarda alan anahtarlar.OPENAI_API_KEY; dosya hatalarında 5 dosya sınırı, pdf dosya adı ve 10.485.760 bayt mesajda.

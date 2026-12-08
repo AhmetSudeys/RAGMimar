@@ -63,3 +63,9 @@ code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
 pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; border: .5pt solid #999; padding: 5pt 7pt; white-space: pre-wrap; break-inside: avoid; }
 img { max-width: 100%; }
 blockquote { margin: 4pt 0 8pt 10pt; padding-left: 8pt; border-left: 1.5pt solid #999; }
+
+/* Belge başındaki bilgi bloğu: Ders, Proje, Hazırlayanlar, Sürüm, Tarih */
+table.kunye { width: auto; border-collapse: collapse; margin: 6pt 0 16pt; font-size: 10.5pt; }
+table.kunye td { border: none; padding: 1pt 14pt 1pt 0; vertical-align: top; }
+table.kunye td:first-child { font-weight: bold; white-space: nowrap; }
+table.kunye tr { break-inside: auto; }
