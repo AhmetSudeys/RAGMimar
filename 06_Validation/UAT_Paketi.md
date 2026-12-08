@@ -4,7 +4,7 @@ RAGMimar
 
 Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan
 
-Sürüm: v1.0, 7 Aralık 2026
+Sürüm: v1.1, 8 Aralık 2026
 
 ## Uygulama
 
@@ -13,9 +13,9 @@ RAGMimar, bir RAG sisteminin mimarisini görsel olarak tasarlamayı sağlayan bi
 ## Erişim
 
 - Adres: https://assume-occasions-designing-clark.trycloudflare.com
-- Sürüm: v1.0
+- Sürüm: v1.1
 - Kullanıcı hesabı gerekmez; her proje kendi bağlantısıyla açılır. Yönetici senaryosu için hesap bilgisini bizden isteyin.
-- Adres değişirse güncel adres `06_Validation/UAT_Erisim.md` dosyasındadır.
+- Adres değişirse geliştirici ekip yeni adresi hemen iletir.
 
 ## Nasıl yürütülür
 
