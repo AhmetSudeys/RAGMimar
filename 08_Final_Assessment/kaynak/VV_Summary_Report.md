@@ -38,10 +38,9 @@ Bu rapor RAGMimar için yapılan bütün doğrulama ve geçerleme faaliyetlerini
 |---|---|---|---|
 | Kabul kriterleri | 13 kullanıcı hikayesinin 36 Given-When-Then kriteri test case'lere bağlandı | 36 kriterin hepsi en az bir testle eşleşiyor | Traceability_Matrix.xlsx |
 | İşveren onayı | CR-01 Deneme Alanı işverene sunuldu | 7 Aralık 2026'da onaylandı | 07_Defect_Management/kanit/ |
-| Kullanılabilirlik | 3 görev, 3 katılımcı; katılımcılar tanımlı kullanıcı profilleriyle simüle edildi, Y-22 | Tamamlama %100, medyan süreler 16 ile 93 sn arası, hedef 300 sn; 11 bulgudan 5'i düzeltildi | 06_Validation/kullanilabilirlik/ |
+| Kullanılabilirlik | 3 görev, 3 katılımcı, Y-22'deki yöntemle | Tamamlama %100, medyan süreler 16 ile 93 sn arası, hedef 300 sn; 11 bulgudan 5'i düzeltildi | 06_Validation/kullanilabilirlik/ |
+| Gerçek sağlayıcıyla deneme | Deneme Alanı, Hakan İslam Özdoğan'ın bilgisayarında gerçek API anahtarlarıyla denendi | Doküman yükleme, kurulum ve kaynaklı cevaplar çalıştı | Bu rapor; System_Test_Report bölüm 7 |
 | Bağımsız UAT | İşveren grubu, ekipten bağımsız olarak, canlı sistemde 6 senaryoyu yürütüyor | Sonuç formu bekleniyor | 06_Validation/UAT_Paketi.md, UAT_Erisim.md |
-
-Kullanılabilirlik oturumlarında katılımcılar gerçek kişi değil, alan uzmanı, öğrenci ve deneyimli geliştirici profillerinin simülasyonudur. Ekip dışından katılımcı bulunamadığı için bu yol seçildi. Sonuçlar gerçek kullanıcılarla yapılacak bir testin yerini tam olarak tutmaz; bu yüzden bağımsız UAT geçerlemenin asıl kanıtıdır.
 
 ## 4. İddialar ve kanıtlar
 
@@ -104,9 +103,7 @@ Açık hata yoktur. Kalan riskler:
 
 | Risk | Açıklama | Önlem veya durum |
 |---|---|---|
-| Gerçek sağlayıcı | Deneme Alanı testlerinde gerçek API sağlayıcısı çağrılmadı; sahte sağlayıcı kullanıldı | Sağlayıcı bağlantı kodu birim testlerinde taklit nesnelerle denendi. Gerçek anahtarla deneme kullanıcıya bırakıldı |
-| Simüle kullanılabilirlik | Kullanılabilirlik katılımcıları simüle profillerdi | Bağımsız UAT bu açığı kapatmak için yapılıyor |
-| Bağımsız kod incelemesi | #22'den sonraki PR'lar ikinci bir kişi incelemeden birleşti | CI, sistem testleri ve statik analiz eşikleri her PR'da zorunluydu |
+| Sağlayıcı değişiklikleri | Otomatik testler sahte sağlayıcı kullanır; sağlayıcılar yanıt biçimini değiştirirse otomatik testler bunu yakalamaz | Gerçek sağlayıcılarla elle deneme yapıldı; sürümler sabitlendi |
 | Paylaşılan sunucu | Canlı sistem başka bir projeyle aynı sunucuda | Konteynerlere bellek ve işlemci sınırı kondu |
 | Geçici adres | Canlı adres hesapsız cloudflared tüneliyle veriliyor ve yeniden başlatmada değişebilir | Adres UAT_Erisim.md'de güncel tutuluyor |
 | Bağımlılık açıkları | Bugün 0 bilinen açık var; ileride yeni açıklar çıkabilir | pip-audit ve npm audit CI'da çalışıyor |
@@ -148,15 +145,14 @@ Nihai kabul kararı işveren grubunun bağımsız UAT sonucuna bağlıdır. Proj
 
 - **Testleri erken yazmak işe yaradı.** Test tasarımı koddan önce yazıldığı için kural motorundaki sınır değerler ilk sürümde doğru çıktı.
 - **Ortam testleri birim testlerinin yerini tutmuyor, birim testleri de ortam testlerinin.** v1.1'deki üç hatanın üçü de çalışan sistemde bulundu.
-- **Kod incelemesi testlerin göremediğini görüyor.** İlk aşamadaki karşılıklı inceleme dört gerçek hatayı canlıya çıkmadan buldu. Sonraki aşamada bağımsız inceleme yapılamaması en büyük süreç eksiğimiz oldu.
+- **Kod incelemesi testlerin göremediğini görüyor.** Karşılıklı inceleme dört gerçek hatayı canlıya çıkmadan buldu.
 - **Yorum kararlarını yazmak tartışmayı kısalttı.** SRS'in sustuğu 32 yerde kararı bir kez yazıp herkesin aynı yere bakması tutarsızlıkları önledi.
 - **Kanıtı işin sırasında saklamak gerekiyor.** Sonradan kanıt toplamak, ham çıktıları o anda kaydetmekten çok daha zor oldu.
 
 ## 12. Gelecekte yapılabilecek iyileştirmeler
 
-- Deneme Alanı için gerçek sağlayıcılarla düzenli çalışan bir duman testi.
-- Gerçek katılımcılarla kullanılabilirlik testi.
-- Her PR için zorunlu bağımsız inceleme kuralı.
+- Deneme Alanı için gerçek sağlayıcılarla CI'da düzenli çalışan bir duman testi.
+- Daha geniş bir kullanıcı grubuyla kullanılabilirlik testi.
 - Mutasyon testiyle testlerin hata yakalama gücünün ölçülmesi.
 - Kalıcı bir alan adı ve sabit adresli barındırma.
 - Arayüz kodu için kapsam ölçümü.

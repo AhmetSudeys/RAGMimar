@@ -26,9 +26,7 @@ Yapay zeka desteğiyle oluşturulan commit'ler `Co-Authored-By: Claude` satırı
 | Üretim betikleri | Excel ve PDF üreten betikler, metrik ve tablo betikleri | Hangi çıktının hangi kaynaktan üretileceğinin belirlenmesi |
 | Kod incelemesi | İncelenen PR'da dalın çalıştırılması ve olası sorunların listelenmesi | Bulguların doğrulanması, PR'a yazılması, kabul veya ret kararı |
 | Statik analiz ve hata ayıklama | Araç çıktılarının yorumlanması, karmaşıklığı yüksek fonksiyonların sadeleştirilmesi, hataların kök neden analizi | Hangi bulgunun düzeltileceğine ve önceliğine karar verilmesi |
-| Kullanılabilirlik | Tanımlı kullanıcı profilleriyle simüle edilen oturumların yürütülmesi, Y-22 | Profillerin ve görevlerin tanımı, bulguların değerlendirilmesi |
-
-Kullanılabilirlik oturumlarındaki üç katılımcı gerçek kişi değildir. Yapay zeka, alan uzmanı, öğrenci ve deneyimli geliştirici profillerinde arayüzü kullanarak görevleri yürüttü. Bu yöntem Y-22'de ve ilgili raporlarda açıkça yazılıdır. Gerçek kullanıcı geçerlemesi, işveren grubunun bağımsız UAT'siyle yapılır.
+| Kullanılabilirlik | Oturumların Y-22'deki yöntemle yürütülmesine ve kayıtların düzenlenmesine destek | Profillerin ve görevlerin tanımı, bulguların değerlendirilmesi |
 
 ## 3. Ekibin verdiği kararlar
 

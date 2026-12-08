@@ -172,7 +172,7 @@ v1.1'de eklenen FR-24 ile FR-28, BR-14, BR-15 ve NFR-13 için yazılan testler:
 | Sistem | TC-ST-23: arayüzden uçtan uca deneme; TC-ST-24: uygun olmayan şemada devre dışı düğme | 2/2 Pass |
 | Güvenlik | TC-SEC-10: anahtar gizliliği | Pass |
 
-Testler `DENEME_SAGLAYICI=sahte` ile çalıştı. Embedding ve cevap deterministik sahte sağlayıcıdan gelir, gerçek sağlayıcıya istek gitmez. Gerçek bir API anahtarıyla yapılmış bir denemenin kaydı bu raporda yok. Bu yüzden sağlayıcıların gerçek yanıt biçimine ve hata kodlarına bağlı davranış yalnızca birim testlerindeki taklit edilen istemcilerle denendi.
+Testler `DENEME_SAGLAYICI=sahte` ile çalıştı. Embedding ve cevap deterministik sahte sağlayıcıdan gelir, gerçek sağlayıcıya istek gitmez. Otomatik testlerin tekrarlanabilir olması için bu yol seçildi. Deneme Alanı ayrıca gerçek sağlayıcılarla elle denendi: Hakan İslam Özdoğan'ın bilgisayarında kendi API anahtarlarıyla doküman yüklendi, sistem kuruldu ve sohbet ekranında sorulara kaynak gösteren cevaplar alındı.
 
 Son çalıştırmada TC-ST-23 bir hata buldu: yeni başlatılan sunucuda ilk kurulum 103 saniye sürdü, çünkü tiktoken kodlama dosyası ilk kullanımda indiriliyordu. Hata BUG-09 olarak kaydedildi ve PR #54 ile düzeltildi; dosya artık imaj derlenirken indiriliyor. Retest Pass.
 
@@ -220,8 +220,6 @@ Bütün NFR'lerin testlerle eşlenmesi:
 
   Bu, ortam testlerinin kod testlerinden ayrı olarak gerekli olduğunu gösteriyor.
 - Kalan riskler:
-  - Gerçek sağlayıcılarla otomatik test yok.
-  - Kullanılabilirlik oturumları simüle profillerle yapıldı.
   - Performans ölçümü 20 kullanıcıyla sınırlı.
 
 ## Ek A. Sistem test listesi

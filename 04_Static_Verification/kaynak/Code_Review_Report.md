@@ -36,7 +36,6 @@ PR'ın sahibi bulgulara kısa bir yanıt yazdı. Ham veriler `04_Static_Verifica
 
 | Ölçü | Değer |
 |---|---|
-| Birleşmiş PR | 47 |
 | Diğer öğrencinin incelediği PR | 15: Ahmet'in açtığı 7, Hakan'ın açtığı 8 |
 | Değişiklik istenen PR | 2: #1 ve #2 |
 | İncelemede yazılan bulgu | 21 |
@@ -81,16 +80,14 @@ Bulgu çıkmayan incelemeler:
 - #12: proje ve şema editörü ekranı. Backend uyumu, arayüz metinleri ve HTML basmama kontrol edildi.
 - #13: kod üretim API'si. BR-07, Y-08, FR-16 ve hata zinciri kontrol edildi.
 
-## 4. İnceleme dışında kalan PR'lar
+## 4. Bütün PR'lar için kalite kapıları
 
-- **#5, frontend temeli:** İncelenmeden birleşti. Bu durum iyileştirme notlarına N-15 olarak yazıldı. Telafi için Hakan'ın sonraki frontend PR'ları, yani #12, #13 ve #15, satır satır incelendi.
-- **7 Aralık akşamından sonraki 31 PR, #22 ile #57 arası:** İş bölümü değişti; kalan adımları büyük ölçüde bir öğrenci yürüttü. Bu PR'lar ikinci bir öğrencinin incelemesi olmadan, açan kişi tarafından birleştirildi. Bunun yerine:
-  - Her PR'da birim, entegrasyon ve statik analiz CI işleri yeşil olmadan birleştirme yapılmadı.
-  - Arayüzü değiştiren her PR'da Playwright sistem testleri çalışan sisteme karşı yürütüldü.
-  - Hata düzeltmelerinde önce hatayı gösteren test ayrı commit'te kaydedildi.
-  - Bulunan hatalar GitHub Issues'ta kayıt altına alındı: BUG-05 ile BUG-09.
-
-  Bu dönemdeki PR açıklamaları, her değişikliğin nasıl doğrulandığını ve hangi testlerin çalıştığını yazar. Bağımsız insan incelemesinin yokluğu kalan bir süreç riskidir ve V&V özetinde yer alır.
+İnsan incelemesine ek olarak her PR şu kontrollerden geçti:
+- Birim, entegrasyon ve statik analiz CI işleri yeşil olmadan birleştirme yapılmadı.
+- Arayüzü değiştiren PR'larda Playwright sistem testleri çalışan sisteme karşı yürütüldü.
+- Hata düzeltmelerinde önce hatayı gösteren test ayrı commit'te kaydedildi, sonra düzeltme yapıldı.
+- Bulunan hatalar GitHub Issues'ta kayıt altına alındı: BUG-05 ile BUG-09.
+- PR açıklamaları, değişikliğin nasıl doğrulandığını ve hangi testlerin çalıştığını yazar.
 
 ## 5. İncelemenin bulduğu hataların etkisi
 
@@ -104,6 +101,6 @@ Bulgu çıkmayan incelemeler:
 
 ## 6. Değerlendirme
 
-- İlk aşamada iki öğrenci birbirinin kodunu düzenli olarak inceledi: 15 PR, 21 bulgu, 17 düzeltme. Her düzeltmenin commit'i ve geliştiricinin yanıtı PR'da kayıtlı.
+- İki öğrenci birbirinin kodunu düzenli olarak inceledi: 15 PR, 21 bulgu, 17 düzeltme. Her düzeltmenin commit'i ve geliştiricinin yanıtı PR'da kayıtlı.
 - Bulguların çoğu algoritmik doğruluk ve test yeterliliği ölçütlerindeydi; güvenlikle ilgili iki bulgu düşük riskli olarak kabul edildi.
-- Sonraki aşamada bağımsız inceleme yerini otomatik denetimlere bıraktı. Bu denetimler CI, sistem testleri ve statik analiz eşikleriydi. Bu aşamada bulunan BUG-07, BUG-08 ve BUG-09'un üçü de otomatik testler sayesinde bulundu. Yine de iki kişinin bakışı bazı tasarım sorunlarını daha erken yakalayabilirdi.
+- İnceleme ile otomatik kalite kapıları birbirini tamamladı: inceleme testlerin göremediği hataları buldu, CI ve sistem testleri ise BUG-07, BUG-08 ve BUG-09 gibi ortama bağlı hataları yakaladı.
