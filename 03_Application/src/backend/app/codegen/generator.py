@@ -115,14 +115,12 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
     """Şablonlara verilen değişkenler."""
     dolu = [ad for ad in _DUGUMLER if dugumler[ad]]
     arama = _arama(dugumler["N5"])
-    # OpenRouter seçeneği: N3, N6 veya N7'nin OpenRouter karşılığı varsa kod OpenRouter'a da bağlanabilir.
-    openrouter_var = any(dugumler[ad] and dugumler[ad]["openrouter"] for ad in ("N3", "N6", "N7"))
-    requirements = _requirements(dugumler, [openrouter.PAKET] if openrouter_var else [])
     env_vars = sorted({v for ad in dolu for v in dugumler[ad]["env_vars"]})
+    openrouter_baglami = _openrouter(dugumler, env_vars)
+    requirements = _requirements(dugumler, [openrouter.PAKET] if openrouter_baglami["openrouter_var"] else [])
     return {
         "proje_adi": proje_adi, "surum": surum, "params": dict(params), "n": dugumler,
-        "dolu": dolu, "env_vars": env_vars, "arama": arama, "openrouter_var": openrouter_var,
-        "openrouter_secenegi": openrouter_var and openrouter.ANAHTAR not in env_vars,
+        "dolu": dolu, "env_vars": env_vars, "arama": arama, **openrouter_baglami,
         "parca_dosyasi": arama in ("bm25", "hybrid"),
         "yukleyiciler": _yukleyiciler(dugumler["N1"]),
         "indeksleme": [ad for ad in dolu if ad in ("N1", "N2", "N3", "N4")],
@@ -130,6 +128,12 @@ def _baglam(proje_adi: str, surum: int, dugumler: Mapping[str, Any], params: Map
         "requirements": requirements, "pip_secenegi": _pip_secenegi(requirements),
         **_yerel_modeller(dugumler, dolu),
     }
+
+
+def _openrouter(dugumler: Mapping[str, Any], env_vars: list[str]) -> dict[str, bool]:
+    """OpenRouter seçeneği (Y-32): N3, N6 veya N7'nin OpenRouter karşılığı varsa kod OpenRouter'a da bağlanabilir."""
+    var = any(dugumler[ad] and dugumler[ad]["openrouter"] for ad in ("N3", "N6", "N7"))
+    return {"openrouter_var": var, "openrouter_secenegi": var and openrouter.ANAHTAR not in env_vars}
 
 
 def generate(proje_adi: str, surum: int, bilesenler: Mapping[str, Mapping[str, Any] | None],
