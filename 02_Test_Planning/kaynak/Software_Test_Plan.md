@@ -1,7 +1,12 @@
-# Software Test Plan
+# Yazılım Test Planı
 
-<p class="alt">RAGMimar</p>
-<p class="ust">Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan<br>Sürüm: v1.1, 7 Aralık 2026 (ilk sürüm v1.0, 6 Aralık 2026)</p>
+<table class="kunye">
+<tr><td>Ders</td><td>Yazılım Doğrulama ve Geçerleme</td></tr>
+<tr><td>Proje</td><td>RAGMimar</td></tr>
+<tr><td>Hazırlayanlar</td><td>Ahmet Sudeys Soylu, Hakan İslam Özdoğan</td></tr>
+<tr><td>Sürüm</td><td>v1.1, ilk sürüm v1.0</td></tr>
+<tr><td>Tarih</td><td>8 Aralık 2026</td></tr>
+</table>
 
 ## 1. Giriş
 
