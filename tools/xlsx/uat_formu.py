@@ -16,7 +16,7 @@ from test_cases import oku as testleri_oku
 
 KOK = Path(__file__).resolve().parents[2]
 VAL = KOK / "06_Validation"
-SURUM = "v1.0"
+SURUM = "v1.1"
 # Senaryonun amacı: ne yapılmak istendiği; hangi düğmeye basılacağı yazılmaz.
 AMAC = {
     "UAT-01": "Türkçe ve gizliliği yüksek bir proje için yeni bir proje açın, "
@@ -49,7 +49,7 @@ def veriler():
 
 def paket_yaz(uat, ac, adres) -> None:
     s = ["# UAT Paketi", "", "RAGMimar", "", "Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan", "",
-         f"Sürüm: {SURUM}, 7 Aralık 2026", "",
+         f"Sürüm: {SURUM}, 8 Aralık 2026", "",
          "## Uygulama", "",
          "RAGMimar, bir RAG sisteminin mimarisini görsel olarak tasarlamayı sağlayan bir web uygulamasıdır. "
          "Seçilen bileşenlerin projeyle ve birbiriyle uyumunu denetler, uyumlu bir tasarımdan çalıştırılabilir "
@@ -59,7 +59,7 @@ def paket_yaz(uat, ac, adres) -> None:
          f"- Sürüm: {SURUM}",
          "- Kullanıcı hesabı gerekmez; her proje kendi bağlantısıyla açılır. Yönetici senaryosu için hesap bilgisini "
          "bizden isteyin.",
-         "- Adres değişirse güncel adres `06_Validation/UAT_Erisim.md` dosyasındadır.", "",
+         "- Adres değişirse geliştirici ekip yeni adresi hemen iletir.", "",
          "## Nasıl yürütülür", "",
          "Her senaryoda amacı kendi yönteminizle gerçekleştirin; arayüzde nereye tıklayacağınızı biz söylemiyoruz. "
          "Senaryodaki her kabul kriteri için gözlediğiniz sonucu `UAT_Sonuc_Formu.xlsx` dosyasına yazın, Pass veya "
