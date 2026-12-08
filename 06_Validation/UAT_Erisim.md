@@ -4,7 +4,7 @@ RAGMimar
 
 Hazırlayanlar: Ahmet Sudeys Soylu, Hakan İslam Özdoğan
 
-Sürüm: v1.0, 7 Aralık 2026
+Sürüm: v1.1, 8 Aralık 2026
 
 ## Adres
 
@@ -12,13 +12,15 @@ https://assume-occasions-designing-clark.trycloudflare.com
 
 Arayüz ve API aynı adresten sunulur. Sağlık kontrolü: `/api/health`.
 
+Deneme Alanı için kendi API anahtarınızı girin, anahtar kaydedilmez.
+
 ## Uygulama sürümü
 
 | Bilgi | Değer |
 |---|---|
-| Sürüm | v1.0 (`git describe --tags`) |
-| Commit | 4cd4133 |
-| Kurulum tarihi | 7 Aralık 2026 |
+| Sürüm | v1.1 (`git describe --tags`: v1.1-10-gf86b7e7) |
+| Commit | f86b7e7 |
+| Kurulum tarihi | 8 Aralık 2026 |
 
 ## Sunucu ortamı
 
