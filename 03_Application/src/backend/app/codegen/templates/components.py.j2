@@ -6,10 +6,16 @@ import json
 import os
 from pathlib import Path
 
+{% if n.N6 and n.N6.openrouter %}
+import httpx
+{% endif %}
 import yaml
 from dotenv import load_dotenv
 {% if n.N6 %}
 from langchain_classic.retrievers import ContextualCompressionRetriever
+{% if n.N6.openrouter %}
+from langchain_core.documents.compressor import BaseDocumentCompressor
+{% endif %}
 {% if n.N6.sinif == "HuggingFaceCrossEncoder" %}
 from langchain_classic.retrievers.document_compressors import CrossEncoderReranker
 {% endif %}
@@ -198,8 +204,30 @@ def retriever(cfg, depo):
 {% endif %}
 
 
+{% if n.N6 and n.N6.openrouter %}
+class OpenRouterRerank(BaseDocumentCompressor):
+    """OpenRouter'ın /rerank uç noktasıyla parçaları yeniden sıralar."""
+
+    model: str
+    top_n: int
+
+    def compress_documents(self, documents, query, callbacks=None):
+        yanit = httpx.post(OPENROUTER_ADRESI + "/rerank", timeout=60,
+                           headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"]},
+                           json={"model": self.model, "query": query, "top_n": self.top_n,
+                                 "documents": [d.page_content for d in documents]})
+        yanit.raise_for_status()
+        return [documents[sonuc["index"]] for sonuc in yanit.json()["results"]]
+
+
+{% endif %}
 def reranker(cfg, getirici):
     """Seçili yeniden sıralayıcıyla getiriciyi sarar."""
+{% if n.N6 and n.N6.openrouter %}
+    if os.environ.get("OPENROUTER_API_KEY") and not os.environ.get({{ n.N6.env_vars[0] | py }}):
+        sirala = OpenRouterRerank(model={{ n.N6.openrouter | py }}, top_n=cfg["top_k"])
+        return ContextualCompressionRetriever(base_compressor=sirala, base_retriever=getirici)
+{% endif %}
 {% if n.N6 and n.N6.sinif == "CohereRerank" %}
     sirala = CohereRerank(model=cfg["nodes"]["N6"]["model"], cohere_api_key=os.environ["COHERE_API_KEY"],
                           top_n=cfg["top_k"])
