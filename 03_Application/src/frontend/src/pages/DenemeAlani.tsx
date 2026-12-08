@@ -44,6 +44,7 @@ export function DenemeAlani() {
   const [dosyalar, setDosyalar] = useState<File[]>([])
   const [anahtarlar, setAnahtarlar] = useState<Record<string, string>>({})
   const [goster, setGoster] = useState<Record<string, boolean>>({})
+  const [openrouter, setOpenrouter] = useState(false)
   const [oturum, setOturum] = useState<DenemeOturumu | null>(null)
   const [hata, setHata] = useState<Hata | null>(null)
   const [mesgul, setMesgul] = useState(false)
@@ -93,7 +94,8 @@ export function DenemeAlani() {
   if (bulunamadi) return <ProjeBulunamadi />
 
   const istemciHatalari = dosyaHatalari(dosyalar)
-  const eksikAnahtar = (uygunluk?.gerekli_anahtarlar ?? []).some((a) => !anahtarlar[a]?.trim())
+  const istenenAnahtarlar = (openrouter ? uygunluk?.openrouter_anahtarlari : uygunluk?.gerekli_anahtarlar) ?? []
+  const eksikAnahtar = istenenAnahtarlar.some((a) => !anahtarlar[a]?.trim())
   const kurulabilir = !!uygunluk?.uygun && dosyalar.length > 0 && istemciHatalari.length === 0 && !eksikAnahtar
 
   function dosyaEkle(yeni: FileList | null) {
@@ -113,7 +115,7 @@ export function DenemeAlani() {
     e.preventDefault()
     setHata(null)
     setMesgul(true)
-    const gonderilecek = anahtarlar
+    const gonderilecek = Object.fromEntries(istenenAnahtarlar.map((ad) => [ad, anahtarlar[ad] ?? '']))
     setAnahtarlar({}) // anahtarlar formda tutulmaz
     try {
       const acilan = await denemeBaslat<DenemeOturumu>(yol, dosyalar, gonderilecek)
@@ -273,7 +275,14 @@ export function DenemeAlani() {
                 <span className="adim-no">02</span>
                 <h2>API Anahtarları</h2>
               </div>
-              {uygunluk.gerekli_anahtarlar.map((ad) => (
+              {uygunluk.openrouter_anahtarlari.length > 0 && (
+                <label className="secenek">
+                  <input type="checkbox" checked={openrouter} onChange={(e) => setOpenrouter(e.target.checked)} /> Tek
+                  bir OpenRouter anahtarı kullan
+                  <span className="soluk kucuk"> (embedding ve dil modeli için ayrı anahtar gerekmez)</span>
+                </label>
+              )}
+              {istenenAnahtarlar.map((ad) => (
                 <div key={ad} className="alan">
                   <label htmlFor={`anahtar-${ad}`}>{ad}</label>
                   <div className="baglanti-satiri">
