@@ -1,0 +1,52 @@
+Kapsam özeti, v1.1 (uygulama kodu cc44918), 8 Aralık 2026
+Komut: pytest -m "unit or integration" --cov=src/backend/app --cov-branch, ayarlar 03_Application/.coveragerc
+v1.0 değerleri: coverage_v1.0.xml (statement 1649/1688, branch 326/358). Klasör bazında karşılaştırma: Unit_Test_Report.pdf bölüm 7.
+
+Name                                                    Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------
+src\backend\app\__init__.py                                 0      0      0      0   100%
+src\backend\app\cli.py                                     73      7     16      4    88%   61-62, 70-71, 74-75, 109
+src\backend\app\clock.py                                    3      0      0      0   100%
+src\backend\app\codegen\__init__.py                         0      0      0      0   100%
+src\backend\app\codegen\generator.py                       71      0     12      0   100%
+src\backend\app\codegen\templates\query.py.j2              15      7      2      0    47%   12, 15-23
+src\backend\app\codegen\templates\requirements.txt.j2       1      0      0      0   100%
+src\backend\app\config.py                                  14      0      0      0   100%
+src\backend\app\db.py                                      22      0      0      0   100%
+src\backend\app\errors.py                                  68      1      8      2    96%   71->73, 104
+src\backend\app\main.py                                    70      3     10      0    96%   64, 71-73
+src\backend\app\models.py                                  95      0      0      0   100%
+src\backend\app\routers\__init__.py                         0      0      0      0   100%
+src\backend\app\routers\admin.py                           56      1     14      1    97%   72
+src\backend\app\routers\catalog.py                         63      1     18      1    98%   52
+src\backend\app\routers\codegen.py                         75      1     16      2    97%   32, 108->107
+src\backend\app\routers\deneme.py                         113      6     26      1    95%   117, 179-183
+src\backend\app\routers\deps.py                            32      0      6      0   100%
+src\backend\app\routers\health.py                          10      0      0      0   100%
+src\backend\app\routers\presets.py                         42      0      6      0   100%
+src\backend\app\routers\projects.py                        72      0     10      0   100%
+src\backend\app\routers\schema.py                          70      0     10      0   100%
+src\backend\app\routers\yanitlar.py                        23      0      2      0   100%
+src\backend\app\seed\__init__.py                            0      0      0      0   100%
+src\backend\app\seed\yukle.py                              83      0     26      0   100%
+src\backend\app\services\__init__.py                        0      0      0      0   100%
+src\backend\app\services\alternatives.py                   18      0      2      0   100%
+src\backend\app\services\auth.py                           61      0     12      0   100%
+src\backend\app\services\deneme\__init__.py                 0      0      0      0   100%
+src\backend\app\services\deneme\hat.py                    111      3     30      3    96%   41->43, 68-70, 130
+src\backend\app\services\deneme\oturumlar.py              109      4     16      1    96%   94-97, 99->exit
+src\backend\app\services\deneme\saglayicilar.py           115     12     24      3    88%   147, 158-169, 183-186
+src\backend\app\services\deneme\uygunluk.py                51      0     20      0   100%
+src\backend\app\services\estimate.py                       38      0      2      0   100%
+src\backend\app\services\json_io.py                        88      9     32      8    86%   67, 76-77, 80, 88, 93, 101, 124, 133
+src\backend\app\services\katalog.py                        92     11     40      9    83%   46, 65-67, 73, 78, 93, 95, 109, 115, 145
+src\backend\app\services\kunye.py                          47      0     16      0   100%
+src\backend\app\services\openrouter.py                     17      0      2      0   100%
+src\backend\app\services\retention.py                      23      0      0      0   100%
+src\backend\app\services\rules.py                         242      0     64      0   100%
+src\backend\app\services\slug.py                           14      0      0      0   100%
+src\backend\app\services\tokens.py                         13      0      0      0   100%
+src\backend\app\services\versions.py                      133      1     36      2    98%   182->184, 195
+---------------------------------------------------------------------------------------------------
+TOTAL                                                    2243     67    478     37    96%
+Coverage HTML written to dir ../05_Dynamic_Testing/Coverage_Report/html
