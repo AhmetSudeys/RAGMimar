@@ -158,14 +158,35 @@ TC-PT-01 ve TC-PT-02 sunucuda `performans` iş akışıyla ölçüldü (https://
 
 Her iki ölçüm de eşiklerin çok altında. GitHub Actions ölçümden önce bir süre iş başlatmadı (`startup_failure`), sonra kendiliğinden düzeldi.
 
-## 10. Son değişiklik (commit 6a12b53)
+## 10. Son değişiklikler ve v1.1 son çalıştırması (uygulama kodu cc44918)
 
-PR #46 ile üretilen README'nin kurulum bölümü Docker ile yedi kısa adıma indirildi. Yalnızca README şablonu değişti. Bütün paket yeniden çalıştırıldı:
+bbd6d34'ten sonra v1.1'e şu değişiklikler girdi:
 
-- Birim ve entegrasyon: 347 geçti.
-- Güvenlik: 9 geçti.
-- Sistem: 24 geçti.
-- TC-SEC-06: 30 paket, gitleaks 0 bulgu.
-- Kapsam ve karmaşıklık değerleri aynı.
+| PR | Değişiklik |
+|---|---|
+| #46 | Üretilen README'de kurulum Docker ile yedi adıma indirildi |
+| #48, #49 | OpenRouter ile tek anahtar seçeneği: Deneme Alanı'nda ve üretilen kodda (Y-32) |
+| #48 | Kataloğa OpenRouter üzerinden çalışan BGE-M3 ve beş dil modeli eklendi |
+| #50 | Qdrant Cloud katalogda pasif yapıldı (FR-18) |
+| #51 | UAT erişim bilgisi güncellendi |
+| #52 | İki fonksiyonun karmaşıklığı 10'un altına indirildi (NFR-10) |
+| #54 | BUG-09 düzeltmesi |
 
-v1.1 kaydı bu commit'e göre işlendi: 172/172 Pass.
+### BUG-09
+
+Son çalıştırmada TC-ST-23 başarısız oldu: yeni başlatılan API konteynerinde ilk Deneme Alanı kurulumu 103 saniye sürdü. Neden, tiktoken kodlama dosyasının ilk kullanımda internetten indirilmesiydi. Hata #53 olarak kaydedildi ve PR #54 ile düzeltildi: dosya artık imaj derlenirken indiriliyor. Retest: TC-ST-23, sıfırdan başlatılan konteynerde Pass.
+
+### Son çalıştırma
+
+| Paket | Sonuç |
+|---|---|
+| Birim ve entegrasyon (TC-IT-30 dahil) | 352 geçti |
+| Güvenlik | 9 geçti |
+| Sistem (Playwright dahil) | 24 geçti |
+| TC-ST-20 | Bulut ve Minimum yeniden derlendi, çıkış kodu 0; yerel şablonun dosyaları 7e4374b ile aynı |
+| TC-SEC-06 | 30 paket, gitleaks 0 bulgu |
+| TC-PT-01, TC-PT-02 | Sunucuda p95 33 ms, 64 ms ve 36 ms, hata %0 |
+| Kapsam | statement %97,0 (2176/2243), branch %91,0 (435/478) |
+| Ruff ve radon | 0 bulgu; 292 bloğun hepsi CC 10 veya altında |
+
+Regresyon için seçilen 22 test bu çalıştırmada da Pass. v1.1 kaydı: 172/172 Pass.

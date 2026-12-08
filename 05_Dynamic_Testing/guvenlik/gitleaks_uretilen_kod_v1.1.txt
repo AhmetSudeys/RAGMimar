@@ -1,5 +1,5 @@
-Tarih: 2026-12-07T20:21:45Z
-Commit: 6a12b53
+Tarih: 2026-12-08T14:02:34Z
+Commit: 96bda1b
 gitleaks: v8.30.1
 Paket sayısı: 30
 
@@ -9,6 +9,6 @@ Paket sayısı: 30
     ○ ░
     ░    gitleaks
 
-8:21PM INF scanned ~318824 bytes (318.82 KB) in 614ms
-8:21PM INF no leaks found
+2:02PM INF scanned ~330970 bytes (330.97 KB) in 690ms
+2:02PM INF no leaks found
 Sonuç: 0 bulgu, GEÇTİ

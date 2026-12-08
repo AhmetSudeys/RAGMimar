@@ -1,0 +1,9 @@
+Tarih: 2026-12-08T14:07:06Z
+Commit: cc44918
+Kullanıcı: 20, süre: 5m, düşünme süresi: 1 sn
+aarch64
+2
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       4.9Gi       1.4Gi        99Mi       4.7Gi       5.8Gi
+Swap:          4.0Gi       819Mi       3.2Gi
+uptime:  14:07:06 up 49 days,  1:07,  0 users,  load average: 0.55, 0.37, 0.28

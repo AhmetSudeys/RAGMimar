@@ -1,25 +1,25 @@
 TC-ST-20 için üretilen dosyaların karşılaştırması
-Docker derlemesinin geçtiği commit 7e4374b ile v1.1 adayı bbd6d34 arasında, 3 hazır şablondan üretilen dosyaların SHA-256 özetinin ilk 16 karakteri.
-Dockerfile yalnızca requirements.txt, config.yaml ve rag/ klasörünü imaja kopyalar; README.md imaja girmez.
+Yerel şablonun Docker derlemesinin geçtiği commit 7e4374b ile v1.1 son kodu cc44918 arasında, 3 hazır şablondan üretilen dosyaların SHA-256 özetinin ilk 16 karakteri.
+Yerel şablonda bütün dosyalar aynı olduğu için 7e4374b'deki derleme geçerlidir. Bulut ve Minimum şablonlarında components.py ve .env.example değiştiği için bu iki şablon cc44918'de yeniden derlendi (docker_build_bulut_v1.1.txt, docker_build_minimum_v1.1.txt).
 
-Minimum – Hızlı Başlangıç | .env.example | 7e4374b a6fa3fba3845bda1 | bbd6d34 a6fa3fba3845bda1 | aynı
-Minimum – Hızlı Başlangıç | Dockerfile | 7e4374b 36c3be4210d3ba63 | bbd6d34 36c3be4210d3ba63 | aynı
-Minimum – Hızlı Başlangıç | config.yaml | 7e4374b 404d9c6215cf272f | bbd6d34 404d9c6215cf272f | aynı
-Minimum – Hızlı Başlangıç | rag/components.py | 7e4374b fd5f76f044abea3d | bbd6d34 fd5f76f044abea3d | aynı
-Minimum – Hızlı Başlangıç | rag/ingest.py | 7e4374b 56d6b5dbea7cf3ed | bbd6d34 56d6b5dbea7cf3ed | aynı
-Minimum – Hızlı Başlangıç | rag/query.py | 7e4374b 689ffcc12b730f93 | bbd6d34 689ffcc12b730f93 | aynı
-Minimum – Hızlı Başlangıç | requirements.txt | 7e4374b 0949e2942397fb0e | bbd6d34 0949e2942397fb0e | aynı
-Türkçe – Tamamen Yerel | .env.example | 7e4374b 72c0cc0166c77229 | bbd6d34 72c0cc0166c77229 | aynı
-Türkçe – Tamamen Yerel | Dockerfile | 7e4374b 6b05c2f53925ff13 | bbd6d34 6b05c2f53925ff13 | aynı
-Türkçe – Tamamen Yerel | config.yaml | 7e4374b 4c3ceafc570d92f9 | bbd6d34 4c3ceafc570d92f9 | aynı
-Türkçe – Tamamen Yerel | rag/components.py | 7e4374b 34745fd219cfacde | bbd6d34 34745fd219cfacde | aynı
-Türkçe – Tamamen Yerel | rag/ingest.py | 7e4374b 42f7b8209d9b7a0d | bbd6d34 42f7b8209d9b7a0d | aynı
-Türkçe – Tamamen Yerel | rag/query.py | 7e4374b 689ffcc12b730f93 | bbd6d34 689ffcc12b730f93 | aynı
-Türkçe – Tamamen Yerel | requirements.txt | 7e4374b 4d7670626812bfe3 | bbd6d34 4d7670626812bfe3 | aynı
-İngilizce – Bulut API | .env.example | 7e4374b 749476959aadcf9a | bbd6d34 749476959aadcf9a | aynı
-İngilizce – Bulut API | Dockerfile | 7e4374b 36c3be4210d3ba63 | bbd6d34 36c3be4210d3ba63 | aynı
-İngilizce – Bulut API | config.yaml | 7e4374b 1825e13c3d4024bd | bbd6d34 1825e13c3d4024bd | aynı
-İngilizce – Bulut API | rag/components.py | 7e4374b 7c513b43672e1421 | bbd6d34 7c513b43672e1421 | aynı
-İngilizce – Bulut API | rag/ingest.py | 7e4374b 56d6b5dbea7cf3ed | bbd6d34 56d6b5dbea7cf3ed | aynı
-İngilizce – Bulut API | rag/query.py | 7e4374b 689ffcc12b730f93 | bbd6d34 689ffcc12b730f93 | aynı
-İngilizce – Bulut API | requirements.txt | 7e4374b 2625fe5b453fc02a | bbd6d34 2625fe5b453fc02a | aynı
+Minimum – Hızlı Başlangıç | .env.example | 7e4374b a6fa3fba3845bda1 | cc44918 2227d6fe12baead8 | farklı
+Minimum – Hızlı Başlangıç | Dockerfile | 7e4374b 36c3be4210d3ba63 | cc44918 36c3be4210d3ba63 | aynı
+Minimum – Hızlı Başlangıç | config.yaml | 7e4374b 404d9c6215cf272f | cc44918 404d9c6215cf272f | aynı
+Minimum – Hızlı Başlangıç | rag/components.py | 7e4374b fd5f76f044abea3d | cc44918 fd89b7ec288b4df5 | farklı
+Minimum – Hızlı Başlangıç | rag/ingest.py | 7e4374b 56d6b5dbea7cf3ed | cc44918 56d6b5dbea7cf3ed | aynı
+Minimum – Hızlı Başlangıç | rag/query.py | 7e4374b 689ffcc12b730f93 | cc44918 689ffcc12b730f93 | aynı
+Minimum – Hızlı Başlangıç | requirements.txt | 7e4374b 0949e2942397fb0e | cc44918 0949e2942397fb0e | aynı
+Türkçe – Tamamen Yerel | .env.example | 7e4374b 72c0cc0166c77229 | cc44918 72c0cc0166c77229 | aynı
+Türkçe – Tamamen Yerel | Dockerfile | 7e4374b 6b05c2f53925ff13 | cc44918 6b05c2f53925ff13 | aynı
+Türkçe – Tamamen Yerel | config.yaml | 7e4374b 4c3ceafc570d92f9 | cc44918 4c3ceafc570d92f9 | aynı
+Türkçe – Tamamen Yerel | rag/components.py | 7e4374b 34745fd219cfacde | cc44918 34745fd219cfacde | aynı
+Türkçe – Tamamen Yerel | rag/ingest.py | 7e4374b 42f7b8209d9b7a0d | cc44918 42f7b8209d9b7a0d | aynı
+Türkçe – Tamamen Yerel | rag/query.py | 7e4374b 689ffcc12b730f93 | cc44918 689ffcc12b730f93 | aynı
+Türkçe – Tamamen Yerel | requirements.txt | 7e4374b 4d7670626812bfe3 | cc44918 4d7670626812bfe3 | aynı
+İngilizce – Bulut API | .env.example | 7e4374b 749476959aadcf9a | cc44918 b39d07d6828a8220 | farklı
+İngilizce – Bulut API | Dockerfile | 7e4374b 36c3be4210d3ba63 | cc44918 36c3be4210d3ba63 | aynı
+İngilizce – Bulut API | config.yaml | 7e4374b 1825e13c3d4024bd | cc44918 1825e13c3d4024bd | aynı
+İngilizce – Bulut API | rag/components.py | 7e4374b 7c513b43672e1421 | cc44918 d1803c02b4547e2b | farklı
+İngilizce – Bulut API | rag/ingest.py | 7e4374b 56d6b5dbea7cf3ed | cc44918 56d6b5dbea7cf3ed | aynı
+İngilizce – Bulut API | rag/query.py | 7e4374b 689ffcc12b730f93 | cc44918 689ffcc12b730f93 | aynı
+İngilizce – Bulut API | requirements.txt | 7e4374b 2625fe5b453fc02a | cc44918 2625fe5b453fc02a | aynı
