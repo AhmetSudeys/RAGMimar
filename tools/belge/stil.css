@@ -69,3 +69,7 @@ table.kunye { width: auto; border-collapse: collapse; margin: 6pt 0 16pt; font-s
 table.kunye td { border: none; padding: 1pt 14pt 1pt 0; vertical-align: top; }
 table.kunye td:first-child { font-weight: bold; white-space: nowrap; }
 table.kunye tr { break-inside: auto; }
+
+/* Ekran görüntüleri */
+p.ekran { text-align: center; margin: 6pt 0 2pt; break-inside: avoid; page-break-inside: avoid; }
+p.ekran img { max-width: 100%; max-height: 150mm; border: .5pt solid #999; }

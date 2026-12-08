@@ -44,6 +44,10 @@ function tirnak(html) {
 
 const md = fs.readFileSync(girdi, 'utf8');
 let govde = marked.parse(md, { gfm: true, breaks: true });
+// HTML geçici klasörde açıldığı için göreli resim yolları, Markdown dosyasının klasörüne göre tam yola çevrilir.
+const mdKlasoru = path.dirname(path.resolve(girdi));
+govde = govde.replace(/<img([^>]*?) src="(?!https?:|data:|file:)([^"]+)"/g,
+  (m, once, yol) => `<img${once} src="${pathToFileURL(path.resolve(mdKlasoru, decodeURI(yol))).href}"`);
 // Kod blokları ve satır içi kod olduğu gibi kalır; tırnak dönüşümü yalnızca düz metne uygulanır.
 govde = govde.replace(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)|([^<]+|<[^>]+>)/g, (m, kod) => kod ? kod : tirnak(m));
 // Y-01, TC-UT-05, BUG-07 gibi kimlik hücreleri tireden bölünmez.

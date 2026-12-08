@@ -20,7 +20,8 @@ import yaml
 KOK = Path(__file__).resolve().parents[2]
 SURUMLER = ("v1.0", "v1.1")
 DURUMLAR = ("Pass", "Fail", "Blocked", "Not Run")
-SEVIYE_ONEKI = {"Birim": "unit", "Entegrasyon": "integration", "Güvenlik": "security", "Sistem": "system"}
+SEVIYE_ONEKI = {"Birim": "unit", "Entegrasyon": "integration", "Güvenlik": "security", "Sistem": "system",
+                "Performans": "performance"}
 
 # Entegrasyon testlerinin doğruladığı modüller arası akış, test dosyasına göre.
 AKISLAR = {
@@ -164,7 +165,39 @@ def kapsam() -> str:
     return "\n".join(satirlar)
 
 
+def seviye_listesi(seviye: str) -> str:
+    """Sistem ve güvenlik testleri: gereksinim, kabul kriteri, amaç, beklenen ve gerçek sonuç, iki sürüm."""
+    kayit = _kayitlar()
+    satirlar = ["| Test ID | Gereksinim | AC | Amaç | Beklenen sonuç | Gerçek sonuç v1.1 | v1.0 | v1.1 |",
+                "|---|---|---|---|---|---|---|---|"]
+    for t in (t for t in _test_listesi() if t["seviye"] == seviye):
+        v10, v11 = kayit.get((t["id"], "v1.0"), {}), kayit.get((t["id"], "v1.1"), {})
+        satirlar.append("| " + " | ".join([
+            t["id"], _hucre(t["gereksinimler"]), _hucre(t.get("kabul_kriterleri")) or "-", _hucre(t["amac"]),
+            _hucre(t["beklenen_sonuc"]), _hucre(v11.get("gercek_sonuc")), v10.get("durum", "yok"),
+            v11.get("durum", "yok")]) + " |")
+    return "\n".join(satirlar)
+
+
+def nfr_esleme() -> str:
+    """Her NFR'yi ölçen testler ve v1.1 sonucu."""
+    gereksinim = yaml.safe_load((KOK / "02_Test_Planning/kaynak/gereksinimler.yaml").read_text("utf-8"))
+    nfrler = [g for g in gereksinim["gereksinimler"] if g["tur"] == "NFR"]
+    kayit = _kayitlar()
+    testler = _test_listesi()
+    satirlar = ["| NFR | Başlık | Testler | v1.1 sonucu |", "|---|---|---|---|"]
+    for n in nfrler:
+        ilgili = [t["id"] for t in testler if n["id"] in t["gereksinimler"]]
+        durumlar = Counter(kayit.get((i, "v1.1"), {}).get("durum", "yok") for i in ilgili)
+        sonuc = ", ".join(f"{d} {c}" for d, c in sorted(durumlar.items())) or "test yok"
+        satirlar.append(f"| {n['id']} | {_hucre(n['baslik'])} | {', '.join(ilgili)} | {sonuc} |")
+    return "\n".join(satirlar)
+
+
 URETICILER = {
+    "sistem_ozet": lambda: ozet("Sistem"), "sistem_liste": lambda: seviye_listesi("Sistem"),
+    "guvenlik_ozet": lambda: ozet("Güvenlik"), "guvenlik_liste": lambda: seviye_listesi("Güvenlik"),
+    "performans_liste": lambda: seviye_listesi("Performans"), "nfr_esleme": nfr_esleme,
     "birim_ozet": lambda: ozet("Birim"), "birim_teknik": lambda: teknikler("Birim"),
     "birim_liste": lambda: liste("Birim"),
     "entegrasyon_ozet": lambda: ozet("Entegrasyon"), "entegrasyon_teknik": lambda: teknikler("Entegrasyon"),
