@@ -448,6 +448,125 @@
         "OLLAMA_BASE_URL"
       ],
       "status": "aktif"
+    },
+    {
+      "name": "BGE-M3 (OpenRouter)",
+      "node_type": "N3",
+      "attributes": {
+        "languages": [
+          "en",
+          "multi",
+          "tr"
+        ],
+        "dimension": 1024,
+        "max_token": 8192,
+        "model": "baai/bge-m3"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.OpenAIEmbeddings",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
+    },
+    {
+      "name": "Llama 3.1 8B (OpenRouter)",
+      "node_type": "N7",
+      "attributes": {
+        "languages": [
+          "en"
+        ],
+        "context_window": 131072,
+        "model": "meta-llama/llama-3.1-8b-instruct"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.ChatOpenAI",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
+    },
+    {
+      "name": "Qwen2.5 72B Instruct (OpenRouter)",
+      "node_type": "N7",
+      "attributes": {
+        "languages": [
+          "en",
+          "multi",
+          "tr"
+        ],
+        "context_window": 32768,
+        "model": "qwen/qwen-2.5-72b-instruct"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.ChatOpenAI",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
+    },
+    {
+      "name": "Mistral Small 3.2 (OpenRouter)",
+      "node_type": "N7",
+      "attributes": {
+        "languages": [
+          "en",
+          "multi",
+          "tr"
+        ],
+        "context_window": 131072,
+        "model": "mistralai/mistral-small-3.2-24b-instruct"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.ChatOpenAI",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
+    },
+    {
+      "name": "DeepSeek V3 (OpenRouter)",
+      "node_type": "N7",
+      "attributes": {
+        "languages": [
+          "en",
+          "multi",
+          "tr"
+        ],
+        "context_window": 163840,
+        "model": "deepseek/deepseek-chat"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.ChatOpenAI",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
+    },
+    {
+      "name": "Gemini 2.5 Flash Lite (OpenRouter)",
+      "node_type": "N7",
+      "attributes": {
+        "languages": [
+          "en",
+          "multi",
+          "tr"
+        ],
+        "context_window": 1048576,
+        "model": "google/gemini-2.5-flash-lite"
+      },
+      "deployment": "api",
+      "langchain_class": "langchain_openai.ChatOpenAI",
+      "pip_package": "langchain-openai==1.8.7",
+      "env_vars": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "aktif"
     }
   ]
 }

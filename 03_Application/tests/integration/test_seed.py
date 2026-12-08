@@ -23,9 +23,9 @@ def test_bos_veritabanina_dosya_sirasiyla_yukler(db, dosyalar):
     katalog, sablonlar = dosyalar
     sonuc = yukle.seed(db)
 
-    assert (sonuc["bilesen"].eklenen, sonuc["sablon"].eklenen) == (28, 3)
+    assert (sonuc["bilesen"].eklenen, sonuc["sablon"].eklenen) == (34, 3)
     kayitlar = db.scalars(select(CatalogItem).order_by(CatalogItem.id)).all()
-    assert [k.id for k in kayitlar] == list(range(1, 29))
+    assert [k.id for k in kayitlar] == list(range(1, 35))
     assert [(k.name, k.node_type) for k in kayitlar] == [(b["name"], b["node_type"]) for b in katalog]
     assert db.scalar(select(func.count()).select_from(Preset)) == len(sablonlar) == 3
 
@@ -56,7 +56,7 @@ def test_ikinci_calistirma_kopya_olusturmaz_ve_degisen_alani_gunceller(db, dosya
 
     assert (sonuc["bilesen"].eklenen, sonuc["bilesen"].guncellenen) == (0, 1)
     assert (sonuc["sablon"].eklenen, sonuc["sablon"].guncellenen) == (0, 1)
-    assert _bilesen_sayisi(db) == 28
+    assert _bilesen_sayisi(db) == 34
     assert db.scalar(select(func.count()).select_from(Preset)) == 3
     db.expire_all()
     assert db.get(CatalogItem, 1).pip_package == eski_paket
@@ -72,11 +72,13 @@ def test_bulunamayan_sablon_bileseni_hata_verir(db, dosyalar):
 
 def test_perf_toplami_100_yapar_ve_tekrar_artmaz(db, dosyalar):
     sonuc = yukle.seed(db, perf=True)
-    assert sonuc["sentetik"].eklenen == 72
+    assert sonuc["sentetik"].eklenen == 66
     assert _bilesen_sayisi(db) == 100
-    sayilar = dict(db.execute(select(CatalogItem.node_type, func.count()).group_by(CatalogItem.node_type)).all())
-    assert max(sayilar.values()) - min(sayilar.values()) <= 3
-    assert db.scalar(select(CatalogItem.name).where(CatalogItem.id == 29)) == "Sentetik N1 bileşeni 01"
+    # Sentetik kayıtlar düğümlere sırayla dağıtılır; gerçek katalog dengesiz olabilir.
+    sayilar = dict(db.execute(select(CatalogItem.node_type, func.count()).where(CatalogItem.name.like("Sentetik %"))
+                              .group_by(CatalogItem.node_type)).all())
+    assert max(sayilar.values()) - min(sayilar.values()) <= 1
+    assert db.scalar(select(CatalogItem.name).where(CatalogItem.id == 35)) == "Sentetik N1 bileşeni 01"
 
     tekrar = yukle.seed(db, perf=True)
     assert (tekrar["sentetik"].eklenen, tekrar["sentetik"].guncellenen) == (0, 0)
@@ -89,7 +91,7 @@ def test_bos_ise_yukle_dolu_veritabaninda_bir_sey_eklemez(db, dosyalar):
     db.commit()
 
     assert yukle.bos_ise_yukle(db, perf=True) is None
-    assert _bilesen_sayisi(db) == 28
+    assert _bilesen_sayisi(db) == 34
     assert db.get(CatalogItem, 1).pip_package == "eski-paket==0.0.1"
 
 
@@ -97,6 +99,6 @@ def test_cli_seed_bos_ise(db, dosyalar, capsys):
     from app.cli import main
 
     assert main(["seed", "--bos-ise"]) == 0
-    assert "28 eklendi" in capsys.readouterr().out
+    assert "34 eklendi" in capsys.readouterr().out
     assert main(["seed", "--bos-ise"]) == 0
     assert "atlandı" in capsys.readouterr().out

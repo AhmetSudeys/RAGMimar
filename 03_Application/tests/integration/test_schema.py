@@ -91,6 +91,7 @@ def test_uyumlu_alternatifler(api, proje_olustur, sema_kaydet, kimlik, sema_govd
     assert govde["has_critical"] is True
     assert [a["name"] for a in govde["alternatives"]] == [
         "BGE-M3 (HuggingFace)",
+        "BGE-M3 (OpenRouter)",
         "multilingual-e5-large (HuggingFace)",
         "OpenAI text-embedding-3-large",
         "OpenAI text-embedding-3-small",
@@ -226,7 +227,7 @@ def test_bicimsiz_sema_govdesi_422(api, db, proje_olustur, govde):
 
 def test_katalog_okuma(api):
     hepsi = api.get("/api/catalog").json()
-    assert len(hepsi) == 28
+    assert len(hepsi) == 34
     assert [b["id"] for b in hepsi] == sorted(b["id"] for b in hepsi)
     gecersiz = api.get("/api/catalog", params={"node": "N8"})
     assert gecersiz.status_code == 422
