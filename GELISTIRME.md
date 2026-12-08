@@ -269,10 +269,11 @@ Başlangıç kataloğu `seed/catalog.json` dosyasındadır. Pip paket sürümler
 | N3 | multilingual-e5-large (HuggingFace) | multi, 1024 boyut, 512 max_token | yerel |
 | N3 | BGE-M3 (HuggingFace) | multi, 1024 boyut, 8192 max_token | yerel |
 | N3 | all-MiniLM-L6-v2 (HuggingFace) | yalnızca en, 384 boyut, 256 max_token | yerel |
+| N3 | BGE-M3 (OpenRouter) | multi, 1024 boyut, 8192 max_token | api |
 | N4 | Chroma | max_vectors 1.000.000, max_dimension 4096 | yerel |
 | N4 | FAISS | max_vectors 10.000.000, max_dimension 4096 | yerel |
 | N4 | PGVector | max_vectors 5.000.000, max_dimension 2000 | yerel |
-| N4 | Qdrant Cloud | max_vectors 1.000.000, max_dimension 65536 | api |
+| N4 | Qdrant Cloud | max_vectors 1.000.000, max_dimension 65536. Katalogda pasif, yeni seçimlerde görünmez | api |
 | N5 | Benzerlik araması | dense | yerel |
 | N5 | MMR araması | dense | yerel |
 | N5 | BM25 | sparse | yerel |
@@ -284,6 +285,11 @@ Başlangıç kataloğu `seed/catalog.json` dosyasındadır. Pip paket sürümler
 | N7 | Claude Sonnet | multi, 200000 bağlam | api |
 | N7 | Qwen2.5 7B Instruct (Ollama) | multi, 32768 bağlam | yerel |
 | N7 | Llama 3.1 8B (Ollama) | yalnızca en, 8192 bağlam | yerel |
+| N7 | Llama 3.1 8B (OpenRouter) | yalnızca en, 131072 bağlam | api |
+| N7 | Qwen2.5 72B Instruct (OpenRouter) | multi, 32768 bağlam | api |
+| N7 | Mistral Small 3.2 (OpenRouter) | multi, 131072 bağlam | api |
+| N7 | DeepSeek V3 (OpenRouter) | multi, 163840 bağlam | api |
+| N7 | Gemini 2.5 Flash Lite (OpenRouter) | multi, 1048576 bağlam | api |
 
 Hazır şablonlar (`seed/presets.json`, SRS 2.9):
 
@@ -352,6 +358,7 @@ SRS'in açık bıraktığı veya iki türlü okunabilen yerlerde şu kararları 
 | Y-29 | GB değerinin yuvarlanması | BR-12'deki iki ondalıklı GB değeri tam sayı aritmetiğiyle, yarım değerde yukarı yuvarlanır: `(S * 100 + 536870912) // 1073741824` yüzde biri GB verir. Kayan noktalı sayı kullanılmaz. 16 GB sınırı yuvarlanmamış bayt değeriyle karşılaştırılır. |
 | Y-30 | Bulgu metinlerinde gösterim | SRS'in tanımlamadığı gösterim kararları: sayılar Türkçe binlik ayırıcıyla yazılır (`800.001`); BR-12 Bilgi bulgusunun izin verilen değeri yerel depoda `16,00 GB`, api depoda `sınır uygulanmaz`; BR-02 Uyarı'da izin verilen değer `max_vectors * 4 // 5`; FR-12 listesi Türk alfabesi sırasıyla, eşit adda kimlik sırasıyla dizilir; sürüm geri yükleme yeni bir şema kaydı olduğu için durum TASLAK projede de T1 veya T2 ile yeniden hesaplanır. |
 | Y-31 | 503 DB_UNAVAILABLE kapsamı | 503 yalnızca veritabanına ulaşılamadığında döner: bağlantı kurulamaması, kopması (SQLSTATE yok, 08 sınıfı) veya sunucunun kapanması (57P01-57P03). Kilitlenme, sorgu zaman aşımı gibi sunucunun işlediği ama geri aldığı işlemler beklenmeyen hata sayılır: 500 INTERNAL_ERROR. |
+| Y-32 | OpenRouter ile tek anahtar | N3, N6 ve N7'deki API modellerine kendi anahtarları yerine tek `OPENROUTER_API_KEY` ile de erişilebilir. Deneme Alanı'nda kullanıcı ya her modelin anahtarını ya da yalnızca OpenRouter anahtarını girer. Üretilen kod `OPENROUTER_API_KEY` tanımlıysa N3 ve N7'yi OpenRouter'ın OpenAI uyumlu uç noktasına, N6'yı rerank uç noktasına bağlar. Adında "(OpenRouter)" geçen katalog bileşenleri yalnızca bu anahtarla çalışır. |
 
 ## 10. Test kuralları
 
