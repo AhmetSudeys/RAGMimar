@@ -91,12 +91,39 @@ def yurutme_sayfasi(sayfa):
         sonuc_boya(satir[0])
 
 
+UAT_FORMU = KOK / "06_Validation" / "uat_sonuclari" / "UAT_Sonuc_Formu_Doldurulmus.xlsx"
+
+
+def uat_sonuclari() -> dict[str, tuple[str, str, str]]:
+    """Değerlendiricilerin formundan senaryo başına gerçek sonuç özeti, durum ve geri bildirim."""
+    if not UAT_FORMU.exists():
+        return {}
+    from openpyxl import load_workbook
+    satirlar = list(load_workbook(UAT_FORMU, read_only=True)["Senaryolar"].iter_rows(values_only=True))
+    basliklar = satirlar[0]
+    gruplar: dict[str, list[dict]] = {}
+    for satir in satirlar[1:]:
+        if satir and satir[0]:
+            kayit = dict(zip(basliklar, satir, strict=False))
+            gruplar.setdefault(kayit["Senaryo ID"], []).append(kayit)
+    sonuc = {}
+    for sid, grup in gruplar.items():
+        durumlar = [str(k["Pass / Fail"] or "Not Run").strip() for k in grup]
+        ozet = ", ".join(f"{k['AC ID']} {d}" for k, d in zip(grup, durumlar, strict=True))
+        durum = "Pass" if all(d == "Pass" for d in durumlar) else ("Fail" if "Fail" in durumlar else "Not Run")
+        geri = " ".join(f"{k['AC ID']}: {k['Kullanıcı geri bildirimi']}" for k in grup if k["Kullanıcı geri bildirimi"])
+        sonuc[sid] = (f"{sum(d == 'Pass' for d in durumlar)}/{len(grup)} kriter Pass. {ozet}. "
+                      "Ayrıntı: 06_Validation/UAT_Report.pdf", durum, geri)
+    return sonuc
+
+
 def uat_sayfasi(sayfa, uat):
     basliklar = ["Senaryo ID", "Başlık", "Kabul kriterleri", "Gereksinimler", "Given", "When", "Then",
                  "Adımlar", "Beklenen sonuç", "Gerçek sonuç", "Durum", "Geri bildirim"]
+    sonuclar = uat_sonuclari()
     satirlar = [[s["id"], s["baslik"], liste(s["kabul_kriterleri"]), liste(s["gereksinimler"]),
                  s["given"], s["when"], s["then"], numarali(s["adimlar"]), s["beklenen_sonuc"],
-                 "", "Not Run", ""] for s in uat]
+                 *sonuclar.get(s["id"], ("", "Not Run", ""))] for s in uat]
     tablo_yaz(sayfa, basliklar, satirlar, [11, 30, 18, 18, 30, 30, 34, 50, 50, 30, 10, 30])
     for satir in sayfa.iter_rows(min_row=2, min_col=11, max_col=11):
         sonuc_boya(satir[0])
