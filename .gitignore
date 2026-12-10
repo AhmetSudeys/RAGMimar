@@ -33,3 +33,6 @@ junit*.xml
 .DS_Store
 Thumbs.db
 03_Application/tests/performance/belirtecler.json
+
+# Yerel asistan talimatları, repoda tutulmaz
+CLAUDE.md
