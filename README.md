@@ -5,6 +5,18 @@ Görsel RAG mimari tasarım ve kod üretim sistemi. Kullanıcı bir RAG mimarisi
 Yazılım Doğrulama ve Geçerleme dersi, 2026-2027 Güz dönemi final projesi.
 Ders sorumlusu: Doç. Dr. Serap ERGÜN
 
+## Teslim bilgileri
+
+| Bilgi | Değer |
+|---|---|
+| Depo | https://github.com/AhmetSudeys/RAGMimar |
+| Teslim sürümü | `v1.1` etiketi: https://github.com/AhmetSudeys/RAGMimar/releases/tag/v1.1 |
+| İlk çalışan sürüm | `v1.0` etiketi, commit `4cd4133` |
+| CI, başarılı çalışma | https://github.com/AhmetSudeys/RAGMimar/actions/runs/48075962082 |
+| CI, kontrollü başarısız çalışma | https://github.com/AhmetSudeys/RAGMimar/actions/runs/48066579419, `ci/kontrollu-basarisizlik` dalında |
+| Kapsam raporu | [05_Dynamic_Testing/Coverage_Report](05_Dynamic_Testing/Coverage_Report) |
+| Hata kayıtları | GitHub Issues, `bug` etiketi; özet [Bug_Report.xlsx](07_Defect_Management/Bug_Report.xlsx) |
+
 ## Ekip
 
 Geliştirici ve QA ekibi: Ahmet Sudeys Soylu, Hakan İslam Özdoğan
@@ -165,6 +177,48 @@ Excel dosyaları elle düzenlenmez; kaynakları `02_Test_Planning/kaynak/` altı
 
 Tam sürümler `03_Application/src/backend/requirements*.txt` ve `03_Application/src/frontend/package.json` dosyalarındadır.
 
+## Üçüncü taraf bileşenler ve lisanslar
+
+Uygulama aşağıdaki açık kaynak bileşenleri kullanır; kodları repoya kopyalanmadı, paket yöneticisiyle kurulur. Lisans bilgileri kurulu paketlerin kendi metadata'sından alındı.
+
+| Bileşen | Sürüm | Lisans |
+|---|---|---|
+| FastAPI | 0.165.2 | MIT |
+| Uvicorn | 0.55.0 | BSD-3-Clause |
+| SQLAlchemy, Alembic | 2.1.10, 1.20.1 | MIT |
+| Pydantic | 2.14.4 | MIT |
+| psycopg | 3.3.9 | LGPL-3.0, kütüphane olarak değiştirilmeden kullanılır |
+| PyJWT | 2.15.1 | MIT |
+| bcrypt | 5.1.0 | Apache-2.0 |
+| APScheduler | 3.11.3 | MIT |
+| Jinja2 | 3.1.6 | BSD-3-Clause |
+| PyYAML | 6.0.4 | MIT |
+| python-multipart | 0.0.34 | Apache-2.0 |
+| LangChain core ve community | 1.9.1, 0.4.2 | MIT |
+| faiss-cpu | 1.16.1 | MIT |
+| tiktoken | 0.14.0 | MIT |
+| rank-bm25 | 0.2.2 | Apache-2.0 |
+| pypdf, docx2txt, beautifulsoup4 | 7.2.0, 0.9, 4.15.0 | BSD-3-Clause, MIT, MIT |
+| openai, anthropic, cohere istemcileri | 3.65.0, 2.17.0, 5.21.1 | Apache-2.0, Apache-2.0, MIT |
+| React, React DOM, React Router | 18.3.1, 7.18.7 | MIT |
+| @xyflow/react | 13.0.3 | MIT |
+| mermaid | 12.4.1 | MIT |
+| prism-react-renderer | 2.4.1 | MIT |
+| IBM Plex yazı tipleri, @fontsource | 5.3 | OFL-1.1 |
+| Vite, ESLint | 8.4.1, 10.16.0 | MIT |
+| TypeScript | 6.0.3 | Apache-2.0 |
+| pytest, pytest-cov | 9.2.0, 7.1.0 | MIT |
+| httpx | 0.29.0 | BSD-3-Clause |
+| Playwright | 1.65.3 | Apache-2.0 |
+| Locust | 2.48.0 | MIT |
+| Ruff, Radon | 0.17.6, 6.0.1 | MIT |
+| pip-audit | 2.9.0 | Apache-2.0 |
+| gitleaks | 8.30.1 | MIT |
+| PostgreSQL | 16 | PostgreSQL License |
+| nginx | imajdaki sürüm | BSD-2-Clause |
+
+Tam bağımlılık listesi `03_Application/src/backend/requirements*.txt` ve `03_Application/src/frontend/package.json` dosyalarındadır.
+
 ## Belgeler
 
 | Klasör | Teslim belgeleri |
@@ -173,7 +227,7 @@ Tam sürümler `03_Application/src/backend/requirements*.txt` ve `03_Application
 | 02_Test_Planning | [Software_Test_Plan.pdf](02_Test_Planning/Software_Test_Plan.pdf), [Test_Design.pdf](02_Test_Planning/Test_Design.pdf), [Risk_Analysis.xlsx](02_Test_Planning/Risk_Analysis.xlsx), [Test_Cases.xlsx](02_Test_Planning/Test_Cases.xlsx), [Traceability_Matrix.xlsx](02_Test_Planning/Traceability_Matrix.xlsx), [Test_Data](02_Test_Planning/Test_Data) |
 | 04_Static_Verification | [Code_Review_Report.pdf](04_Static_Verification/Code_Review_Report.pdf), [Static_Analysis_Report.pdf](04_Static_Verification/Static_Analysis_Report.pdf) |
 | 05_Dynamic_Testing | [Unit_Test_Report.pdf](05_Dynamic_Testing/Unit_Test_Report.pdf), [Integration_Test_Report.pdf](05_Dynamic_Testing/Integration_Test_Report.pdf), [System_Test_Report.pdf](05_Dynamic_Testing/System_Test_Report.pdf), [Coverage_Report](05_Dynamic_Testing/Coverage_Report) |
-| 06_Validation | UAT_Report.pdf, işveren grubunun UAT sonuç formu geldikten sonra eklenecek; [UAT_Paketi.md](06_Validation/UAT_Paketi.md), [kullanılabilirlik kayıtları](06_Validation/kullanilabilirlik) |
+| 06_Validation | [UAT_Report.pdf](06_Validation/UAT_Report.pdf), [UAT sonuç formu ve kanıtlar](06_Validation/uat_sonuclari), [UAT_Paketi.md](06_Validation/UAT_Paketi.md), [kullanılabilirlik kayıtları](06_Validation/kullanilabilirlik) |
 | 07_Defect_Management | [Bug_Report.xlsx](07_Defect_Management/Bug_Report.xlsx), [Change_Request.pdf](07_Defect_Management/Change_Request.pdf), [Regression_Test_Report.pdf](07_Defect_Management/Regression_Test_Report.pdf) |
 | 08_Final_Assessment | [Quality_Metrics_Report.pdf](08_Final_Assessment/Quality_Metrics_Report.pdf), [VV_Summary_Report.pdf](08_Final_Assessment/VV_Summary_Report.pdf), [AI_Usage_Declaration.pdf](08_Final_Assessment/AI_Usage_Declaration.pdf), [Individual_Contributions_Ahmet.pdf](08_Final_Assessment/Individual_Contributions_Ahmet.pdf), [Individual_Contributions_Hakan.pdf](08_Final_Assessment/Individual_Contributions_Hakan.pdf) |
 | .github/workflows | backend.yml, frontend.yml, guvenlik.yml, deploy.yml, performans.yml |

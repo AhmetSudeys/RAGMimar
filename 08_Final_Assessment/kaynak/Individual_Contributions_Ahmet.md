@@ -89,4 +89,4 @@ Kendi PR'larında Hakan'ın bulgularına yanıt verdi ve düzeltmeleri ayrı com
 
 ## 8. UAT
 
-UAT paketi ve erişim bilgisi Hakan İslam Özdoğan tarafından hazırlandı. Ahmet, UAT'ye açılan v1.1'in testlerini tamamladı ve canlı sistemin güncel sürümle çalışmasını sağladı. İşveren grubunun UAT sonucu geldikten sonra UAT raporuna işlenecek.
+UAT paketi ve erişim bilgisi Hakan İslam Özdoğan tarafından hazırlandı. Ahmet, UAT'ye açılan v1.1'in testlerini tamamladı ve canlı sistemin güncel sürümle çalışmasını sağladı. Değerlendiriciler için rehber dosyasını hazırladı. UAT sonuçlarını UAT_Report'a işledi, geri bildirimlere ekibin yanıtını yazdı ve iyileştirme önerilerini Issue #64'te topladı.

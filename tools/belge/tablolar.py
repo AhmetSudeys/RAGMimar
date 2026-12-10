@@ -194,6 +194,63 @@ def nfr_esleme() -> str:
     return "\n".join(satirlar)
 
 
+# UAT: işveren grubunun doldurduğu sonuç formu.
+UAT_FORMU = KOK / "06_Validation/uat_sonuclari/UAT_Sonuc_Formu_Doldurulmus.xlsx"
+
+
+def _uat_satirlari() -> list[dict]:
+    from openpyxl import load_workbook
+    sayfa = load_workbook(UAT_FORMU, read_only=True)["Senaryolar"]
+    satirlar = list(sayfa.iter_rows(values_only=True))
+    basliklar = satirlar[0]
+    return [dict(zip(basliklar, s, strict=False)) for s in satirlar[1:] if s and s[0]]
+
+
+def _uat_sayfa(ad: str) -> list[tuple]:
+    from openpyxl import load_workbook
+    return [s for s in load_workbook(UAT_FORMU, read_only=True)[ad].iter_rows(values_only=True) if s and s[0]]
+
+
+def uat_ozet() -> str:
+    """Senaryo bazında kriter sayıları ve senaryo sonucu: bütün kriterleri Pass olan senaryo Pass sayılır."""
+    gruplar: dict[str, list[dict]] = defaultdict(list)
+    for s in _uat_satirlari():
+        gruplar[s["Senaryo ID"]].append(s)
+    satirlar = ["| Senaryo | Ad | Kriter | Pass | Fail | Not Run | Senaryo sonucu |", "|---|---|---|---|---|---|---|"]
+    toplam = Counter()
+    for sid, grup in gruplar.items():
+        c = Counter(str(s["Pass / Fail"] or "Not Run").strip() for s in grup)
+        toplam.update(c)
+        sonuc = "Pass" if c["Pass"] == len(grup) else ("Fail" if c["Fail"] else "Tamamlanmadı")
+        satirlar.append(f"| {sid} | {_hucre(grup[0]['Senaryo'])} | {len(grup)} | {c['Pass']} | {c['Fail']} | "
+                        f"{c['Not Run']} | {sonuc} |")
+    satirlar.append(f"| Toplam | | {sum(toplam.values())} | {toplam['Pass']} | {toplam['Fail']} | "
+                    f"{toplam['Not Run']} | |")
+    return "\n".join(satirlar)
+
+
+def uat_sonuclar() -> str:
+    """Her kabul kriteri: Given-When-Then, gerçek sonuç, Pass/Fail, geri bildirim ve kanıt, formdaki haliyle."""
+    satirlar = ["| Senaryo | AC | Given | When | Then | Gerçek sonuç | Sonuç | Kullanıcı geri bildirimi | Kanıt |",
+                "|---|---|---|---|---|---|---|---|---|"]
+    for s in _uat_satirlari():
+        satirlar.append("| " + " | ".join(_hucre(s[a]) for a in (
+            "Senaryo ID", "AC ID", "Given", "When", "Then", "Gerçek sonuç", "Pass / Fail",
+            "Kullanıcı geri bildirimi", "Kanıt")) + " |")
+    return "\n".join(satirlar)
+
+
+def uat_karar() -> str:
+    """Formun Değerlendirici ve Karar sayfaları, olduğu gibi."""
+    satirlar = ["| Alan | Değerlendiricinin yazdığı |", "|---|---|"]
+    for ad in ("Değerlendirici", "Karar"):
+        for s in _uat_sayfa(ad):
+            if s[0] == "Geliştirici ekibin yanıtı ve kararları":
+                continue
+            satirlar.append(f"| {_hucre(s[0])} | {_hucre(s[1]) if len(s) > 1 and s[1] else 'boş'} |")
+    return "\n".join(satirlar)
+
+
 URETICILER = {
     "sistem_ozet": lambda: ozet("Sistem"), "sistem_liste": lambda: seviye_listesi("Sistem"),
     "guvenlik_ozet": lambda: ozet("Güvenlik"), "guvenlik_liste": lambda: seviye_listesi("Güvenlik"),
@@ -203,6 +260,7 @@ URETICILER = {
     "entegrasyon_ozet": lambda: ozet("Entegrasyon"), "entegrasyon_teknik": lambda: teknikler("Entegrasyon"),
     "entegrasyon_liste": lambda: liste("Entegrasyon"),
     "kapsam": kapsam,
+    "uat_ozet": uat_ozet, "uat_sonuclar": uat_sonuclar, "uat_karar": uat_karar,
 }
 
 

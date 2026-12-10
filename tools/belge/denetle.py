@@ -60,10 +60,15 @@ def denetle(yol: Path) -> list[str]:
     satirlar = yol.read_text(encoding="utf-8").splitlines()
     sorunlar = []
     kod_blogu = False
+    alinti = False  # UAT tabloları değerlendiricilerin kendi ifadesidir, olduğu gibi alınır.
     for no, satir in enumerate(satirlar, 1):
-        if satir.strip().startswith("```"):
+        if satir.startswith("<!-- uret:uat_"):
+            alinti = True
+        elif alinti and satir.startswith("<!-- /uret -->"):
+            alinti = False
+        elif satir.strip().startswith("```"):
             kod_blogu = not kod_blogu
-        elif not kod_blogu:
+        elif not kod_blogu and not alinti:
             sorunlar += [f"{no}: {s}" for s in _satir_sorunlari(satir)]
     if not satirlar or not satirlar[0].startswith("# "):
         sorunlar.append("1: belge başlıkla başlamıyor")

@@ -1,0 +1,16 @@
+AC-08.1 kanıtı – ZIP indirme (10.12.2026, ~17:42)
+Proje: Hukuk Asistanı, şema sürümü 4'ten kod üretildi.
+'ZIP İndir' düğmesine basıldığında:
+  İstek: GET /api/p/<proje-belirteci>/download -> HTTP 200
+  Content-Disposition: attachment; filename="hukuk-asistani_v4.zip"
+  Tarayıcıya verilen dosya adı: hukuk-asistani_v4.zip (6.225 bayt, application/zip)
+ZIP içeriği (8 dosya):
+  README.md (4466 B)
+  requirements.txt (314 B)
+  config.yaml (1114 B)
+  .env.example (17 B)
+  Dockerfile (347 B)
+  rag/components.py (4265 B)
+  rag/ingest.py (689 B)
+  rag/query.py (869 B)
+Ekran görüntüsü: AC-07.1.png (dosya ağacı ve ZIP İndir düğmesi)
