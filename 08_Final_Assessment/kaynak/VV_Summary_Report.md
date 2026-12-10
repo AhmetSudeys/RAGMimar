@@ -5,7 +5,7 @@
 <tr><td>Proje</td><td>RAGMimar</td></tr>
 <tr><td>Hazırlayanlar</td><td>Ahmet Sudeys Soylu, Hakan İslam Özdoğan</td></tr>
 <tr><td>Sürüm</td><td>v1.1</td></tr>
-<tr><td>Tarih</td><td>8 Aralık 2026</td></tr>
+<tr><td>Tarih</td><td>11 Aralık 2026</td></tr>
 </table>
 
 ## 1. Amaç
@@ -20,6 +20,7 @@ Bu rapor RAGMimar için yapılan bütün doğrulama ve geçerleme faaliyetlerini
 | Faaliyet | Ne yapıldı | Sonuç | Kanıt |
 |---|---|---|---|
 | Gereksinim incelemesi | SRS, User Stories, Use Case ve Vision okundu; belirsiz ya da iki türlü okunabilen yerler için yorum kararları verildi | 32 yorum kararı, Y-01 ile Y-32 | GELISTIRME.md bölüm 9; Software_Test_Plan.pdf |
+| İşveren gereksinim incelemesi | İşveren grubu SRS v0.1, User Stories, Use Case ve Vision'ı ISO/IEC/IEEE 29148 ölçütleriyle inceledi | 18 bulgu: 1 Yüksek, 8 Orta, 9 Düşük. Belgelerin v1.0 sürümü yayımlanmadığı için hepsi Açık. Karar: gereksinimler geliştirme için yeterli. RR-08, RR-09, RR-11, RR-12 ve RR-13'te belirtilen belirsizlikler geliştirmede Y-16, Y-11, Y-17 ve Y-24, Y-14, Y-26 yorum kararlarıyla ele alınmıştı | 01_Requirements/RAGMimar_Gelistirdigimiz_Uygulama/Requirements_Review.pdf, SRS_v1.pdf |
 | Risk analizi | 26 risk olasılık ve etkiyle puanlandı; yüksek riskli gereksinimler önce test edildi | 13 risk 12 ve üstü puanla P1 | 02_Test_Planning/Risk_Analysis.xlsx |
 | Test tasarımı | EP, BVA, karar tablosu, durum geçişi ve hata tahmini | Her teknik en az bir kuralda tablo halinde | 02_Test_Planning/Test_Design.pdf |
 | Kod incelemesi | Her öğrenci diğerinin PR'larını inceledi | 15 PR incelendi, 21 bulgu, 17 düzeltme | 04_Static_Verification/Code_Review_Report.pdf |
@@ -40,7 +41,7 @@ Bu rapor RAGMimar için yapılan bütün doğrulama ve geçerleme faaliyetlerini
 | İşveren onayı | CR-01 Deneme Alanı işverene sunuldu | 7 Aralık 2026'da onaylandı | 07_Defect_Management/kanit/ |
 | Kullanılabilirlik | 3 görev, 3 katılımcı, Y-22'deki yöntemle | Tamamlama %100, medyan süreler 16 ile 93 sn arası, hedef 300 sn; 11 bulgudan 5'i düzeltildi | 06_Validation/kullanilabilirlik/ |
 | Gerçek sağlayıcıyla deneme | Deneme Alanı, Hakan İslam Özdoğan'ın bilgisayarında gerçek API anahtarlarıyla denendi | Doküman yükleme, kurulum ve kaynaklı cevaplar çalıştı | Bu rapor; System_Test_Report bölüm 7 |
-| Bağımsız UAT | İşveren grubu, ekipten bağımsız olarak ve yönlendirme olmadan, canlı sistemde 6 senaryoyu yürüttü | 25 kriterden 24 Pass, 0 Fail, 1 Not Run; 6 senaryodan 5'i Pass; 8 iyileştirme önerisi | 06_Validation/UAT_Report.pdf; uat_sonuclari/ |
+| Bağımsız UAT | İşveren grubu, ekipten bağımsız olarak ve yönlendirme olmadan, canlı sistemde 6 senaryoyu yürüttü | 25 kriterden 24 Pass, 0 Fail, 1 Not Run; 6 senaryodan 5'i Pass; 8 iyileştirme önerisi; karar koşullu kabul | 06_Validation/UAT_Report.pdf; uat_sonuclari/ |
 
 ## 4. İddialar ve kanıtlar
 
@@ -107,6 +108,7 @@ Açık hata yoktur. Kalan riskler:
 | Paylaşılan sunucu | Canlı sistem başka bir projeyle aynı sunucuda | Konteynerlere bellek ve işlemci sınırı kondu |
 | Geçici adres | Canlı adres hesapsız cloudflared tüneliyle veriliyor ve yeniden başlatmada değişebilir | Adres UAT_Erisim.md'de güncel tutuluyor |
 | Bağımlılık açıkları | Bugün 0 bilinen açık var; ileride yeni açıklar çıkabilir | pip-audit ve npm audit CI'da çalışıyor |
+| UAT koşulu | AC-02.1'in "kalan 20 gün" kısmı değerlendiricilerce gözlenemedi; koşullu kabulün koşulu açık | Davranış TC-UT-56 ve TC-IT-27 ile sabitlenmiş saatle iki sürümde de doğrulandı. Kök neden işverenin gereksinim incelemesinde RR-03 olarak kayıtlı |
 
 ## 8. Yüksek kapsam hatasızlık demek değildir
 
@@ -139,13 +141,13 @@ Geliştirici ve QA ekibi olarak v1.1'i teslime uygun buluyoruz:
 - Kapsam ve kod kalitesi hedefleri karşılandı.
 - Değişiklik talebi onaylandı, uygulandı ve regresyonla doğrulandı.
 
-İşveren grubu 10 Aralık 2026'da bağımsız UAT'yi yürüttü:
+İşveren grubu 10 ve 11 Aralık 2026'da bağımsız UAT'yi yürüttü:
 - 25 kabul kriterinden 24'ü Pass, hiçbiri Fail.
 - 6 senaryodan 5'i Pass. Project Vision SM-05'e göre en az 5 senaryo Pass ise kabul veya koşullu kabul verilebilir; bu kural sağlanıyor.
-- Yürütülemeyen tek kriter AC-02.1'dir. Gereken hazır proje geliştirici ekip tarafından zamanında sağlanmadı; aynı davranış otomatik testlerde iki sürümde de geçti.
+- Tamamlanamayan tek kriter AC-02.1'dir. Geliştirici ekibin gönderdiği projenin son değişikliği 10 gün önce değil aynı gün yapılmıştı, bu yüzden ön koşul sağlanmadı ve sonuç Not Run oldu. Şemanın son sürümüyle açıldığı gözlendi. Kalan süre davranışı otomatik testlerde iki sürümde de geçti.
 - Değerlendiricilerin 8 iyileştirme önerisi v1.2 listesine alındı, Issue #64. Hiçbiri kabul kriteri ihlali değil.
 
-Değerlendirici grup nihai kararını AC-02.1 yürütüldükten sonra verecek; karar ve onay UAT_Report'a işlenecek.
+**Değerlendirici grubun kararı koşullu kabuldür.** Onay Malik Enes Alpaslan ve Yiğit Kaplan tarafından 11 Aralık 2026'da verildi. Koşul, AC-02.1'in son değişikliği gerçekten 10 gün önce yapılmış bir projeyle yeniden yürütülmesidir. Koşul 7. bölümde kalan riskler arasında izleniyor. Ayrıntılar UAT_Report.pdf'in 5. ve 6. bölümlerindedir.
 
 ## 11. Çıkarılan dersler
 
@@ -153,6 +155,7 @@ Değerlendirici grup nihai kararını AC-02.1 yürütüldükten sonra verecek; k
 - **Ortam testleri birim testlerinin yerini tutmuyor, birim testleri de ortam testlerinin.** v1.1'deki üç hatanın üçü de çalışan sistemde bulundu.
 - **Kod incelemesi testlerin göremediğini görüyor.** Karşılıklı inceleme dört gerçek hatayı canlıya çıkmadan buldu.
 - **Yorum kararlarını yazmak tartışmayı kısalttı.** SRS'in sustuğu 32 yerde kararı bir kez yazıp herkesin aynı yere bakması tutarsızlıkları önledi.
+- **Zamana bağlı kriterlerin test verisi önceden hazırlanmalı.** AC-02.1 için gereken 10 günlük proje uygulamada oluşturulamıyor; bu tür kriterlerin ön koşulu UAT başlamadan hazır olmalı. İşverenin gereksinim incelemesi de aynı sorunu RR-03 olarak buldu.
 - **Kanıtı işin sırasında saklamak gerekiyor.** Sonradan kanıt toplamak, ham çıktıları o anda kaydetmekten çok daha zor oldu.
 
 ## 12. Gelecekte yapılabilecek iyileştirmeler
