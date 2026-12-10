@@ -1,9 +1,75 @@
 # RAGMimar
 
-Görsel RAG mimari tasarım ve kod üretim sistemi. Kullanıcı bir RAG mimarisini 7 düğümlü bir şema üzerinde katalogdaki bileşenlerden seçerek kurar, sistem seçimlerin uyumunu iş kurallarıyla kontrol eder ve geçerli şemadan çalıştırılabilir bir Python ve LangChain projesi üretip ZIP olarak verir.
+**RAGMimar, kendi dokümanları üzerinde soru cevaplayan bir yapay zeka asistanını kod yazmadan tasarlamanızı, tasarımın doğru olup olmadığını anında görmenizi ve sonunda çalıştırılabilir kodunu tek tıkla almanızı sağlayan bir web uygulamasıdır.**
 
 Yazılım Doğrulama ve Geçerleme dersi, 2026-2027 Güz dönemi final projesi.
 Ders sorumlusu: Doç. Dr. Serap ERGÜN
+
+## Proje ne işe yarar
+
+### Önce kısaca RAG
+
+Bir şirketin yönetmelikleri, bir hukuk bürosunun dava dosyaları ya da bir öğrencinin ders notları gibi dokümanlara soru sormak istediğinizi düşünün: "Yıllık izin kaç gün?", "Bu sözleşmede fesih şartı ne?". ChatGPT gibi bir dil modeli bu dokümanları bilmez. RAG, yani Retrieval-Augmented Generation, bu sorunu çözen yöntemdir: sistem önce sorunuzla ilgili parçaları dokümanlarınızın içinden bulur, sonra dil modeline bu parçaları vererek cevabı onlara dayanarak ürettirir. Böylece cevaplar sizin dokümanlarınızdan gelir ve hangi parçaya dayandığı gösterilebilir.
+
+### Sorun
+
+Bir RAG sistemi kurmak, birbirine uyması gereken yedi parçayı doğru seçmeyi gerektirir:
+
+| Adım | Görevi | Örnek seçenekler |
+|---|---|---|
+| N1 Doküman yükleyici | PDF, Word, HTML gibi dosyaları okur | PDF Yükleyici, Karma Yükleyici |
+| N2 Parçalayıcı | Uzun metni küçük parçalara böler | Recursive Splitter |
+| N3 Embedding modeli | Her parçayı anlamını temsil eden sayılara çevirir | OpenAI, multilingual-e5, BGE-M3 |
+| N4 Vektör deposu | Bu sayıları saklar ve hızlı arar | Chroma, FAISS, PGVector |
+| N5 Arayıcı | Soruya en yakın parçaları getirir | Benzerlik, BM25, hibrit |
+| N6 Yeniden sıralayıcı, isteğe bağlı | Getirilen parçaları önem sırasına koyar | Cohere Rerank, BGE Reranker |
+| N7 Dil modeli | Parçalara dayanarak cevabı yazar | GPT-4o mini, Claude, Qwen, Llama |
+
+Bu parçalar birbirine kolayca uymaz. Türkçe dokümanlar için yalnızca İngilizce bilen bir model seçerseniz sistem kötü çalışır. Gizli verilerinizi dışarıdaki bir servise gönderen bir bileşen seçerseniz gizliliği bozarsınız. Embedding modelinin ürettiği vektör, vektör deposunun kabul ettiği boyuttan büyükse sistem hiç çalışmaz. Bu hatalar genelde ancak kod yazılıp çalıştırıldıktan sonra fark edilir ve saatler kaybettirir.
+
+### RAGMimar'ın çözümü
+
+RAGMimar bu yedi adımı ekranda birbirine bağlı kutular olarak gösterir. Siz her kutu için listeden bir bileşen seçersiniz; uygulama seçimlerinizi projenizin bilgileriyle ve birbirleriyle anında karşılaştırır. Sorun varsa ilgili kutu kırmızıya döner, sorunun nedeni ve neyin uygun olacağı yazılır. Her şey uyumlu olduğunda tek düğmeyle çalıştırılabilir Python projesini indirirsiniz.
+
+## Neler yapılabilir
+
+- **Proje bilgilerini girmek.** Projenin adı, dokümanların dili, dosya türleri, yaklaşık doküman ve sayfa sayısı ve gizlilik seviyesi girilir. Uygulama bütün kontrolleri bu bilgilere göre yapar.
+- **Hazır şablonla hızlı başlamak.** "Türkçe – Tamamen Yerel", "İngilizce – Bulut API" ve "Minimum – Hızlı Başlangıç" şablonlarından biri tek tıkla bütün kutuları doldurur.
+- **Mimariyi görsel olarak kurmak.** Yedi kutunun her biri için katalogdaki bileşenlerden seçim yapılır; parça boyutu, parça örtüşmesi ve getirilecek parça sayısı ayarlanır.
+- **Uyumsuzlukları anında görmek.** Uygulama uyumluluk kurallarını her değişiklikte çalıştırır: dil desteği, gizlilik, vektör boyutu, depo kapasitesi, parça boyutu, bağlam penceresi, dosya türü desteği gibi. Sonuç her kutuda renkli bir rozetle görünür: kırmızı kritik sorun, sarı uyarı, yeşil uygun.
+- **Uygun alternatifi tek tıkla seçmek.** Kritik sorunu olan kutuda "Uyumlu alternatifler" listesi, sorunu gideren bileşenleri gösterir.
+- **Depolama ihtiyacını tahmin etmek.** Doküman sayısına göre kaç vektör oluşacağı ve indeksin kaç GB yer kaplayacağı hesaplanır, örneğin "Tahmini indeks boyutu: 0,76 GB".
+- **Değişiklik geçmişini tutmak.** Her kayıt yeni bir sürüm olur; istenen eski sürüme geri dönülebilir.
+- **Kod üretmek ve indirmek.** Uyumlu bir tasarımdan 8 dosyalık bir Python ve LangChain projesi üretilir: README, bağımlılık listesi, ayar dosyası, Dockerfile ve dokümanları indeksleyip soru cevaplayan kod. Dosyalar ekranda incelenip ZIP olarak indirilir; proje Docker ile tek komutla çalışır.
+- **Tasarımı paylaşmak.** Şema JSON dosyası olarak dışa aktarılır ve başka biri onu içe aktararak aynı tasarımla devam edebilir.
+- **Tasarımı canlı denemek.** Deneme Alanı'nda kendi dokümanlarınızı yükleyip kendi API anahtarınızı girerek tasarladığınız sistemi uygulamanın içinde kurar ve ona soru sorarsınız. Anahtarlar hiçbir yere kaydedilmez.
+- **Kataloğu yönetmek.** Yönetici yeni bileşen ekler, düzenler; kullanımdaki bir bileşen silinmek istendiğinde silinmez, pasif yapılır.
+
+## Kimler için ve nasıl kolaylık sağlar
+
+| Kim | Ne kazanır |
+|---|---|
+| RAG'e yeni başlayan öğrenci | Parçaların ne işe yaradığını ve neden uyması gerektiğini ekranda görerek öğrenir |
+| Kendi alanında asistan isteyen uzman, örneğin hukukçu veya İK çalışanı | Kod bilmeden doğru bir mimari seçer ve çalışan projeyi bir geliştiriciye hazır verir |
+| Deneyimli geliştirici | Uyumsuz seçimleri kod yazmadan önce yakalar, hazır ve tutarlı bir başlangıç projesi alır |
+
+- **Hesap gerekmez.** Her proje kendine özel gizli bir bağlantıyla açılır; bağlantıya sahip olan projeye devam eder.
+- **Hata, kod yazmadan önce yakalanır.** Saatler sonra ortaya çıkacak uyumsuzluk, seçim anında görülür.
+- **Gizlilik korunur.** Gizliliği yüksek projede verileri dışarı gönderen bileşenler kritik olarak işaretlenir.
+- **Kurulum kolaydır.** Üretilen proje kendi README'si ve Dockerfile'ıyla gelir, tek komutla çalışır.
+- **Veriler temizlenir.** Projeler son değişiklikten 30 gün sonra kendiliğinden silinir.
+
+## Kısa bir örnek
+
+1. "Yeni Proje" ile proje oluşturulur: Türkçe hukuk metinleri, PDF ve Word, 10.000 doküman, gizlilik yüksek.
+2. "Türkçe – Tamamen Yerel" şablonu uygulanır; yedi kutu dolar ve proje GEÇERLİ olur.
+3. Embedding kutusunda yalnızca İngilizce bilen bir model seçilirse kutu kırmızıya döner: "Bileşenin dilleri: en. Gerekli dil: tr."
+4. "Uyumlu alternatifler" listesinden Türkçe destekleyen bir model seçilir; rozet yeşile döner.
+5. "Kod Üret" ile proje üretilir, "ZIP İndir" ile indirilir ve kendi bilgisayarında Docker ile çalıştırılır.
+
+## Kalite güvencesi
+
+Bu repo yalnızca uygulamayı değil, dersin istediği bütün doğrulama ve geçerleme kanıtlarını da içerir: test planı ve risk analizi, 172 test case, %97 satır ve %91 dal kapsamı, kod incelemesi ve statik analiz raporları, hata kayıtları, değişiklik talebi, regresyon testleri, işveren grubunun bağımsız kabul testi ve kalite metrikleri. Belgelerin listesi aşağıdaki "Belgeler" bölümündedir.
 
 ## Teslim bilgileri
 
