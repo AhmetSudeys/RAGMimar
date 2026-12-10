@@ -40,7 +40,7 @@ Bu rapor RAGMimar için yapılan bütün doğrulama ve geçerleme faaliyetlerini
 | İşveren onayı | CR-01 Deneme Alanı işverene sunuldu | 7 Aralık 2026'da onaylandı | 07_Defect_Management/kanit/ |
 | Kullanılabilirlik | 3 görev, 3 katılımcı, Y-22'deki yöntemle | Tamamlama %100, medyan süreler 16 ile 93 sn arası, hedef 300 sn; 11 bulgudan 5'i düzeltildi | 06_Validation/kullanilabilirlik/ |
 | Gerçek sağlayıcıyla deneme | Deneme Alanı, Hakan İslam Özdoğan'ın bilgisayarında gerçek API anahtarlarıyla denendi | Doküman yükleme, kurulum ve kaynaklı cevaplar çalıştı | Bu rapor; System_Test_Report bölüm 7 |
-| Bağımsız UAT | İşveren grubu, ekipten bağımsız olarak, canlı sistemde 6 senaryoyu yürütüyor | Sonuç formu bekleniyor | 06_Validation/UAT_Paketi.md, UAT_Erisim.md |
+| Bağımsız UAT | İşveren grubu, ekipten bağımsız olarak ve yönlendirme olmadan, canlı sistemde 6 senaryoyu yürüttü | 25 kriterden 24 Pass, 0 Fail, 1 Not Run; 6 senaryodan 5'i Pass; 8 iyileştirme önerisi | 06_Validation/UAT_Report.pdf; uat_sonuclari/ |
 
 ## 4. İddialar ve kanıtlar
 
@@ -139,7 +139,13 @@ Geliştirici ve QA ekibi olarak v1.1'i teslime uygun buluyoruz:
 - Kapsam ve kod kalitesi hedefleri karşılandı.
 - Değişiklik talebi onaylandı, uygulandı ve regresyonla doğrulandı.
 
-Nihai kabul kararı işveren grubunun bağımsız UAT sonucuna bağlıdır. Project Vision SM-05'e göre 6 senaryodan en az 5'i Pass ise kabul veya koşullu kabul verilebilir. UAT sonucu geldiğinde UAT_Report'a ve bu bölüme işlenecek.
+İşveren grubu 10 Aralık 2026'da bağımsız UAT'yi yürüttü:
+- 25 kabul kriterinden 24'ü Pass, hiçbiri Fail.
+- 6 senaryodan 5'i Pass. Project Vision SM-05'e göre en az 5 senaryo Pass ise kabul veya koşullu kabul verilebilir; bu kural sağlanıyor.
+- Yürütülemeyen tek kriter AC-02.1'dir. Gereken hazır proje geliştirici ekip tarafından zamanında sağlanmadı; aynı davranış otomatik testlerde iki sürümde de geçti.
+- Değerlendiricilerin 8 iyileştirme önerisi v1.2 listesine alındı, Issue #64. Hiçbiri kabul kriteri ihlali değil.
+
+Değerlendirici grup nihai kararını AC-02.1 yürütüldükten sonra verecek; karar ve onay UAT_Report'a işlenecek.
 
 ## 11. Çıkarılan dersler
 
