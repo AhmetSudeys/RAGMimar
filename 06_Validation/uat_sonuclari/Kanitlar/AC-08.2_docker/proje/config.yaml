@@ -1,0 +1,40 @@
+# Üretilen RAG hattının yapılandırması.
+chunk_overlap: 50
+chunk_size: 512
+nodes:
+  N1:
+    class: "langchain_community.document_loaders.DirectoryLoader"
+    deployment: "yerel"
+    model: null
+    name: "Karma Yükleyici"
+  N2:
+    class: "langchain_text_splitters.RecursiveCharacterTextSplitter"
+    deployment: "yerel"
+    model: null
+    name: "Recursive Splitter, token tabanlı"
+  N3:
+    class: "langchain_community.embeddings.HuggingFaceEmbeddings"
+    deployment: "yerel"
+    model: "intfloat/multilingual-e5-large"
+    name: "multilingual-e5-large (HuggingFace)"
+  N4:
+    class: "langchain_chroma.Chroma"
+    deployment: "yerel"
+    model: null
+    name: "Chroma"
+  N5:
+    class: "langchain_classic.retrievers.EnsembleRetriever"
+    deployment: "yerel"
+    model: null
+    name: "Hibrit, BM25 ve benzerlik"
+  N6:
+    class: "langchain_community.cross_encoders.HuggingFaceCrossEncoder"
+    deployment: "yerel"
+    model: "BAAI/bge-reranker-v2-m3"
+    name: "BGE Reranker v2 M3"
+  N7:
+    class: "langchain_ollama.ChatOllama"
+    deployment: "yerel"
+    model: "qwen2.5:7b-instruct"
+    name: "Qwen2.5 7B Instruct (Ollama)"
+top_k: 5

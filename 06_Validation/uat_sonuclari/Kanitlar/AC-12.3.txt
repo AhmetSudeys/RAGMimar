@@ -1,0 +1,9 @@
+AC-12.3 kanıtı – Parola değiştirme kuralı (10.12.2026, ~18:05)
+Hesap: ahmet@ragmimar.test (yönetici), ekran: /admin/parola
+Değerlendirici mevcut parolayı ve yeni parola olarak 'admin123' değerini kendisi girip 'Parolayı Değiştir'e bastı.
+Sunucu yanıtı: PUT /api/admin/password -> HTTP 422 (reddedildi)
+Ekranda görülen mesaj:
+  "Yeni parola kurallara uymuyor."
+  "new_password: Parola en az bir büyük harf içermelidir."
+Kural metni (alanın altında): "8-64 karakter, en az bir büyük harf, bir küçük harf ve bir rakam."
+Not: Bu ekranda tarayıcı parola alanları nedeniyle ekran görüntüsünü gizlediği için kanıt metin olarak tutuldu.
