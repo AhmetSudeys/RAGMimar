@@ -5,7 +5,7 @@
 <tr><td>Proje</td><td>RAGMimar</td></tr>
 <tr><td>Hazırlayanlar</td><td>Ahmet Sudeys Soylu, Hakan İslam Özdoğan</td></tr>
 <tr><td>Sürüm</td><td>v1.1</td></tr>
-<tr><td>Tarih</td><td>10 Aralık 2026</td></tr>
+<tr><td>Tarih</td><td>11 Aralık 2026</td></tr>
 </table>
 
 ## 1. Özet
@@ -14,13 +14,14 @@
 |---|---|
 | Değerlendirici grup | İşveren grubu: Malik Enes Alpaslan, Yiğit Kaplan |
 | Değerlendirilen uygulama | RAGMimar v1.1, canlı sunucu |
-| Yürütme tarihi | 10 Aralık 2026 |
+| Yürütme tarihi | 10 ve 11 Aralık 2026 |
 | Senaryo | 6 senaryo, 25 kabul kriteri |
 | Kriter sonuçları | 24 Pass, 0 Fail, 1 Not Run |
 | Senaryo sonuçları | 5 senaryo Pass, 1 senaryo tamamlanmadı |
 | Kabul kuralı | Project Vision SM-05: 6 senaryodan en az 5'i Pass ise kabul veya koşullu kabul verilebilir |
+| Değerlendirici kararı | Koşullu kabul, 11 Aralık 2026 |
 
-Hiçbir kabul kriteri başarısız olmadı. Yürütülemeyen tek kriter AC-02.1'dir; bu kriter için gereken hazır proje, aşağıda 6. bölümde anlatıldığı gibi geliştirici ekip tarafından zamanında sağlanmadı.
+Hiçbir kabul kriteri başarısız olmadı. Tamamlanamayan tek kriter AC-02.1'dir. Değerlendiriciler bu kriteri 11 Aralık'ta geliştirici ekibin gönderdiği projeyle yürüttü. Şemanın son sürümüyle açıldığını gördüler. Ancak projenin son değişikliği 10 gün önce değil, aynı gün yapılmıştı. Bu yüzden ön koşul sağlanmadı ve sonucu Not Run olarak yazdılar. Değerlendirici grup uygulamayı koşullu kabul etti. Koşul, AC-02.1'in son değişikliği gerçekten 10 gün önce yapılmış bir projeyle yeniden yürütülmesidir.
 
 ## 2. Yöntem
 
@@ -46,7 +47,7 @@ Değerlendiricilerin doldurduğu form `06_Validation/uat_sonuclari/UAT_Sonuc_For
 | Toplam | | 25 | 24 | 0 | 1 | |
 <!-- /uret -->
 
-Bir senaryo, bütün kabul kriterleri Pass ise Pass sayılır. UAT-01'in üç kriteri Pass, biri yürütülemediği için senaryo tamamlanmadı.
+Bir senaryo, bütün kabul kriterleri Pass ise Pass sayılır. UAT-01'in üç kriteri Pass. AC-02.1'in ön koşulu sağlanmadığı için senaryo tamamlanmadı.
 
 ## 4. Kabul kriteri sonuçları
 
@@ -58,7 +59,7 @@ Aşağıdaki tablo değerlendiricilerin formundan olduğu gibi alınmıştır.
 | UAT-01 | AC-01.1 | giriş ekranındayım | künyeyi geçerli değerlerle doldurup projeyi oluşturduğumda | proje TASLAK durumunda oluşturulur; proje bağlantısı, 'Kopyala' düğmesi ve 'Son değişiklikten 30 gün sonra silinir' bilgisi gösterilir | Künye (Hukuk Asistanı; tr; pdf+docx; 10.000 doküman; 20 sayfa; gizlilik yüksek) dolduruldu, 'Projeyi Oluştur'a basıldı. 'Proje bağlantısı' penceresi açıldı: bağlantı, 'Kopyala' düğmesi ve 'Son değişiklikten 30 gün sonra silinir' bilgisi görüldü. Şema editöründe durum TASLAK, şema sürümü 1. | Pass | Bağlantının tek erişim yolu olduğu uyarısı açık ve yerinde. Doküman sayısı/sayfa sayısı alanları önceden 1 ve 10 değerleriyle dolu geliyor; alana tıklayıp yazınca değer sona ekleniyor (ör. 100010000). Alanlar boş gelmeli ya da tıklayınca içerik seçilmeli. | AC-01.1.png, AC-01.1_taslak.png |
 | UAT-01 | AC-03.1 | içerik dili 'tr', gizliliği 'yüksek' olan boş şemalı bir projem var | 'Türkçe – Tamamen Yerel' şablonunu uyguladığımda | 7 düğüm ve parametreler dolar, yeni sürüm oluşur ve proje GEÇERLİ olur | Boş şemalı (tr, yüksek) projede 'Türkçe – Tamamen Yerel' şablonu uygulandı. 7 düğüm doldu (Karma Yükleyici, Recursive Splitter, multilingual-e5-large, Chroma, Hibrit BM25, BGE Reranker v2 M3, Qwen2.5 7B), parametreler 512/50/5 oldu, sürüm 2 oluştu ('şablon'), durum GEÇERLİ. | Pass | Boş şemada onay sorulmadan doğrudan uygulanması pratik. 'Şablon uygulandı' bildirimi görünüyor. | AC-03.1.png |
 | UAT-01 | AC-03.2 | şemamda seçili bileşenler var | bir şablon seçip onay penceresinde 'Vazgeç'e bastığımda | şemam ve sürüm numarası değişmez | Dolu şemada 'Minimum – Hızlı Başlangıç' için 'Uygula'ya basıldı. 'Şablonu uygula' onay penceresi çıktı. 'Vazgeç'e basıldı: şema aynı kaldı, sürüm 2'de kaldı, geçmişe yeni sürüm eklenmedi. | Pass | Onay penceresi, mevcut şemanın geçmişte kalacağını açıkça söylüyor. | AC-03.2_onay.png, AC-03.2.png |
-| UAT-01 | AC-02.1 | son değişikliğini 10 gün önce yaptığım bir projenin bağlantısı elimde | bağlantıyı açtığımda | şema son sürümüyle açılır ve kalan saklama süresi '20 gün' olarak gösterilir | Test edilemedi. Son değişikliği 10 gün önce yapılmış hazır proje bağlantısı geliştirici ekipten henüz gelmedi; bu durum uygulamada oluşturulamıyor. | Not Run | Geliştirici ekipten AC-02.1 için hazırlanan proje bağlantısı bekleniyor. (Not: yeni projelerde 'Kalan saklama süresi: 30 gün' doğru gösteriliyor.) |  |
+| UAT-01 | AC-02.1 | son değişikliğini 10 gün önce yaptığım bir projenin bağlantısı elimde | bağlantıyı açtığımda | şema son sürümüyle açılır ve kalan saklama süresi '20 gün' olarak gösterilir | Geliştirici ekibin gönderdiği 'Personel Yönetmeliği Asistanı' bağlantısı 11.12.2026 00:15'te açıldı; projede hiçbir değişiklik yapılmadı. Proje ve şema açıldı; şema en son sürüm olan sürüm 3 ile geldi (Sürüm Geçmişi: 3 'güncel', 2 şablon, 1 ilk sürüm). Ancak Sürüm Geçmişi'ndeki üç sürümün tarihi de 10.12.2026 22:54; projenin API bilgisi de oluşturma ve son değişiklik zamanını 2026-12-10T19:54 UTC (22:54 TSİ) gösteriyor. Yani son değişiklik 10 gün önce değil, açılıştan yaklaşık 1 saat 20 dakika önce yapılmış. Ekranda 'Kalan saklama süresi: 30 gün' yazıyor; beklenen '20 gün' görülmedi. Uygulamanın gösterdiği 30 gün, bu projenin gerçek son değişiklik tarihiyle tutarlı. Sorun uygulamada değil, test verisinde: Given koşulu ('son değişikliği 10 gün önce yapılmış proje') sağlanmadığı için Then'in '20 gün' kısmı doğrulanamadı. | Not Run | Kriterin ilk kısmı gözlendi: şema son sürümle açılıyor. Kalan süre kısmı için son değişiklik tarihi gerçekten 10 gün önce olan bir proje gerekiyor. Bu proje uygulamada oluşturulamaz, örneğin veritabanında last_modified_at değerinin 10 gün geriye alınması gerekir. Geliştirici ekipten böyle bir projeyle kriterin yeniden yürütülmesi rica edilir. O zamana kadar sonuç Not Run (ön koşul sağlanmadı) olarak bırakıldı. | AC-02.1.png |
 | UAT-02 | AC-04.1 | TASLAK durumundaki projemin şema ekranındayım | Embedding düğümüne tıklayıp listeden bir model seçtiğimde | yalnızca embedding bileşenleri listelenir, seçilen modelin adı düğümde görünür ve şema yeni sürüm olarak kaydedilir | TASLAK durumundaki 'Mevzuat Asistanı' projesinde (sürüm 1) Embedding düğümüne tıklandı. Sağ panelde yalnızca 7 embedding bileşeni listelendi. multilingual-e5-large seçildi: model adı N3 düğümünde göründü, 'N3 Embedding Modeli güncellendi' bildirimi çıktı, sürüm 2 ('manuel') oluştu. | Pass | Bileşene tıklamak önce ayrıntıları açıyor, seçim için ayrıca 'Bu bileşeni seç'e basmak gerekiyor. Bu iki adım ilk kullanımda anlaşılmayabilir. Ayrıntılarda boyut, token, dil ve pip paketi bilgisi verilmesi faydalı. | AC-04.1_liste.png, AC-04.1.png |
 | UAT-02 | AC-05.1 | projemin içerik dili 'tr' | yalnızca 'en' destekleyen bir embedding modeli seçtiğimde | Embedding düğümü kırmızı rozetle işaretlenir, BR-01 Kritik bulgusu listelenir ve proje GEÇERSİZ olur | İçerik dili tr olan projede yalnızca 'en' destekleyen all-MiniLM-L6-v2 seçildi. N3 düğümünde kırmızı 'Kritik' rozeti çıktı, Bulgular tablosunda BR-01 Kritik ('Bileşenin dilleri: en. Gerekli dil: tr.') listelendi, durum GEÇERSİZ oldu (sürüm 3). Ayrıca N2'de BR-04 Kritik bulgusu da çıktı (chunk_size 512 > modelin 256 token sınırı). | Pass | Bulguların ölçülen/izin verilen değerlerle gösterilmesi çok anlaşılır. Kod Üret düğmesinin üstünde düzeltilmesi gerekenlerin listelenmesi faydalı. | AC-05.1.png |
 | UAT-02 | AC-05.2 | Embedding düğümünde BR-01 Kritik bulgusu var | uyumlu alternatifler listesinden 'tr' destekleyen bir model seçtiğimde | bulgu kaybolur, rozet yeşile döner ve başka Kritik bulgu yoksa proje GEÇERLİ olur | BR-01'li N3 panelinde 'Uyumlu alternatifler'e basıldı. Yalnızca tr destekleyen yerel modeller önerildi (BGE-M3 HuggingFace, multilingual-e5-large). BGE-M3 için 'Hemen uygula'ya basıldı: BR-01 (ve BR-04) kayboldu, rozetler yeşil 'Uygun' oldu, başka Kritik bulgu kalmadığı için durum GEÇERLİ oldu (sürüm 4). | Pass | Alternatif listesinin gizlilik seviyesini de dikkate alıp yalnızca yerel modelleri önermesi beğenildi. | AC-05.2_alternatifler.png, AC-05.2.png |
@@ -89,19 +90,21 @@ Değerlendiricilerin formdaki Değerlendirici ve Karar sayfaları:
 <!-- uret:uat_karar -->
 | Alan | Değerlendiricinin yazdığı |
 |---|---|
-| Değerlendirici grup adı | enes ve yiğit |
-| Üyeler | ahmet ve hakan |
+| Değerlendirici grup adı | Enes ve Yiğit (RAGMimar işveren ekibi) |
+| Üyeler | Malik Enes Alpaslan, Yiğit Kaplan |
 | Uygulama | RAGMimar |
 | Uygulama sürümü | v1.1 |
-| Yürütme tarihi | 10.12.2026 |
+| Yürütme tarihi | 10.12.2026 – 11.12.2026 |
 | Kural | SM-05: 6 senaryodan en az 5'i Pass ise kabul veya koşullu kabul. Senaryo, bütün AC'leri Pass ise Pass sayılır. |
-| Pass olan senaryo sayısı | 5 / 6 (UAT-02, UAT-03, UAT-04, UAT-05, UAT-06). Tamamlanmayan: UAT-01: AC-02.1 Not Run |
-| Karar (Kabul / Koşullu kabul / Ret) | Karar henüz verilmedi (AC-02.1 bekleniyor) |
-| Koşullar veya ret gerekçesi | Sonuç sayıları: Pass 24, Fail 0, Not Run 1. Bekleyen kriter: AC-02.1 (son değişikliği 10 gün önce yapılmış proje bağlantısı geliştirici ekipten bekleniyor). 6 senaryodan 5'i Pass olduğu için kabul kuralı (en az 5/6) şu an sağlanıyor. |
-| Değerlendirici onayı (ad, tarih) | boş |
+| Pass olan senaryo sayısı | 5 / 6 senaryo Pass: UAT-02, UAT-03, UAT-04, UAT-05, UAT-06. UAT-01 Pass sayılmadı, çünkü AC-02.1 Not Run (ön koşul sağlanmadı); UAT-01'in diğer 3 kriteri Pass. Toplam: 25 kriterden 24 Pass, 0 Fail, 1 Not Run. |
+| Karar (Kabul / Koşullu kabul / Ret) | Koşullu kabul |
+| Koşullar veya ret gerekçesi | Koşul: AC-02.1, son değişikliği gerçekten 10 gün önce yapılmış bir projeyle yeniden yürütülmeli ve 'Kalan saklama süresi: 20 gün' gösterildiği doğrulanmalıdır. Gönderilen 'Personel Yönetmeliği Asistanı' projesinin son değişikliği 10.12.2026 22:54'te yapıldığı için ekranda 30 gün görüldü, ön koşul sağlanmadı. Kabulü etkilemeyen iyileştirme önerileri Senaryolar sayfasındaki geri bildirim sütununda yer almaktadır. |
+| Değerlendirici onayı (ad, tarih) | Malik Enes Alpaslan, Yiğit Kaplan – 11.12.2026 |
 <!-- /uret -->
 
-Değerlendirici grup, 6 senaryodan 5'inin Pass olduğunu ve kabul kuralının sağlandığını yazdı; nihai kararı AC-02.1 yürütüldükten sonra vereceğini belirtti.
+Değerlendirici grup 6 senaryodan 5'inin Pass olduğunu yazdı ve **koşullu kabul** kararı verdi. Karar, SM-05 kabul kuralına uygundur. Değerlendirici onayı Malik Enes Alpaslan ve Yiğit Kaplan tarafından 11 Aralık 2026 tarihiyle verildi.
+
+İlk gönderilen formda Üyeler alanına yanlışlıkla geliştirici ekibin adları yazılmıştı. Değerlendiriciler bu alanı formun son halinde kendi adlarıyla düzeltti. Yukarıdaki tablo formun son halinden alınmıştır.
 
 ## 6. Geliştirici ekibin yanıtı ve kararları
 
@@ -109,7 +112,8 @@ Değerlendirici grup, 6 senaryodan 5'inin Pass olduğunu ve kabul kuralının sa
 
 | ID | Konu | Yanıt ve karar |
 |---|---|---|
-| UG-09 | AC-02.1 için gereken, son değişikliği 10 gün önce yapılmış proje değerlendiricilere verilmedi | Haklı. Bu durum uygulamada oluşturulamıyor ve hazırlanması bizim sorumluluğumuzdaydı. Proje sunucuda hazırlanıp bağlantısı değerlendiricilere iletilecek; AC-02.1 sonucu ve nihai karar bu rapora işlenecek. Aynı davranış TC-UT-56, TC-IT-27 ve TC-ST-01 ile v1.0 ve v1.1'de test edildi ve geçti |
+| UG-09 | AC-02.1 için gereken, son değişikliği 10 gün önce yapılmış proje ilk yürütmede değerlendiricilere verilmedi | Haklı. Bu durum uygulamada oluşturulamıyor ve hazırlanması bizim sorumluluğumuzdaydı. 10 Aralık'ta canlı sunucuda bir proje hazırlanıp bağlantısı değerlendiricilere iletildi. AC-02.1'in sonucu ve koşul UG-11'de ele alınmıştır |
+| UG-11 | Koşullu kabulün koşulu: AC-02.1 gerçekten 10 günlük bir projeyle yeniden yürütülmeli | Kabul edildi. Değerlendiricilerin gözlemi doğru: ekranda görülen 30 gün, projenin gerçek son değişiklik tarihiyle tutarlıdır. Bu bir uygulama hatası değil, test verisi eksikliğidir. Kriterin "kalan 20 gün" kısmı otomatik testlerde sabitlenmiş saatle doğrulanmaktadır. TC-UT-56 kalan gün hesabını, TC-IT-27 aynı davranışı API üzerinden sınır değerleriyle test eder. İkisi de v1.0 ve v1.1'de geçti. Kriterin "şema son sürümüyle açılır" kısmı değerlendiricilerce gözlendi. Aynı kök neden, işveren grubunun Gereksinim İnceleme Raporu'nda RR-03 bulgusu olarak da tespit edildi. SRS zamana bağlı kriterlerin nasıl test edileceğini tanımlamıyor |
 | UG-10 | Yönetici hesap dosyası boş geldi | Haklı. Hesap bilgisi değerlendiricilere ayrıca iletildi; UAT-06 bu hesapla tamamlandı |
 
 ### 6.2 Uygulamayla ilgili geri bildirimler
@@ -138,4 +142,5 @@ Değerlendiricilerin olumlu bulduğu noktalar da kayda geçti:
 - 25 kabul kriterinin 24'ü Pass, hiçbiri Fail.
 - 6 senaryodan 5'i Pass; SM-05 kabul kuralı sağlanıyor.
 - 8 iyileştirme önerisi v1.2 listesine alındı; hiçbiri teslimi engellemiyor.
-- Nihai karar ve değerlendirici onayı, AC-02.1 yürütüldükten sonra değerlendirici grup tarafından verilecek.
+- Değerlendirici grubun kararı **koşullu kabul**dür. Onay Malik Enes Alpaslan ve Yiğit Kaplan tarafından 11 Aralık 2026'da verildi.
+- Koşul AC-02.1'in gerçekten 10 günlük bir projeyle yeniden yürütülmesidir. Kriterin süre kısmı otomatik testlerle, TC-UT-56 ve TC-IT-27 ile doğrulanmaktadır.
