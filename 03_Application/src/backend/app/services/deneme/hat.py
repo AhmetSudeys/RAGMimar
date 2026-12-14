@@ -160,6 +160,7 @@ class DenemeHatti:
         # Yalnızca cevapta kullanılan parçalar gösterilir; cevap dokümanlara dayanmıyorsa liste boştur.
         # Model kullandıklarını bildirmezse getirilen bütün parçalar gösterilir.
         if kullanilan is not None:
+            kullanilan = saglayicilar.kaynaklari_tamamla(soru, cevap, [p.page_content for p in parcalar], kullanilan)
             parcalar = [parcalar[i] for i in kullanilan]
         kaynaklar = [Kaynak(p.metadata.get("source", ""), p.page_content[:ALINTI_UZUNLUGU]) for p in parcalar]
         return cevap, kaynaklar

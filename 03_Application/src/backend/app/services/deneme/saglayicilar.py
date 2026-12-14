@@ -159,8 +159,31 @@ bilgi bulunmadığını belirt. Başka bir şey ekleme.
 4. Cevapta "parça", "bölüm", "bağlam", "metin" veya bölüm numarası gibi teknik ifadeler kullanma. Doğrudan ve \
 doğal bir dille cevap ver.
 5. Cevabın en sonuna ayrı bir satır ekle ve bu satırı çevirmeden aynen şu biçimde yaz: {KAYNAK_ISARETI}: 1, 3
-Bu satırda yalnızca cevabında gerçekten yararlandığın bölümlerin numaraları olsun. Hiçbirinden yararlanmadıysan \
-{KAYNAK_ISARETI}: yok yaz."""
+Bu satırda cevabında yararlandığın bütün bölümlerin numaraları olsun: soru birden çok konuyu soruyorsa her \
+konunun bilgisini aldığın bölümü ayrı ayrı ekle, hiçbirini atlama. Yararlanmadığın bölümü yazma. Hiçbirinden \
+yararlanmadıysan {KAYNAK_ISARETI}: yok yaz."""
+_SAYI = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def kaynaklari_tamamla(soru: str, cevap: str, metinler: Sequence[str], indeksler: list[int]) -> list[int]:
+    """Model bazen birden çok bölümden yararlanıp yalnızca birini bildirir. Cevapta geçen, soruda geçmeyen ve
+    getirilen parçalardan yalnızca birinde bulunan en az üç karakterlik sayılar (ör. 88.5, 523) o parçanın
+    kullanıldığını gösterir; böyle en az iki sayı taşıyan parça kaynaklara eklenir. 100 veya 3.000 gibi birden
+    çok parçada geçen sayılar kanıt sayılmaz.
+
+    Model hiçbir bölüm bildirmediyse (liste boş) cevap dokümana dayanmıyordur, ekleme yapılmaz.
+    Sonuç getirilme sırasıyla döner.
+    """
+    if not indeksler:
+        return indeksler
+    sayilar = {s for s in _SAYI.findall(cevap) if len(s) >= 3} - set(_SAYI.findall(soru))
+    parca_sayilari = [set(_SAYI.findall(metin)) & sayilar for metin in metinler]
+    ek = set()
+    for i, kendi in enumerate(parca_sayilari):
+        diger = set().union(*(x for j, x in enumerate(parca_sayilari) if j != i))
+        if len(kendi - diger) >= 2:
+            ek.add(i)
+    return sorted(set(indeksler) | ek)
 
 
 def kaynaklari_ayir(metin: str, parca_sayisi: int) -> tuple[str, list[int] | None]:

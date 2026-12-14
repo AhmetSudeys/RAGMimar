@@ -186,6 +186,12 @@ def test_kaynak_alintisi_300_karakter_ve_dosya_bicimleri():
     assert ayir("Cevap [2] burada.\nKAYNAKLAR: 2, 5, 2, 9", 5) == ("Cevap burada.", [1, 4])
     assert ayir("Bu konuda bilgi yok.\n\n**Sources:** none", 5) == ("Bu konuda bilgi yok.", [])
     assert ayir("İşaretsiz cevap.", 5) == ("İşaretsiz cevap.", None)
+    # Model ikinci parçayı bildirmese de cevaptaki ona özgü sayılar (88.5, 523) onu kaynaklara ekler.
+    metinler = ["Togg 88.5 kWh 523 km, bakım 100 TL", "15.000 km bakım: yağ filtresi, 100 TL", "Lastik 3.000 TL"]
+    tamamla = saglayicilar.kaynaklari_tamamla
+    assert tamamla("Togg ve 15.000 km bakımı?", "88.5 kWh, 523 km; yağ filtresi, 100 TL", metinler, [1]) == [0, 1]
+    assert tamamla("Lastik?", "3.000 TL ve 100 TL", metinler, [2]) == [2]
+    assert tamamla("Pizza?", "88.5 523", metinler, []) == []
 
 
 def test_sahte_saglayici_gecersiz_anahtari_reddeder():
