@@ -8,7 +8,7 @@ from datetime import timedelta
 
 import pytest
 
-from app.services.deneme import hat, oturumlar, uygunluk
+from app.services.deneme import hat, oturumlar, saglayicilar, uygunluk
 from app.services.deneme.saglayicilar import DenemeBileseni, YetkisizAnahtar
 
 pytestmark = pytest.mark.unit
@@ -151,7 +151,10 @@ def test_parcalama_ve_retriever_turleri(ad, tur, beklenen):
     assert adimlar == [hat.ADIM_OKUMA, hat.ADIM_PARCALAMA, hat.ADIM_VEKTOR, hat.ADIM_HAZIR]
     cevap, kaynaklar = deneme.sor("kedi mama saatleri")
     assert 1 <= len(kaynaklar) <= 3 and {k.dosya for k in kaynaklar} == {"notlar.txt"}
-    assert "Sahte cevap" in cevap
+    assert "Sahte cevap" in cevap and "KAYNAKLAR" not in cevap
+    # Dokümanla ilgisiz soruda cevap dokümana dayanmaz, kaynak gösterilmez.
+    _, kaynaklar = deneme.sor("pizza tarifi")
+    assert kaynaklar == []
     kodlama = tiktoken.get_encoding("cl100k_base")
     tokenlar = [len(kodlama.encode(p)) for p in hat.parcalayici("token", 100, 10).split_text(METIN)]
     assert max(tokenlar) == 100
@@ -165,7 +168,7 @@ def test_kaynak_alintisi_300_karakter_ve_dosya_bicimleri():
     uzun = ("x" * 600 + " ") * 4
     deneme = hat.DenemeHatti(_sema(), {"chunk_size": 512, "chunk_overlap": 0, "top_k": 2}, {"OPENAI_API_KEY": "k"})
     deneme.kur([hat.YuklenenDosya("uzun.md", uzun.encode())])
-    _, kaynaklar = deneme.sor("x")
+    _, kaynaklar = deneme.sor("x" * 600)
     assert kaynaklar and all(len(k.alinti) <= hat.ALINTI_UZUNLUGU for k in kaynaklar)
     assert max(len(k.alinti) for k in kaynaklar) == hat.ALINTI_UZUNLUGU
 
@@ -177,6 +180,12 @@ def test_kaynak_alintisi_300_karakter_ve_dosya_bicimleri():
                    '2006/main"><w:body><w:p><w:r><w:t>Word metni</w:t></w:r></w:p></w:body></w:document>')
     assert "Word metni" in hat.metin_oku(hat.YuklenenDosya("belge.docx", tampon.getvalue()))
     assert hat.metin_oku(hat.YuklenenDosya("a.txt", "düz metin".encode())) == "düz metin"
+
+    # FR-28: model cevabın son satırında kullandığı parçaları bildirir; satır cevaptan ayrılır.
+    ayir = saglayicilar.kaynaklari_ayir
+    assert ayir("Cevap [2] burada.\nKAYNAKLAR: 2, 5, 2, 9", 5) == ("Cevap burada.", [1, 4])
+    assert ayir("Bu konuda bilgi yok.\n\n**Sources:** none", 5) == ("Bu konuda bilgi yok.", [])
+    assert ayir("İşaretsiz cevap.", 5) == ("İşaretsiz cevap.", None)
 
 
 def test_sahte_saglayici_gecersiz_anahtari_reddeder():
