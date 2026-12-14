@@ -142,31 +142,82 @@ def embedding_kur(bilesen: DenemeBileseni, anahtarlar: dict[str, str]) -> Embedd
     return CohereEmbeddings(model=bilesen.model, cohere_api_key=anahtar)
 
 
+# Cevabın son satırında kullanılan bağlam bölümlerinin numaraları istenir (FR-28: "kullanılan parçalar").
+# Model işareti soru diline çevirebileceği için birkaç dildeki karşılığı da kabul edilir.
+KAYNAK_ISARETI = "KAYNAKLAR"
+_KAYNAK_SATIRI = re.compile(r"^[\W_]*(?:kaynaklar|kaynak|sources?|quellen|fuentes)[\W_]*[:：]\s*(.*)$", re.IGNORECASE)
+_SATIR_ICI_ATIF = re.compile(r"\s*\[(?:\d+\s*,\s*)*\d+\]")
+_KELIME = re.compile(r"\w{3,}")
+
+SISTEM_ISTEMI = f"""Sen kullanıcının yüklediği dokümanlara dayanarak soru cevaplayan bir asistansın.
+Kurallar:
+1. Yalnızca kullanıcının mesajında numaralı olarak verilen doküman bölümlerindeki bilgileri kullan. Genel bilgini \
+ekleme, tahmin yürütme.
+2. Bölümlerde sorunun cevabı yoksa bunu tek ve doğal bir cümleyle söyle, örneğin yüklenen dokümanlarda bu konuda \
+bilgi bulunmadığını belirt. Başka bir şey ekleme.
+3. Her zaman kullanıcının sorusunu yazdığı dilde cevap ver.
+4. Cevapta "parça", "bölüm", "bağlam", "metin" veya bölüm numarası gibi teknik ifadeler kullanma. Doğrudan ve \
+doğal bir dille cevap ver.
+5. Cevabın en sonuna ayrı bir satır ekle ve bu satırı çevirmeden aynen şu biçimde yaz: {KAYNAK_ISARETI}: 1, 3
+Bu satırda yalnızca cevabında gerçekten yararlandığın bölümlerin numaraları olsun. Hiçbirinden yararlanmadıysan \
+{KAYNAK_ISARETI}: yok yaz."""
+
+
+def kaynaklari_ayir(metin: str, parca_sayisi: int) -> tuple[str, list[int] | None]:
+    """Model cevabından son KAYNAKLAR satırını ayırır. (temiz cevap, kullanılan 0 tabanlı indeksler) döndürür.
+
+    Satır bulunamazsa indeksler None olur; çağıran bütün parçaları gösterir. Satır var ama numara yoksa
+    ("yok") liste boştur: cevap dokümanlara dayanmıyordur ve kaynak gösterilmez.
+    """
+    satirlar = metin.rstrip().splitlines()
+    for i in range(len(satirlar) - 1, -1, -1):
+        eslesme = _KAYNAK_SATIRI.match(satirlar[i].strip())
+        if eslesme:
+            indeksler: list[int] = []
+            for sayi in re.findall(r"\d+", eslesme.group(1)):
+                n = int(sayi) - 1
+                if 0 <= n < parca_sayisi and n not in indeksler:
+                    indeksler.append(n)
+            cevap = "\n".join(satirlar[:i] + satirlar[i + 1:])
+            return _SATIR_ICI_ATIF.sub("", cevap).strip(), indeksler
+        if satirlar[i].strip():
+            break
+    return metin.strip(), None
+
+
 def sahte_cevap(soru: str, parcalar: Sequence[Document]) -> str:
-    if not parcalar:
-        return f"Sahte cevap: '{soru}' sorusu için ilgili parça bulunamadı."
-    return (f"Sahte cevap: '{soru}' sorusu için {len(parcalar)} parça kullanıldı. "
-            f"İlk parça: {parcalar[0].page_content[:200]}")
+    """Gerçek modelin çıktı biçimini taklit eder: soruyla ortak kelimesi olan parçalar kullanılmış sayılır."""
+    kelimeler = set(_KELIME.findall(soru.lower()))
+    kullanilan = [i + 1 for i, p in enumerate(parcalar) if kelimeler & set(_KELIME.findall(p.page_content.lower()))]
+    if not kullanilan:
+        return f"Sahte cevap: '{soru}' sorusuyla ilgili bilgi dokümanlarda yok.\n{KAYNAK_ISARETI}: yok"
+    ilk = parcalar[kullanilan[0] - 1].page_content[:200]
+    return (f"Sahte cevap: '{soru}' sorusu için {len(kullanilan)} parça kullanıldı. İlk parça: {ilk}\n"
+            f"{KAYNAK_ISARETI}: {', '.join(map(str, kullanilan))}")
 
 
-def cevap_uret(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str, parcalar: Sequence[Document]) -> str:
-    """N7 ile cevap üretir. Sağlayıcı hatası YetkisizAnahtar veya SaglayiciHatasi olarak yükselir."""
+def cevap_uret(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str,
+               parcalar: Sequence[Document]) -> tuple[str, list[int] | None]:
+    """N7 ile cevap üretir; (cevap, cevapta kullanılan parçaların indeksleri) döndürür.
+
+    Sağlayıcı hatası YetkisizAnahtar veya SaglayiciHatasi olarak yükselir.
+    """
     model, anahtar, adres = _baglanti(bilesen, anahtarlar)
     if sahte_mi():
         _sahte_kontrol(anahtar)
-        return sahte_cevap(soru, parcalar)
-    baglam = "\n\n".join(f"[{p.metadata.get('source', '')}]\n{p.page_content}" for p in parcalar)
-    istem = ("Yalnızca aşağıdaki doküman parçalarına dayanarak soruyu cevapla. Cevap parçalarda yoksa bunu söyle.\n\n"
-             f"Parçalar:\n{baglam}\n\nSoru: {soru}")
+        return kaynaklari_ayir(sahte_cevap(soru, parcalar), len(parcalar))
+    baglam = "\n\n".join(f"[{i}] (dosya: {p.metadata.get('source', '')})\n{p.page_content}"
+                         for i, p in enumerate(parcalar, start=1))
+    mesajlar = [("system", SISTEM_ISTEMI), ("human", f"Doküman bölümleri:\n{baglam}\n\nSoru: {soru}")]
     if adres or bilesen.sinif == "langchain_openai.ChatOpenAI":
         from langchain_openai import ChatOpenAI
 
-        llm = ChatOpenAI(model=model, api_key=anahtar, base_url=adres)
+        llm = ChatOpenAI(model=model, api_key=anahtar, base_url=adres, temperature=0)
     else:
         from langchain_anthropic import ChatAnthropic
 
-        llm = ChatAnthropic(model=bilesen.model, api_key=anahtar)
-    return str(cagir(lambda: llm.invoke(istem)).content)
+        llm = ChatAnthropic(model=bilesen.model, api_key=anahtar, temperature=0)
+    return kaynaklari_ayir(str(cagir(lambda: llm.invoke(mesajlar)).content), len(parcalar))
 
 
 def yeniden_sirala(bilesen: DenemeBileseni, anahtarlar: dict[str, str], soru: str,

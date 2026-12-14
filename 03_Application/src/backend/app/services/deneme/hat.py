@@ -151,11 +151,15 @@ class DenemeHatti:
         return EnsembleRetriever(retrievers=[bm25, yogun], weights=[0.5, 0.5])
 
     def sor(self, soru: str) -> tuple[str, list[Kaynak]]:
-        """FR-28: top_k parça getirir, N6 varsa yeniden sıralar, N7 ile cevap üretir."""
+        """FR-28: top_k parça getirir, N6 varsa yeniden sıralar, N7 ile cevap üretir, kullanılan parçaları döndürür."""
         k = self._params["top_k"]
         parcalar = list(saglayicilar.cagir(lambda: self._retriever.invoke(soru)))[:k]
         if self._b.get("N6") is not None:
             parcalar = saglayicilar.yeniden_sirala(self._b["N6"], self._anahtarlar, soru, parcalar, k)
-        cevap = saglayicilar.cevap_uret(self._b["N7"], self._anahtarlar, soru, parcalar)
+        cevap, kullanilan = saglayicilar.cevap_uret(self._b["N7"], self._anahtarlar, soru, parcalar)
+        # Yalnızca cevapta kullanılan parçalar gösterilir; cevap dokümanlara dayanmıyorsa liste boştur.
+        # Model kullandıklarını bildirmezse getirilen bütün parçalar gösterilir.
+        if kullanilan is not None:
+            parcalar = [parcalar[i] for i in kullanilan]
         kaynaklar = [Kaynak(p.metadata.get("source", ""), p.page_content[:ALINTI_UZUNLUGU]) for p in parcalar]
         return cevap, kaynaklar
