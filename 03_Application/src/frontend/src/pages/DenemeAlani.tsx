@@ -374,16 +374,18 @@ export function DenemeAlani() {
                   {m.cevap && (
                     <div className="mesaj-cevap">
                       <p>{m.cevap.cevap}</p>
-                      <details>
-                        <summary>Kaynaklar ({m.cevap.kaynaklar.length})</summary>
-                        <ul>
-                          {m.cevap.kaynaklar.map((k, j) => (
-                            <li key={j}>
-                              <strong>{k.dosya}</strong>: {k.alinti}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
+                      {m.cevap.kaynaklar.length > 0 && (
+                        <details>
+                          <summary>Kaynaklar ({m.cevap.kaynaklar.length})</summary>
+                          <ul>
+                            {m.cevap.kaynaklar.map((k, j) => (
+                              <li key={j}>
+                                <strong>{k.dosya}</strong>: {k.alinti}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
                     </div>
                   )}
                   {m.hata && <p className="hata-metni">{m.hata}</p>}
